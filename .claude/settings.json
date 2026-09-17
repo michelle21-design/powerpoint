@@ -1,0 +1,25 @@
+{
+  "plugins": {
+    "bigslick": {
+      "enabled": true,
+      "skills": {
+        "marketing-plan": true,
+        "launch": true,
+        "growth-strategy": true,
+        "campaign-plan": true,
+        "demand-gen": true,
+        "obviously-awesome": true
+      }
+    }
+  },
+  "skills": {
+    "preferredSkills": [
+      "marketing-plan",
+      "launch",
+      "growth-strategy",
+      "campaign-plan",
+      "demand-gen",
+      "obviously-awesome"
+    ]
+  }
+}
