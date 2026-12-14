@@ -1,0 +1,72 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #9747ff; font-family: "Manrope", sans-serif; color: #ffffff; }
+    .h1 { position: absolute; left: 140px; top: 100px; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #ffffff; }
+    #venn { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #hero { position: absolute; left: 1060px; top: 260px; font-size: 150px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #ffffff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    #hero-cap { position: absolute; left: 1060px; top: 470px; width: 760px; font-size: 40px; font-weight: 600; line-height: 1.25; color: #ffffff; }
+    .stat { position: absolute; left: 1060px; width: 780px; font-size: 38px; font-weight: 600; line-height: 1.25; color: #ffffff; }
+    .stat b { font-weight: 800; color: #461478; }
+    .lab { position: absolute; font-size: 28px; font-weight: 700; color: #ffffff; }
+    .foot { position: absolute; left: 140px; bottom: 70px; font-size: 28px; font-weight: 500; color: #ffffff; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
+    <div class="h1" id="h1">See what you're missing.</div>
+
+    <svg id="venn" viewBox="0 0 1920 1080">
+      <circle id="c-adstra" cx="520" cy="590" r="270" fill="#fdb514" fill-opacity="0.92" />
+      <circle id="c-a" cx="800" cy="440" r="230" fill="none" stroke="#ffffff" stroke-width="4" />
+      <circle id="c-b" cx="800" cy="720" r="230" fill="none" stroke="#ffffff" stroke-width="4" />
+    </svg>
+    <div class="lab" id="lab-adstra" style="left:360px; top:560px; color:#461478; font-size:44px; font-weight:800;">Adstra</div>
+    <div class="lab" id="lab-a" style="left:880px; top:200px;">Competitor A</div>
+    <div class="lab" id="lab-b" style="left:1000px; top:990px;">Competitor B</div>
+
+    <div id="hero">0.0 million</div>
+    <div id="hero-cap">incremental IDs not identified by either competing provider.</div>
+
+    <div class="stat" id="s1" style="top:610px"><b>Up to 14x</b> as many unique IDs identified as a competing provider.</div>
+    <div class="stat" id="s2" style="top:730px"><b>Nearly 4x</b> as many unique IDs as both competitors combined.</div>
+    <div class="stat" id="s3" style="top:850px"><b>96%</b> of Adstra-identified IDs exclusive to Adstra in the comparison.</div>
+
+    <div class="foot" id="foot">Third-party visitor intelligence evaluation.</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(["#c-adstra", "#c-a", "#c-b", "#hero", "#hero-cap", ".stat", ".lab", "#foot"], { autoAlpha: 0 });
+      gsap.set("#c-adstra", { scale: 0.6, transformOrigin: "520px 590px" });
+      gsap.set(["#c-a", "#c-b"], { scale: 1.2, transformOrigin: "800px 580px" });
+
+      tl.fromTo("#h1", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.2);
+
+      // Adstra's identifiers fill its circle; competitors come in around them
+      tl.to("#c-adstra", { autoAlpha: 1, scale: 1, duration: 0.8, ease: "expo.out" }, 0.6);
+      tl.to(["#c-a", "#c-b"], { autoAlpha: 1, scale: 1, duration: 0.7, stagger: 0.15, ease: "power3.out" }, 1.2);
+      tl.to(".lab", { autoAlpha: 1, duration: 0.4, stagger: 0.1 }, 1.8);
+
+      // Hero statistic counts up to 13.9 million
+      const o = { v: 0 };
+      const write = () => { document.getElementById("hero").textContent = o.v.toFixed(1) + " million"; };
+      tl.fromTo("#hero", { autoAlpha: 0, filter: "blur(12px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.4, ease: "power2.out" }, 1.4);
+      tl.to(o, { v: 13.9, duration: 1.4, ease: "power3.out", onUpdate: write, onComplete: write }, 1.5);
+      tl.to("#hero-cap", { autoAlpha: 1, duration: 0.5, ease: "power2.out" }, 2.6);
+
+      // Slow breathing move on the Adstra circle so the hold stays alive
+      tl.to("#c-adstra", { scale: 1.04, duration: 4.2, ease: "sine.inOut", yoyo: true, repeat: 1, transformOrigin: "520px 590px" }, 6.6);
+
+      // The overlap fades so the exclusive region carries the scene
+      tl.to(["#c-a", "#c-b"], { attr: { "stroke-opacity": 0.35 }, duration: 0.8, ease: "power2.inOut" }, 3.2);
+      tl.to("#c-a, #c-b", { autoAlpha: 0.35, duration: 0.8, ease: "power2.inOut" }, 3.2);
+
+      tl.to("#s1", { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, 3.0);
+      tl.to("#s2", { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, 4.0);
+      tl.to("#s3", { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, 5.0);
+      tl.to("#foot", { autoAlpha: 1, duration: 0.4, ease: "power2.out" }, 6.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s06"] = tl;
+    })();
+  </script>
+</template>

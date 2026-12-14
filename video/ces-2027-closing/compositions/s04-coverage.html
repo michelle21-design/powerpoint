@@ -1,0 +1,75 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6f9fc; font-family: "Manrope", sans-serif; color: #1e1e1e; }
+    #grid { position: absolute; inset: 0; background-image: linear-gradient(#e6dcf5 1px, transparent 1px), linear-gradient(90deg, #e6dcf5 1px, transparent 1px); background-size: 120px 120px; background-position: -1px -1px; opacity: 0.45; }
+    .h1 { position: absolute; left: 140px; top: 110px; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #461478; }
+    .sub { position: absolute; left: 140px; top: 225px; font-size: 34px; font-weight: 600; color: #4a4458; }
+    .row { position: absolute; left: 140px; width: 1640px; height: 160px; }
+    .badge { position: absolute; left: 0; top: 15px; width: 130px; height: 130px; border-radius: 50%; background: #461478; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; }
+    .met { position: absolute; left: 190px; top: 0; font-size: 150px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #9747ff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .met .up { font-size: 44px; font-weight: 700; color: #461478; letter-spacing: 0; vertical-align: top; margin-right: 10px; position: relative; top: 26px; }
+    .desc { position: absolute; left: 1000px; top: 30px; width: 640px; font-size: 40px; font-weight: 600; line-height: 1.25; color: #1e1e1e; }
+    .rule { position: absolute; left: 140px; width: 1640px; height: 2px; background: #eadaff; transform-origin: 0 50%; }
+    .foot { position: absolute; left: 140px; bottom: 70px; font-size: 28px; font-weight: 500; color: #4a4458; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080">
+    <div id="grid"></div>
+    <div class="h1" id="h1">The difference is in the data.</div>
+    <div class="sub" id="sub">Compared with other identity providers:</div>
+
+    <div class="row" id="r1" style="top:340px">
+      <div class="badge">HEM</div>
+      <div class="met"><span class="up">Up to</span><span id="m1">0.0x</span></div>
+      <div class="desc">as many hashed emails (HEMs) identified.</div>
+    </div>
+    <div class="rule" id="u1" style="top:520px"></div>
+
+    <div class="row" id="r2" style="top:540px">
+      <div class="badge">MAID</div>
+      <div class="met"><span class="up">Up to</span><span id="m2">0%</span></div>
+      <div class="desc">higher mobile advertising ID (MAID) match rates.</div>
+    </div>
+    <div class="rule" id="u2" style="top:720px"></div>
+
+    <div class="row" id="r3" style="top:740px">
+      <div class="badge">IP</div>
+      <div class="met"><span class="up">Up to</span><span id="m3">0.0x</span></div>
+      <div class="desc">the IP address match rate.</div>
+    </div>
+
+    <div class="foot" id="foot">Source: Third-party digital identity graph evaluation of 1MM consumer records.</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set([".row > .badge", ".row > .met", ".row > .desc", ".foot"], { autoAlpha: 0 });
+      gsap.set(".rule", { scaleX: 0 });
+
+      tl.fromTo("#h1", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.2);
+      tl.fromTo("#sub", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: "power2.out" }, 0.7);
+
+      // Each identifier arrives with its comparative metric, which counts up to its value
+      const rows = [
+        { id: "#r1", m: "#m1", to: 5.7, dec: 1, suffix: "x", at: 1.0 },
+        { id: "#r2", m: "#m2", to: 82, dec: 0, suffix: "%", at: 3.0 },
+        { id: "#r3", m: "#m3", to: 4.6, dec: 1, suffix: "x", at: 5.0 }
+      ];
+      rows.forEach((r) => {
+        const o = { v: 0 };
+        const write = () => { document.querySelector(r.m).textContent = o.v.toFixed(r.dec) + r.suffix; };
+        tl.fromTo(r.id + " .badge", { autoAlpha: 0, scale: 0.5 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, r.at);
+        tl.to(o, { v: r.to, duration: 1.4, ease: "power3.out", onUpdate: write, onComplete: write }, r.at + 0.2);
+        tl.fromTo(r.id + " .met", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "power2.out" }, r.at + 0.2);
+        tl.fromTo(r.id + " .desc", { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out" }, r.at + 0.8);
+      });
+      tl.to("#u1", { scaleX: 1, duration: 0.6, ease: "power2.out" }, 2.6);
+      tl.to("#u2", { scaleX: 1, duration: 0.6, ease: "power2.out" }, 4.6);
+
+      tl.to("#foot", { autoAlpha: 1, duration: 0.4, ease: "power2.out" }, 4.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s04"] = tl;
+    })();
+  </script>
+</template>

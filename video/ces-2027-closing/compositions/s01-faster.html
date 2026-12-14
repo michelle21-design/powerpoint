@@ -1,0 +1,62 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6f9fc; font-family: "Manrope", sans-serif; color: #1e1e1e; }
+    #grid { position: absolute; inset: 0; background-image: linear-gradient(#e6dcf5 1px, transparent 1px), linear-gradient(90deg, #e6dcf5 1px, transparent 1px); background-size: 120px 120px; background-position: -1px -1px; opacity: 0.45; }
+    .h1 { position: absolute; left: 140px; top: 110px; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #461478; }
+    .num { position: absolute; left: 140px; font-size: 200px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #461478; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    #t-num { color: #9747ff; top: 330px; }
+    #w-num { top: 660px; }
+    #t-ul { position: absolute; left: 140px; top: 548px; width: 1000px; height: 14px; background: #fdb514; transform-origin: 0 50%; }
+    .cap { position: absolute; left: 140px; font-size: 38px; font-weight: 600; color: #4a4458; }
+    #c1 { top: 580px; }
+    #c2 { top: 900px; }
+    .blk { position: absolute; top: 700px; width: 100px; height: 100px; border: 3px solid #9747ff; border-radius: 12px; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+    <div id="grid"></div>
+    <div class="h1" id="h1">Get from data to opportunity faster.</div>
+
+    <div class="num" id="t-num">3.5 hours</div>
+    <div id="t-ul"></div>
+    <div class="cap" id="c1">Increase operational efficiency.</div>
+
+    <div class="num" id="w-num">6 weeks</div>
+    <div class="blk" style="left:1100px"></div>
+    <div class="blk" style="left:1214px"></div>
+    <div class="blk" style="left:1328px"></div>
+    <div class="blk" style="left:1442px"></div>
+    <div class="blk" style="left:1556px"></div>
+    <div class="blk" style="left:1670px"></div>
+    <div class="cap" id="c2">From signature to launch. Accelerate implementation and speed to market.</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set(["#t-num", "#w-num", "#c1", "#c2", "#t-ul"], { autoAlpha: 0 });
+      gsap.set("#t-ul", { scaleX: 0, autoAlpha: 1 });
+      gsap.set(".blk", { backgroundColor: "rgba(151,71,255,0)" });
+
+      // Headline is on screen from frame 0 so the film opens on a readable title
+
+      // The timer runs from 3.5 hours down to 17 minutes; the readout switches units as it falls
+      const v = { h: 3.5 };
+      const readout = () => {
+        const el = document.getElementById("t-num");
+        el.textContent = v.h >= 1 ? v.h.toFixed(1) + " hours" : Math.round(v.h * 60) + " minutes";
+      };
+      tl.fromTo("#t-num", { autoAlpha: 0, filter: "blur(10px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, 1.0);
+      tl.to(v, { h: 17 / 60, duration: 1.6, ease: "power3.in", onUpdate: readout, onComplete: readout }, 1.4);
+      tl.to("#t-ul", { autoAlpha: 1, scaleX: 1, duration: 0.4, ease: "power3.out" }, 3.1);
+      tl.fromTo("#c1", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 3.3);
+
+      tl.fromTo("#w-num", { autoAlpha: 0, filter: "blur(10px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 4.2);
+      tl.to(".blk", { backgroundColor: "#9747ff", duration: 0.18, stagger: 0.12, ease: "power2.out" }, 4.6);
+      tl.fromTo("#c2", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 5.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>
