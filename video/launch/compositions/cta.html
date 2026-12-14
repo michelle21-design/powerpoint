@@ -1,0 +1,48 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6f9fc; font-family: "Manrope", sans-serif; }
+    #ct-ground { position: absolute; inset: 0; background: #461478; }
+    /* The end card from the previous scene, carried under the wipe */
+    #ct-mark { position: absolute; left: 385px; top: 250px; width: 1150px; height: 384px; }
+    #ct-for { position: absolute; right: 443px; top: 600px; font-size: 76px; font-weight: 800; letter-spacing: -0.035em; color: #461478; }
+    #ct-photo { position: absolute; left: 190px; top: 234px; width: 396px; height: 612px; object-fit: cover; border-radius: 20px; box-shadow: 0 34px 80px rgba(10, 0, 30, 0.5); }
+    #ct-h { position: absolute; left: 700px; top: 236px; width: 1100px; font-size: 82px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: #fff; }
+    #ct-h span { display: inline-block; margin-right: 0.22em; }
+    #ct-c { position: absolute; left: 700px; top: 560px; font-size: 100px; font-weight: 800; letter-spacing: -0.04em; color: #fff; line-height: 1; white-space: nowrap; transform-origin: 0 50%; }
+    #ct-pat { position: relative; color: #fcb903; }
+    #ct-ul { position: absolute; left: 0; right: 0; bottom: -14px; height: 9px; background: #fcb903; transform-origin: 0 50%; }
+    #ct-s { position: absolute; left: 700px; top: 700px; font-size: 50px; font-weight: 600; color: #eadaff; letter-spacing: -0.01em; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1920" data-height="1080">
+    <img id="ct-mark" src="assets/brand/conexa-logo.png" alt="Conexa" />
+    <div id="ct-for">for BigQuery</div>
+    <div id="ct-ground"></div>
+    <img id="ct-photo" src="assets/05-patrick.png" alt="Patrick" />
+    <div id="ct-h"><span>Want</span><span>entity</span><span>resolution</span><span>on</span><span>Your</span><span>data</span><span>in</span><span>BigQuery?</span></div>
+    <div id="ct-c">Contact <span id="ct-pat">Patrick<i id="ct-ul"></i></span> today</div>
+    <div id="ct-s">to get Conexa in your account.</div>
+  </div>
+  <script>
+    (function () {
+      const B = 60 / 110.08, BAR = 4 * B;
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(["#ct-photo", "#ct-h span", "#ct-c", "#ct-s"], { autoAlpha: 0 });
+      tl.set("#ct-ul", { scaleX: 0 }, 0);
+
+      // Push wipe: the deep ground sweeps in from the left on the bar 13 downbeat
+      tl.fromTo("#ct-ground", { x: -1920 }, { x: 0, duration: 0.34, ease: "power3.inOut" }, 0);
+      tl.set(["#ct-mark", "#ct-for"], { autoAlpha: 0 }, 0.36);
+      tl.fromTo("#ct-photo", { autoAlpha: 0, x: -140, filter: "blur(12px)" }, { autoAlpha: 1, x: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 0.22);
+      tl.fromTo("#ct-h span", { autoAlpha: 0, filter: "blur(8px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.07, ease: "power2.out" }, 0.4);
+
+      // The final hit of the song (28.347 s): "Contact Patrick today" slams, Patrick underlined in gold
+      tl.fromTo("#ct-c", { autoAlpha: 0, scale: 1.2, filter: "blur(16px)" }, { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, BAR - 0.02);
+      tl.to("#ct-ul", { scaleX: 1, duration: 0.32, ease: "power3.out" }, BAR + 0.16);
+      tl.fromTo("#ct-s", { autoAlpha: 0, filter: "blur(8px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, BAR + 0.3);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #hud-wrap { position: absolute; inset: 0; color: #1e1e1e; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .hud-br { position: absolute; width: 34px; height: 34px; border-color: currentColor; border-style: solid; border-width: 0; opacity: 0.75; }
+    #hud-br-tl { left: 72px; top: 54px; border-left-width: 3px; border-top-width: 3px; }
+    #hud-br-tr { right: 72px; top: 54px; border-right-width: 3px; border-top-width: 3px; }
+    #hud-br-bl { left: 72px; bottom: 54px; border-left-width: 3px; border-bottom-width: 3px; }
+    #hud-br-brr { right: 72px; bottom: 54px; border-right-width: 3px; border-bottom-width: 3px; }
+    .hud-t { position: absolute; opacity: 0.78; white-space: nowrap; }
+    #hud-brand { left: 124px; top: 64px; }
+    #hud-brand b { font-weight: 800; margin-right: 22px; opacity: 1; }
+    #hud-scene { right: 124px; top: 64px; text-align: right; }
+    #hud-tc { left: 124px; bottom: 64px; }
+    #hud-tc span { margin-left: 26px; opacity: 0.6; }
+    #hud-bar { right: 124px; bottom: 64px; text-align: right; }
+    #hud-beats { display: inline-flex; gap: 6px; margin: 0 16px 0 22px; vertical-align: -1px; }
+    #hud-beats i { display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; }
+    #hud-beats i.on { background: currentColor; }
+    #hud-prog { position: absolute; left: 72px; bottom: 36px; height: 3px; width: 1776px; transform-origin: 0 50%; background: currentColor; opacity: 0.55; }
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1920" data-height="1080">
+    <div id="hud-wrap" data-layout-ignore>
+      <div class="hud-br" id="hud-br-tl"></div>
+      <div class="hud-br" id="hud-br-tr"></div>
+      <div class="hud-br" id="hud-br-bl"></div>
+      <div class="hud-br" id="hud-br-brr"></div>
+      <div class="hud-t" id="hud-brand"><b>Conexa</b>for BigQuery — 2026</div>
+      <div class="hud-t" id="hud-scene">01 — The problem</div>
+      <div class="hud-t" id="hud-tc">00:00:00:00<span>30 fps</span></div>
+      <div class="hud-t" id="hud-bar">110 BPM<span id="hud-beats"><i></i><i></i><i></i><i></i></span><span id="hud-barn">Bar 01/14</span></div>
+      <div id="hud-prog"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const DUR = 31.07, BEAT = 60 / 110.08, BAR0 = 0.005;
+      // Ink colour per ground (time, colour). Dark text on light grounds, white on dark ones.
+      const INK = "#1e1e1e", WHITE = "#ffffff";
+      const inkAt = [
+        [0, INK], [3.98, WHITE], [10.906, "#461478"], [11.451, WHITE], [12.541, INK],
+        [13.086, WHITE], [13.6, INK], [15.266, WHITE], [15.78, INK], [17.446, "#461478"],
+        [17.96, INK], [20.0, WHITE], [24.15, INK], [26.34, WHITE]
+      ];
+      const labels = [
+        [0, "01 — The problem"], [6.545, "02 — Introducing"], [10.906, "03 — How it works"],
+        [13.086, "04 — Configure"], [15.266, "05 — Match"], [17.446, "06 — Results"],
+        [19.627, "07 — In BigQuery"], [23.987, "08 — Conexa"], [26.167, "09 — Contact"]
+      ];
+      const pick = (arr, t) => { let v = arr[0][1]; for (const [s, x] of arr) if (t >= s - 1e-6) v = x; return v; };
+      const pad = (n) => String(n).padStart(2, "0");
+      const wrap = document.getElementById("hud-wrap");
+      const tc = document.getElementById("hud-tc");
+      const scene = document.getElementById("hud-scene");
+      const barn = document.getElementById("hud-barn");
+      const beats = document.querySelectorAll("#hud-beats i");
+      const prog = document.getElementById("hud-prog");
+
+      function render(t) {
+        const f = Math.floor(t * 30 + 1e-6);
+        const s = Math.floor(f / 30), fr = f % 30;
+        tc.firstChild.nodeValue = "00:00:" + pad(s) + ":" + pad(fr);
+        const beatIdx = Math.max(0, Math.floor((t - BAR0) / BEAT + 1e-6));
+        const bar = Math.min(14, Math.floor(beatIdx / 4) + 1);
+        const inBar = beatIdx % 4;
+        beats.forEach((b, i) => b.classList.toggle("on", i === inBar));
+        barn.textContent = "Bar " + pad(bar) + "/14";
+        scene.textContent = pick(labels, t);
+        wrap.style.color = pick(inkAt, t);
+        prog.style.transform = "scaleX(" + Math.min(1, t / DUR).toFixed(4) + ")";
+      }
+
+      const clock = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["hud"] = tl;
+    })();
+  </script>
+</template>

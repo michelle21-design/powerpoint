@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #f6f9fc; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <!--
+      Conexa for BigQuery launch film v2. 31.07 s, 30 fps, cut to "Raising Me Higher" at 110.08 BPM.
+      Bar n starts at 0.005 + (n-1) * 2.1802 s. See SPEC.md for every shot.
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31.07" data-width="1920" data-height="1080" data-motion-blur="on">
+
+      <!-- Scenes, back to back on one lane -->
+      <div id="before" data-composition-id="before" data-composition-src="compositions/before.html" data-start="0" data-duration="6.545" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="6.545" data-duration="4.361" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="easy" data-composition-id="easy" data-composition-src="compositions/easy.html" data-start="10.906" data-duration="2.18" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="configure" data-composition-id="configure" data-composition-src="compositions/configure.html" data-start="13.086" data-duration="2.18" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="match" data-composition-id="match" data-composition-src="compositions/match.html" data-start="15.266" data-duration="2.18" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="results" data-composition-id="results" data-composition-src="compositions/results.html" data-start="17.446" data-duration="2.181" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="bq" data-composition-id="bq" data-composition-src="compositions/bq.html" data-start="19.627" data-duration="4.36" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="logo" data-composition-id="logo" data-composition-src="compositions/logo.html" data-start="23.987" data-duration="2.18" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="26.167" data-duration="4.903" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+
+      <!-- Persistent HUD over every scene -->
+      <div id="hud" data-composition-id="hud" data-composition-src="compositions/hud.html" data-start="0" data-duration="31.07" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:40"></div>
+
+      <!-- Music: the approved 31 s edit (song bars 1-9, then song bar 39 to the end) -->
+      <audio id="music" src="assets/audio/music-final-31s.wav" data-start="0" data-duration="31.07" data-track-index="2" data-volume="0.578"></audio>
+
+      <!-- Sound effects, one lane. Whoosh peak lands about one frame after its picture
+           (takes: a = 0.295 s peak, b = 0.322 s, c = 0.270 s). Click transient at 0.035 s. -->
+      <audio id="sfx-merge" src="assets/audio/whoosh-a.wav" data-start="2.465" data-duration="1.09" data-track-index="3" data-volume="0.231"></audio>
+      <audio id="sfx-flood" src="assets/audio/whoosh-b.wav" data-start="3.681" data-duration="1.19" data-track-index="4" data-volume="0.196"></audio>
+      <audio id="sfx-intro" src="assets/audio/whoosh-c.wav" data-start="6.748" data-duration="1.0" data-track-index="3" data-volume="0.231"></audio>
+      <audio id="sfx-easy" src="assets/audio/whoosh-a.wav" data-start="10.644" data-duration="1.09" data-track-index="3" data-volume="0.185"></audio>
+      <audio id="sfx-configure" src="assets/audio/whoosh-b.wav" data-start="13.267" data-duration="1.19" data-track-index="3" data-volume="0.208"></audio>
+      <audio id="sfx-match" src="assets/audio/whoosh-c.wav" data-start="15.499" data-duration="1.0" data-track-index="3" data-volume="0.208"></audio>
+      <audio id="sfx-results" src="assets/audio/whoosh-a.wav" data-start="17.644" data-duration="1.09" data-track-index="3" data-volume="0.208"></audio>
+      <audio id="sfx-click" src="assets/audio/click.wav" data-start="19.625" data-duration="0.6" data-track-index="4" data-volume="0.364"></audio>
+      <audio id="sfx-zoom" src="assets/audio/whoosh-b.wav" data-start="19.598" data-duration="1.19" data-track-index="3" data-volume="0.26"></audio>
+      <audio id="sfx-logo" src="assets/audio/whoosh-c.wav" data-start="23.96" data-duration="1.0" data-track-index="3" data-volume="0.196"></audio>
+      <audio id="sfx-cta" src="assets/audio/whoosh-a.wav" data-start="26.075" data-duration="1.09" data-track-index="3" data-volume="0.208"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

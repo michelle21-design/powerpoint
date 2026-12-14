@@ -1,0 +1,39 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Manrope", sans-serif; }
+    .ez-f { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .ez-w { font-weight: 800; letter-spacing: -0.045em; line-height: 0.9; }
+    #ez-f0 { background: #fcb903; }
+    #ez-f0 .ez-w { font-size: 230px; color: #461478; }
+    #ez-f1 { background: #461478; }
+    #ez-f2 { background: #9747ff; }
+    #ez-f3 { background: #f6f9fc; }
+    .ez-n { font-size: 640px; color: #fff; }
+    .ez-n b { color: #fcb903; }
+    #ez-f3 .ez-n { color: #461478; }
+    #ez-f3 .ez-n b { color: #8125de; }
+  </style>
+  <div id="root" data-composition-id="easy" data-width="1920" data-height="1080">
+    <div class="ez-f" id="ez-f0"><div class="ez-w" id="ez-w0">As easy as</div></div>
+    <div class="ez-f" id="ez-f1"><div class="ez-w ez-n" id="ez-w1">1<b>,</b></div></div>
+    <div class="ez-f" id="ez-f2"><div class="ez-w ez-n" id="ez-w2">2<b>,</b></div></div>
+    <div class="ez-f" id="ez-f3"><div class="ez-w ez-n" id="ez-w3">3<b>.</b></div></div>
+  </div>
+  <script>
+    (function () {
+      const B = 60 / 110.08;
+      const tl = gsap.timeline({ paused: true });
+      // One word per beat, each on its own ground (hard cut on the beat, slam inside)
+      for (let i = 0; i < 4; i++) {
+        const at = i * B;
+        gsap.set("#ez-f" + i, { autoAlpha: i === 0 ? 1 : 0 });
+        if (i > 0) { tl.set("#ez-f" + i, { autoAlpha: 1 }, at); tl.set("#ez-f" + (i - 1), { autoAlpha: 0 }, at); }
+        tl.fromTo("#ez-w" + i, { scale: i === 0 ? 1.3 : 1.45, filter: "blur(16px)", autoAlpha: 0 },
+          { scale: 1, filter: "blur(0px)", autoAlpha: 1, duration: 0.2, ease: "power4.out" }, at);
+      }
+      window.__timelines = window.__timelines || {};
+      window.__timelines["easy"] = tl;
+    })();
+  </script>
+</template>

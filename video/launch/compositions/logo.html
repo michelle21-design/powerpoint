@@ -1,0 +1,28 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #8125de; font-family: "Manrope", sans-serif; }
+    #lg-paper { position: absolute; inset: 0; background: #f6f9fc; }
+    #lg-mark { position: absolute; left: 385px; top: 250px; width: 1150px; height: 384px; }
+    #lg-for { position: absolute; right: 443px; top: 600px; font-size: 76px; font-weight: 800; letter-spacing: -0.035em; color: #461478; }
+    #lg-tag { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font-size: 42px; font-weight: 600; color: #5b2b99; }
+  </style>
+  <div id="root" data-composition-id="logo" data-width="1920" data-height="1080">
+    <div id="lg-paper"></div>
+    <img id="lg-mark" src="assets/brand/conexa-logo.png" alt="Conexa" />
+    <div id="lg-for">for BigQuery</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Colour flood: paper opens out of the violet BigQuery world
+      tl.fromTo("#lg-paper", { clipPath: "circle(0% at 960px 540px)" }, { clipPath: "circle(120% at 960px 540px)", duration: 0.42, ease: "power2.inOut" }, 0);
+      // The real mark is performed: mask wipe left to right with a blur settle
+      tl.fromTo("#lg-mark", { clipPath: "inset(0% 100% 0% 0%)", scale: 1.08, filter: "blur(10px)" },
+        { clipPath: "inset(0% 0% 0% 0%)", scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.inOut" }, 0.2);
+      tl.fromTo("#lg-for", { clipPath: "inset(0% 100% 0% 0%)", x: -30 }, { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.4, ease: "power3.out" }, 0.72);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["logo"] = tl;
+    })();
+  </script>
+</template>

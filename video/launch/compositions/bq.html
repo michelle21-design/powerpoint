@@ -1,0 +1,90 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6f9fc; font-family: "Inter", sans-serif; }
+    /* The results screen, continued from the previous scene so the click lands on the same frame */
+    #bq-prev { position: absolute; inset: 0; background: #f6f9fc; }
+    #bq-grid { position: absolute; inset: 0; background-image: linear-gradient(#e6dcf5 1px, transparent 1px), linear-gradient(90deg, #e6dcf5 1px, transparent 1px); background-size: 120px 120px; background-position: -1px -1px; opacity: 0.45; }
+    #bq-sum { position: absolute; left: 170px; top: 250px; }
+    #bq-time { display: flex; align-items: baseline; gap: 22px; }
+    #bq-clock { font-size: 92px; font-weight: 700; color: #9747ff; letter-spacing: -0.02em; }
+    #bq-tt { font-size: 32px; color: #757575; }
+    #bq-done { margin-top: 18px; display: flex; align-items: center; gap: 18px; font-size: 36px; color: #1e1e1e; }
+    #bq-done i { display: inline-block; width: 52px; height: 52px; border-radius: 50%; background: #eef8f1; position: relative; }
+    #bq-done i svg { position: absolute; inset: 12px; }
+    #bq-b2 { position: absolute; left: 710px; top: 560px; width: 380px; height: 96px; border-radius: 12px; border: 3px solid #9747ff; color: #9747ff; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 700; }
+    #bq-b1 { position: absolute; left: 170px; top: 560px; width: 520px; height: 96px; border-radius: 12px; background: #8125de; z-index: 3; }
+    #bq-b1 span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 34px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+    #bq-cursor { position: absolute; left: 0; top: 0; width: 76px; height: 96px; transform-origin: 6px 4px; z-index: 5; }
+    /* The BigQuery world */
+    #bq-world { position: absolute; inset: 0; background: #8125de; }
+    #bq-h { position: absolute; left: 150px; top: 300px; width: 700px; font-family: "Manrope", sans-serif; font-size: 78px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; color: #fff; }
+    #bq-h span, #bq-h2 span { display: inline-block; margin-right: 0.22em; }
+    #bq-h2 { position: absolute; left: 150px; top: 300px; width: 700px; font-family: "Manrope", sans-serif; font-size: 78px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; color: #fff; }
+    #bq-h2 .bq-gold { color: #fcb903; }
+    #bq-card { position: absolute; left: 900px; top: 116px; width: 918px; height: 848px; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 90px rgba(30, 0, 60, 0.45); background: #1f2124; }
+    #bq-shot { position: absolute; left: 0; top: 0; width: 734px; height: 678px; transform-origin: 0 0; }
+    #bq-shot img { position: absolute; left: 0; top: 0; width: 734px; height: 678px; }
+    .bq-hl { position: absolute; left: 64px; width: 670px; height: 33px; background: rgba(252, 185, 3, 0.26); border-left: 5px solid #fcb903; transform-origin: 0 50%; }
+    #bq-hl1 { top: 540px; }
+    #bq-hl2 { top: 573px; }
+    #bq-hl3 { top: 606px; }
+  </style>
+  <div id="root" data-composition-id="bq" data-width="1920" data-height="1080">
+    <div id="bq-prev">
+      <div id="bq-grid"></div>
+      <div id="bq-sum">
+        <div id="bq-time"><div id="bq-clock">1:23</div><div id="bq-tt">total time</div></div>
+        <div id="bq-done"><i><svg viewBox="0 0 28 28"><path d="M5 15 L11 21 L23 7" fill="none" stroke="#1f8a4c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" /></svg></i>All 5 pipeline stages complete</div>
+      </div>
+      <div id="bq-b2">View IHA report</div>
+    </div>
+    <div id="bq-world">
+      <div id="bq-h"><span>Results</span><span>land</span><span>on</span><span>a</span><span>table</span><span>directly</span><span>in</span><span>your</span><span>account.</span></div>
+      <div id="bq-h2"><span>Plus</span><span>the</span><span>identity</span><span>columns</span><span class="bq-gold">Conexa</span><span class="bq-gold">appends.</span></div>
+      <div id="bq-card">
+        <div id="bq-shot">
+          <img src="assets/04-bigquery-output.png" alt="BigQuery output table schema" />
+          <div class="bq-hl" id="bq-hl1"></div>
+          <div class="bq-hl" id="bq-hl2"></div>
+          <div class="bq-hl" id="bq-hl3"></div>
+        </div>
+      </div>
+    </div>
+    <div id="bq-b1"><span>Open results in BigQuery</span></div>
+    <svg id="bq-cursor" viewBox="0 0 38 48"><path d="M3 2 L3 38 L12 29.5 L18 44 L24.5 41.2 L18.6 27 L31 27 Z" fill="#111" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" /></svg>
+  </div>
+  <script>
+    (function () {
+      const B = 60 / 110.08, BAR = 4 * B;
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#bq-world", { autoAlpha: 0 });
+      gsap.set(["#bq-h span", "#bq-h2 span", "#bq-card"], { autoAlpha: 0 });
+      tl.set(".bq-hl", { scaleX: 0 }, 0);
+      tl.set("#bq-shot", { scale: 1.25, x: 0, y: 0 }, 0);
+
+      // The click lands on this scene's first frame (the splice downbeat): rebound, then zoom through the button
+      tl.fromTo("#bq-cursor", { x: 640, y: 632, scale: 0.88 }, { scale: 1, duration: 0.08, ease: "power2.out" }, 0);
+      tl.fromTo("#bq-b1", { scale: 0.97 }, { scale: 1, duration: 0.06, ease: "power2.out" }, 0);
+      tl.to("#bq-cursor", { autoAlpha: 0, duration: 0.1 }, 0.1);
+      tl.to("#bq-b1 span", { autoAlpha: 0, duration: 0.1 }, 0.08);
+      tl.to("#bq-b1", { scaleX: 4.4, scaleY: 13, x: 530, y: -68, borderRadius: 0, duration: 0.34, ease: "power3.in" }, 0.06);
+      tl.to("#bq-prev", { filter: "blur(14px)", autoAlpha: 0, duration: 0.3, ease: "power2.in" }, 0.08);
+      tl.set("#bq-world", { autoAlpha: 1 }, 0.4);
+      tl.set("#bq-b1", { autoAlpha: 0 }, 0.4);
+
+      // The real BigQuery table arrives slightly large and settles
+      tl.fromTo("#bq-card", { autoAlpha: 0, scale: 1.1, filter: "blur(12px)" }, { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 0.4);
+      tl.fromTo("#bq-h span", { autoAlpha: 0, filter: "blur(8px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.07, ease: "power2.out" }, 0.55);
+
+      // Bar 11: push into the columns Conexa appended
+      tl.to("#bq-h span", { autoAlpha: 0, filter: "blur(8px)", duration: 0.16, stagger: 0.02, ease: "power2.in" }, BAR - 0.2);
+      tl.to("#bq-shot", { scale: 1.9, x: -6, y: -440, duration: 0.6, ease: "power2.inOut" }, BAR - 0.1);
+      tl.fromTo("#bq-h2 span", { autoAlpha: 0, filter: "blur(8px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.07, ease: "power2.out" }, BAR + 0.12);
+      ["#bq-hl1", "#bq-hl2", "#bq-hl3"].forEach((id, i) => tl.to(id, { scaleX: 1, duration: 0.3, ease: "power3.out" }, BAR + 0.55 + i * B * 0.5));
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["bq"] = tl;
+    })();
+  </script>
+</template>

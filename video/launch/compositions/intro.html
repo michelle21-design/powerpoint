@@ -1,0 +1,86 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #541577; font-family: "Manrope", sans-serif; color: #fff; }
+    #in-kicker { position: absolute; z-index: 2; left: 266px; top: 352px; font-size: 46px; font-weight: 600; letter-spacing: -0.01em; color: #eadaff; }
+    #in-lock-wrap { position: absolute; left: 210px; top: 300px; width: 1500px; height: 500px; transform-origin: 50% 0%; }
+    #in-lock { position: absolute; left: 0; top: 0; width: 1500px; height: 500px; }
+    #in-copy { position: absolute; left: 210px; top: 430px; width: 860px; }
+    #in-against { font-size: 40px; font-weight: 600; color: #eadaff; }
+    #in-num { margin-top: 6px; font-size: 150px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+    #in-num b { color: #fcb903; font-weight: 800; }
+    #in-adults { margin-top: 12px; font-size: 52px; font-weight: 700; letter-spacing: -0.02em; }
+    #in-sphere { position: absolute; left: 1140px; top: 250px; width: 720px; height: 720px; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div id="in-kicker">Introducing</div>
+    <div id="in-lock-wrap"><img id="in-lock" src="assets/brand/conexa-bigquery-lockup.png" alt="Conexa for BigQuery" /></div>
+    <canvas id="in-sphere" width="1440" height="1440"></canvas>
+    <div id="in-copy">
+      <div id="in-against">Entity resolution against</div>
+      <div id="in-num"><span id="in-val">0</span><b>+</b></div>
+      <div id="in-adults">verified U.S. adults</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const B = 60 / 110.08, BAR = 4 * B;
+      const tl = gsap.timeline({ paused: true });
+
+      // Dot sphere: deterministic Fibonacci points, rotation and lighting from timeline time
+      const cv = document.getElementById("in-sphere");
+      const ctx = cv.getContext("2d");
+      const N = 1100, pts = [], order = [];
+      for (let i = 0; i < N; i++) {
+        const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963229728653;
+        pts.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+        order.push(((i * 7919) % N) / N); // fixed pseudo-random lighting order
+      }
+      const st = { t: 0, lit: 0 };
+      function draw() {
+        const W = cv.width, R = W * 0.42, c = W / 2;
+        ctx.clearRect(0, 0, W, W);
+        const a = 0.4 + st.t * 0.55, tx = 0.38;
+        const ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tx), stt = Math.sin(tx);
+        for (let i = 0; i < N; i++) {
+          const p = pts[i];
+          let x = p[0] * ca + p[2] * sa, z = -p[0] * sa + p[2] * ca, y = p[1];
+          const y2 = y * ct - z * stt, z2 = y * stt + z * ct;
+          const depth = (z2 + 1) / 2; // 0 back, 1 front
+          const lit = order[i] < st.lit;
+          ctx.globalAlpha = 0.18 + depth * 0.82;
+          ctx.fillStyle = lit ? "#fcb903" : "#b67eff";
+          const s = (lit ? 3.4 : 2.6) + depth * 3.2;
+          ctx.beginPath();
+          ctx.arc(c + x * R, c + y2 * R, s, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      const val = document.getElementById("in-val");
+      const ctr = { v: 0 };
+
+      gsap.set(["#in-copy", "#in-sphere"], { autoAlpha: 0 });
+
+      // Bar 4: "Introducing" + the real lockup, performed by a mask wipe and a settle
+      tl.fromTo("#in-kicker", { autoAlpha: 0, filter: "blur(8px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 0.04);
+      tl.fromTo("#in-lock", { clipPath: "inset(0% 100% 0% 0%)", scale: 1.06, filter: "blur(10px)" },
+        { clipPath: "inset(0% 0% 0% 0%)", scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.inOut" }, 0.14);
+
+      // Bar 5: the lockup carries up and shrinks; the sphere rises; the count runs
+      const b5 = BAR;
+      tl.to("#in-kicker", { autoAlpha: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, b5 - 0.2);
+      tl.to("#in-lock-wrap", { x: -375, y: -160, scale: 0.5, duration: 0.5, ease: "power2.inOut" }, b5 - 0.16);
+      tl.fromTo("#in-sphere", { autoAlpha: 0, y: 220, scale: 0.8, filter: "blur(12px)" }, { autoAlpha: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, b5 + 0.02);
+      tl.fromTo("#in-copy", { autoAlpha: 0, filter: "blur(10px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, b5 + 0.12);
+      tl.fromTo(ctr, { v: 0 }, { v: 260000000, duration: 1.4, ease: "expo.out", onUpdate: () => { val.textContent = Math.round(ctr.v).toLocaleString("en-US"); } }, b5 + 0.16);
+      tl.fromTo(st, { lit: 0 }, { lit: 0.62, duration: 1.5, ease: "power2.out", onUpdate: draw }, b5 + 0.2);
+      // Continuous slow turn across the whole scene
+      tl.fromTo(st, { t: 0 }, { t: 4.36, duration: 4.36, ease: "none", onUpdate: draw }, 0);
+
+      draw();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["intro"] = tl;
+    })();
+  </script>
+</template>

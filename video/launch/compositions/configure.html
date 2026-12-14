@@ -1,0 +1,75 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6f9fc; font-family: "Inter", sans-serif; }
+    #cf-ui { position: absolute; inset: 0; background: #f6f9fc; perspective: 1800px; }
+    #cf-grid { position: absolute; inset: 0; background-image: linear-gradient(#e6dcf5 1px, transparent 1px), linear-gradient(90deg, #e6dcf5 1px, transparent 1px); background-size: 120px 120px; background-position: -1px -1px; opacity: 0.45; }
+    #cf-card { position: absolute; left: 170px; top: 150px; width: 1580px; padding: 56px 64px 60px; background: #fff; border-radius: 20px; border: 2px solid #eadaff; box-shadow: 0 30px 70px rgba(70, 20, 120, 0.14); transform-origin: 50% 0%; }
+    #cf-step { display: flex; align-items: center; gap: 16px; font-size: 28px; font-weight: 700; color: #461478; }
+    #cf-step i { display: inline-flex; width: 44px; height: 44px; border-radius: 50%; background: #9747ff; color: #fff; font-style: normal; align-items: center; justify-content: center; font-size: 28px; }
+    #cf-h { margin-top: 26px; font-size: 82px; font-weight: 700; letter-spacing: -0.03em; color: #3b1d5c; line-height: 1; }
+    #cf-sub { margin-top: 18px; font-size: 32px; color: #757575; }
+    #cf-fields { margin-top: 44px; display: flex; gap: 36px; }
+    .cf-f { flex: 1; }
+    .cf-l { font-size: 28px; font-weight: 700; color: #461478; }
+    .cf-in { margin-top: 14px; height: 78px; border: 2px solid #d9d9d9; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; font-size: 32px; color: #1e1e1e; }
+    .cf-in.cf-on { border-color: #9747ff; }
+    .cf-in i { font-style: normal; color: #9a9a9a; font-size: 22px; }
+    #cf-meta { margin-top: 36px; background: #f6f9fc; border-radius: 12px; padding: 30px 34px; }
+    #cf-meta-t { font-size: 28px; font-weight: 700; color: #461478; }
+    .cf-mr { margin-top: 16px; font-size: 30px; color: #2c2c30; }
+    .cf-mr b { font-weight: 700; }
+    #cf-cols span { display: inline-block; margin-right: 10px; }
+    #cf-slam { position: absolute; inset: 0; background: #9747ff; display: flex; align-items: center; justify-content: center; }
+    #cf-word { font-family: "Manrope", sans-serif; font-size: 290px; font-weight: 800; letter-spacing: -0.05em; color: #fff; line-height: 1; }
+    #cf-word b { color: #fcb903; }
+  </style>
+  <div id="root" data-composition-id="configure" data-width="1920" data-height="1080">
+    <div id="cf-ui">
+      <div id="cf-grid"></div>
+      <div id="cf-card">
+        <div id="cf-step"><i>1</i>Input Data</div>
+        <div id="cf-h">Select your input data.</div>
+        <div id="cf-sub">Choose the BigQuery table you want to match.</div>
+        <div id="cf-fields">
+          <div class="cf-f"><div class="cf-l">Project</div><div class="cf-in" id="cf-in1"><span id="cf-v1">conexa-client</span><i>▾</i></div></div>
+          <div class="cf-f"><div class="cf-l">Dataset</div><div class="cf-in" id="cf-in2"><span id="cf-v2">inputdata</span><i>▾</i></div></div>
+          <div class="cf-f"><div class="cf-l">Table</div><div class="cf-in" id="cf-in3"><span id="cf-v3">input2</span><i>▾</i></div></div>
+        </div>
+        <div id="cf-meta">
+          <div id="cf-meta-t">Table metadata</div>
+          <div class="cf-mr" id="cf-rows"><b>Rows:</b> 1,800</div>
+          <div class="cf-mr" id="cf-cols"><b>Columns:</b> <span>l2mid,</span><span>firstname,</span><span>lastname,</span><span>addr1,</span><span>addr2,</span><span>city,</span><span>state,</span><span>zip</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="cf-slam"><div id="cf-word">CONFIGURE<b>.</b></div></div>
+  </div>
+  <script>
+    (function () {
+      const B = 60 / 110.08;
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(["#cf-v1", "#cf-v2", "#cf-v3", "#cf-rows", "#cf-cols span"], { autoAlpha: 0 });
+
+      // Slam the word on the downbeat, then whip left into the product
+      tl.fromTo("#cf-word", { scale: 1.3, filter: "blur(18px)", autoAlpha: 0 }, { scale: 1, filter: "blur(0px)", autoAlpha: 1, duration: 0.2, ease: "power4.out" }, 0);
+      const whip = 0.32;
+      tl.to("#cf-slam", { x: -1920, duration: 0.3, ease: "power3.inOut" }, whip);
+      tl.fromTo("#cf-ui", { x: 1920 }, { x: 0, duration: 0.3, ease: "power3.inOut" }, whip);
+      tl.fromTo("#cf-card", { rotationX: 16, y: 70, scale: 0.96 }, { rotationX: 0, y: 0, scale: 1, duration: 0.6, ease: "expo.out" }, whip + 0.12);
+
+      // The selections fill on the beats, then the metadata lands
+      [["#cf-v1", "#cf-in1"], ["#cf-v2", "#cf-in2"], ["#cf-v3", "#cf-in3"]].forEach(([v, box], i) => {
+        const at = whip + 0.3 + i * B * 0.5;
+        tl.set(box, { className: "cf-in cf-on" }, at);
+        tl.fromTo(v, { autoAlpha: 0, filter: "blur(8px)", x: -10 }, { autoAlpha: 1, filter: "blur(0px)", x: 0, duration: 0.14, ease: "power2.out" }, at);
+      });
+      const metaAt = whip + 0.3 + 1.5 * B;
+      tl.fromTo("#cf-rows", { autoAlpha: 0, filter: "blur(8px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, metaAt);
+      tl.fromTo("#cf-cols span", { autoAlpha: 0, filter: "blur(6px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.12, stagger: 0.04, ease: "power2.out" }, metaAt + 0.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["configure"] = tl;
+    })();
+  </script>
+</template>
