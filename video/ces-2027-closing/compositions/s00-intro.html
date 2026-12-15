@@ -2,32 +2,25 @@
   <style>
     @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
     #root { position: absolute; inset: 0; overflow: hidden; font-family: "Manrope", sans-serif; color: #ffffff; }
-    #s0-stage { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); }
+    #s0-stage { position: absolute; inset: 0; overflow: hidden; background: #1c1036; }
+    #s0-grad { position: absolute; inset: 0; background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); }
+    #s0-glow { position: absolute; left: 960px; top: 540px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%; background: radial-gradient(circle, rgba(151, 71, 255, 0.45) 0%, rgba(151, 71, 255, 0) 65%); }
     #s0-net { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
     #s0-copy { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-    #s0-kick { position: absolute; left: 0; top: 270px; width: 1920px; text-align: center; font-size: 34px; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; color: #eadaff; }
-    #s0-kick .tm { font-size: 0.5em; vertical-align: top; letter-spacing: 0; }
-    #s0-h { position: absolute; left: 0; top: 340px; width: 1920px; text-align: center; font-size: 128px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; color: #ffffff; }
-    #s0-h .dot { color: #fdb514; }
+    .s0-line { position: absolute; left: 0; top: 470px; width: 1920px; text-align: center; font-size: 104px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; color: #ffffff; }
+    #s0-l2 { color: #c9a6ff; }
+    .s0-line .dot { color: #fdb514; }
     .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
     .w { display: inline-block; }
-    #s0-sub { position: absolute; left: 0; top: 640px; width: 1920px; text-align: center; font-size: 48px; font-weight: 700; letter-spacing: -0.01em; color: #eadaff; }
-    #s0-pills { position: absolute; left: 0; top: 770px; width: 1920px; display: flex; justify-content: center; gap: 24px; }
-    .s0-p { display: flex; align-items: center; gap: 16px; padding: 18px 30px; border-radius: 999px; background: rgba(70, 20, 120, 0.45); border: 2px solid rgba(234, 218, 255, 0.45); font-size: 32px; font-weight: 800; color: #ffffff; white-space: nowrap; }
-    .s0-p b { font-size: 26px; font-weight: 800; color: #eadaff; }
   </style>
   <div id="root" data-composition-id="s00" data-width="1920" data-height="1080">
     <div id="s0-stage">
+      <div id="s0-grad"></div>
+      <div id="s0-glow"></div>
       <svg id="s0-net" viewBox="0 0 1920 1080"><g id="s0-lines"></g><g id="s0-nodes"></g></svg>
       <div id="s0-copy">
-        <div id="s0-kick">Conexa<span class="tm">™</span></div>
-        <div id="s0-h">Omnichannel identity<br />intelligence<span class="dot">.</span></div>
-        <div id="s0-sub">Three value pillars. Real proof points.</div>
-        <div id="s0-pills">
-          <div class="s0-p"><b>01</b>Faster time to value</div>
-          <div class="s0-p"><b>02</b>Greater transparency and control</div>
-          <div class="s0-p"><b>03</b>Flexible composability</div>
-        </div>
+        <div class="s0-line" id="s0-l1" style="top:420px">Better identity changes<br />what's possible<span class="dot">.</span></div>
+        <div class="s0-line" id="s0-l2">Let us show you<span class="dot">.</span></div>
       </div>
     </div>
   </div>
@@ -69,22 +62,29 @@
         el("circle", { cx: p[0], cy: p[1], r: gold ? 9 : 4 + r() * 4, fill: gold ? "#fdb514" : "#ffffff", "fill-opacity": gold ? 1 : 0.85, class: "s0-nd" }, nodes);
       });
 
-      gsap.set(["#s0-kick", "#s0-sub", ".s0-p"], { autoAlpha: 0 });
+      gsap.set(["#s0-grad", "#s0-glow", "#s0-l2"], { autoAlpha: 0 });
 
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(".s0-nd", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, stagger: { amount: 1.1, from: "random" }, ease: "back.out(3)" }, 0.1);
-      tl.to(".s0-ln", { attr: { "stroke-dashoffset": 0 }, duration: 0.5, stagger: { amount: 1.3, from: "center" }, ease: "power2.out" }, 0.5);
-      tl.fromTo("#s0-net", { scale: 1 }, { scale: 1.1, transformOrigin: "960px 540px", duration: 5.95, ease: "none" }, 0);
-      tl.to("#s0-net", { opacity: 0.35, duration: 0.8, ease: "power2.inOut" }, 1.5);
+      // A faint network assembles in the dark
+      tl.fromTo(".s0-nd", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, stagger: { amount: 2.2, from: "random" }, ease: "back.out(3)" }, 0.1);
+      tl.to(".s0-ln", { attr: { "stroke-dashoffset": 0 }, duration: 0.6, stagger: { amount: 3.4, from: "random" }, ease: "power2.out" }, 0.6);
+      tl.fromTo("#s0-net", { opacity: 0.28, scale: 1 }, { opacity: 0.28, scale: 1.06, transformOrigin: "960px 540px", duration: 4.9, ease: "none" }, 0);
 
-      tl.fromTo("#s0-kick", { autoAlpha: 0, y: 16, scale: 1.15 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.8, ease: "expo.out" }, 1.5);
-      tl.from(words(document.getElementById("s0-h")), { yPercent: 110, duration: 0.8, stagger: 0.08, ease: "expo.out" }, 1.7);
-      tl.fromTo("#s0-sub", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.6);
-      tl.fromTo(".s0-p", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.18, ease: "expo.out" }, 3.2);
+      // Line one, word by word, then a held beat
+      tl.from(words(document.getElementById("s0-l1")), { yPercent: 110, duration: 0.8, stagger: 0.13, ease: "expo.out" }, 0.4);
+      tl.to("#s0-l1", { autoAlpha: 0, y: -30, filter: "blur(8px)", duration: 0.45, ease: "power2.in" }, 3.0);
+      // Line two
+      tl.set("#s0-l2", { autoAlpha: 1 }, 3.45);
+      tl.from(words(document.getElementById("s0-l2")), { yPercent: 110, duration: 0.8, stagger: 0.12, ease: "expo.out" }, 3.45);
+      // The reveal: the brand gradient blooms and the network lights up
+      tl.fromTo("#s0-glow", { autoAlpha: 0, scale: 0.3 }, { autoAlpha: 1, scale: 1.4, duration: 1.4, ease: "power2.out" }, 4.5);
+      tl.to("#s0-grad", { autoAlpha: 1, duration: 1.1, ease: "power2.inOut" }, 4.9);
+      tl.to("#s0-net", { opacity: 0.55, scale: 1.1, transformOrigin: "960px 540px", duration: 1.05, ease: "power2.out" }, 4.9);
+      tl.to("#s0-l2", { color: "#ffffff", duration: 0.8 }, 5.0);
 
       // Push through into the first pillar
       tl.to("#s0-copy", { scale: 1.12, autoAlpha: 0, transformOrigin: "960px 540px", duration: 0.6, ease: "power3.in" }, 6.0);
-      tl.to("#s0-net", { scale: 1.6, opacity: 0, transformOrigin: "960px 540px", duration: 0.7, ease: "power3.in" }, 5.95);
+      tl.to("#s0-net", { scale: 1.6, opacity: 0, transformOrigin: "960px 540px", duration: 0.6, ease: "power3.in" }, 5.95);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["s00"] = tl;

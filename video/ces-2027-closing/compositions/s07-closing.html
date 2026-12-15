@@ -12,8 +12,10 @@
     .s7-card .t { margin-top: 16px; font-size: 42px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #ffffff; }
     .s7-card .bar { position: absolute; left: 38px; bottom: 32px; width: 80px; height: 6px; border-radius: 3px; background: #9747ff; transform-origin: 0 50%; }
     #s7-awl { position: absolute; left: 140px; top: 716px; font-size: 26px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #eadaff; }
-    .s7-aw { position: absolute; top: 766px; display: flex; align-items: center; gap: 26px; font-size: 34px; font-weight: 700; color: #ffffff; white-space: nowrap; }
-    .s7-aw .mk { width: 250px; height: 96px; border-radius: 18px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .s7-aw { position: absolute; top: 766px; display: flex; align-items: center; gap: 36px; color: #ffffff; white-space: nowrap; }
+    .s7-aw .aw-t { display: flex; flex-direction: column; gap: 6px; font-size: 54px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+    .s7-aw .aw-t small { font-size: 30px; font-weight: 600; letter-spacing: 0; color: #eadaff; }
+    .s7-aw .mk { width: 380px; height: 128px; border-radius: 18px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .s7-aw .mk img { display: block; width: auto; }
     #s7-brand { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center; gap: 56px; }
     #s7-brand .co { font-size: 108px; font-weight: 800; letter-spacing: -0.03em; color: #ffffff; }
@@ -30,9 +32,8 @@
         <div class="s7-card" id="s7-c1" style="left:700px"><div class="n">02</div><div class="t">Greater<br />transparency<br />and control.</div><div class="bar"></div></div>
         <div class="s7-card" id="s7-c2" style="left:1260px"><div class="n">03</div><div class="t">Flexible<br />composability.</div><div class="bar"></div></div>
         <div id="s7-awl">Industry recognition</div>
-        <div class="s7-aw" id="s7-a0" style="left:140px"><span class="mk"><img src="assets/partners/adexchanger-awards-2026.png" alt="AdExchanger Awards 2026" style="height:62px" /></span>Best Identity Technology</div>
-        <div class="s7-aw" id="s7-a1" style="left:940px"><span class="mk"><img src="assets/partners/snowflake-logo-cropped.svg" alt="Snowflake" style="height:46px" /></span>One to Watch, Modern<br />Marketing Data Stack</div>
-      </div>
+        <div class="s7-aw" id="s7-a0" style="left:140px"><span class="mk"><img src="assets/partners/adexchanger-awards-2026.png" alt="AdExchanger Awards 2026" style="height:84px" /></span><span class="aw-t">Best Identity Technology<small>2026 AdExchanger Awards</small></span></div>
+        </div>
 
       <svg id="s7-ring" viewBox="0 0 1920 1080">
         <circle id="s7-r1" cx="960" cy="540" r="10" fill="none" stroke="#fdb514" stroke-width="4" />
@@ -53,7 +54,7 @@
         return el.querySelectorAll(".w, .dot");
       }
       const stage = document.getElementById("s7-stage");
-      gsap.set([".s7-card", "#s7-awl", ".s7-aw", "#s7-co", "#s7-logo"], { autoAlpha: 0 });
+      gsap.set([".s7-card", "#s7-awl", "#s7-a0 .mk", "#s7-a0 .aw-t", "#s7-co", "#s7-logo"], { autoAlpha: 0 });
       gsap.set(".s7-card .bar", { scaleX: 0 });
       gsap.set("#s7-dv", { scaleY: 0 });
       gsap.set(["#s7-r1", "#s7-r2"], { opacity: 0 });
@@ -69,7 +70,8 @@
 
       // Industry recognition
       tl.fromTo("#s7-awl", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.4);
-      tl.fromTo(".s7-aw", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.5, stagger: 0.2, ease: "expo.out" }, 2.55);
+      tl.fromTo("#s7-a0 .mk", { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 2.55);
+      tl.fromTo("#s7-a0 .aw-t", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: "expo.out" }, 2.75);
 
       // Clear to the brand lockup
       tl.to("#s7-recap", { autoAlpha: 0, scale: 0.94, transformOrigin: "960px 540px", duration: 0.5, ease: "power3.in" }, 5.1);

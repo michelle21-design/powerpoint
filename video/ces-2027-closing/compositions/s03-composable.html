@@ -21,8 +21,8 @@
     .s3-pill { position: absolute; left: 1158px; width: 410px; height: 70px; border-radius: 999px; background: #ffffff; border: 3px solid #9747ff; display: flex; align-items: center; gap: 14px; padding: 0 24px; font-size: 30px; font-weight: 800; color: #461478; white-space: nowrap; }
     .s3-pill i { width: 16px; height: 16px; border-radius: 50%; background: #fdb514; flex-shrink: 0; }
     #s3-tab { position: absolute; left: 340px; top: 304px; padding: 10px 22px; border-radius: 12px; background: #9747ff; font-size: 28px; font-weight: 800; color: #ffffff; white-space: nowrap; }
-    .s3-out { position: absolute; left: 1200px; width: 560px; height: 104px; border-radius: 22px; background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); display: flex; align-items: center; gap: 22px; padding: 0 32px; font-size: 38px; font-weight: 800; letter-spacing: -0.01em; color: #ffffff; white-space: nowrap; box-shadow: 0 14px 34px rgba(70, 20, 120, 0.22); }
-    .s3-out i { width: 22px; height: 22px; border-radius: 50%; background: #fdb514; flex-shrink: 0; }
+    .s3-out { position: absolute; width: 352px; height: 140px; border-radius: 22px; background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-size: 28px; font-weight: 800; letter-spacing: -0.01em; color: #ffffff; white-space: nowrap; box-shadow: 0 14px 34px rgba(70, 20, 120, 0.22); }
+    .s3-out svg { width: 46px; height: 46px; display: block; fill: none; stroke: #eadaff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .s3-foot { position: absolute; left: 140px; bottom: 48px; font-size: 24px; font-weight: 500; color: #4a4458; }
   </style>
   <div id="root" data-composition-id="s03" data-width="1920" data-height="1080">
@@ -77,10 +77,12 @@
 
       <!-- Delivery options connect to the customer's existing stack -->
       <svg class="s3-svg" id="s3-csvg" viewBox="0 0 1920 1080"><g id="s3-linesC"></g></svg>
-      <div class="s3-out" id="s3-k0" style="top:360px"><i></i>Analytics</div>
-      <div class="s3-out" id="s3-k1" style="top:488px"><i></i>Activation</div>
-      <div class="s3-out" id="s3-k2" style="top:616px"><i></i>Measurement</div>
-      <div class="s3-out" id="s3-k3" style="top:744px"><i></i>Customer data</div>
+      <div class="s3-out" id="s3-k0" style="left:1066px; top:400px"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><circle cx="17" cy="8.5" r="2.6" /><path d="M17.5 14.2c2.5.4 4 2.6 4 5.8" /></svg>Audience Development</div>
+      <div class="s3-out" id="s3-k1" style="left:1434px; top:400px"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2z" /></svg>Activation</div>
+      <div class="s3-out" id="s3-k2" style="left:1066px; top:560px"><svg viewBox="0 0 24 24"><path d="M5 20v-4M9.5 20v-7M14 20v-5M18.5 20v-9" /><path d="M4 10l5-4 4 3 7-5" /><path d="M16.5 4H20v3.5" /></svg>Analytics</div>
+      <div class="s3-out" id="s3-k3" style="left:1434px; top:560px"><svg viewBox="0 0 24 24"><path d="M4 20h16" /><rect x="5.5" y="12" width="3.6" height="8" rx="1" /><rect x="10.2" y="7" width="3.6" height="13" rx="1" /><rect x="14.9" y="10" width="3.6" height="10" rx="1" /></svg>Measurement</div>
+      <div class="s3-out" id="s3-k4" style="left:1066px; top:720px"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4" /><path d="M3 21c0-4 3-7 7-7 1.5 0 2.8.3 3.9 1" /><path d="M15 18.5l2 2 4.2-4.2" /></svg>Personalization</div>
+      <div class="s3-out" id="s3-k5" style="left:1434px; top:720px"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4" /><path d="M3 21c0-4 3-7 7-7 1.5 0 2.8.3 3.9 1" /><path d="M18 14.5v6M15 17.5h6" /></svg>Customer Acquisition</div>
 
       <div class="s3-foot" id="s3-foot">Snowflake is a trademark of Snowflake Inc. Databricks is a trademark of Databricks, Inc. Google BigQuery is a trademark of Google LLC.</div>
     </div>
@@ -111,7 +113,7 @@
       conn("M 624 720 L 848 720", gD, "s3-d");
       conn("M 1072 720 C 1110 720 1115 655 1156 655", gB, "s3-b");
       conn("M 1072 720 C 1110 720 1115 785 1156 785", gB, "s3-b");
-      [412, 540, 668, 796].forEach((y) => conn(`M 986 630 C 1090 630 1090 ${y} 1196 ${y}`, gC, "s3-c"));
+      [470, 630, 790].forEach((y) => conn(`M 986 630 C 1030 630 1030 ${y} 1062 ${y}`, gC, "s3-c"));
 
       const stage = document.getElementById("s3-stage");
       gsap.set(["#s3-sA", "#s3-sB", "#s3-sC", ".s3-logo", "#s3-hub", "#s3-datalbl", ".s3-pill", "#s3-tab", ".s3-out", "#s3-foot", "#s3-db", "#s3-lock", "#s3-orbit"], { autoAlpha: 0 });
@@ -156,9 +158,9 @@
       tl.fromTo("#s3-sC", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 10.45);
       tl.to("#s3-dia", { scale: 0.62, x: -411, transformOrigin: "960px 630px", duration: 0.9, ease: "power3.inOut" }, 10.4);
       tl.to(".s3-c", { attr: { "stroke-dashoffset": 0 }, duration: 0.5, stagger: 0.12, ease: "power2.out" }, 11.1);
-      tl.fromTo(".s3-out", { autoAlpha: 0, x: 50 }, { autoAlpha: 1, x: 0, duration: 0.55, stagger: 0.12, ease: "expo.out" }, 11.3);
+      tl.fromTo(".s3-out", { autoAlpha: 0, y: 40, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, stagger: 0.1, ease: "expo.out" }, 11.3);
       tl.to(".s3-cf", { opacity: 1, duration: 0.3 }, 11.8);
-      tl.fromTo(".s3-out i", { scale: 0 }, { scale: 1, duration: 0.4, stagger: 0.12, ease: "back.out(3)" }, 11.7);
+      tl.fromTo(".s3-out svg", { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.45, stagger: 0.1, ease: "back.out(3)" }, 11.5);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["s03"] = tl;
