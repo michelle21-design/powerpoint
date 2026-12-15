@@ -12,18 +12,19 @@
   </head>
   <body>
     <!--
-      Adstra CES 2027 closing proof-point sequence. 66 s, 30 fps, 1920 x 1080.
-      Scene starts: 01 0s, 02 9s, 03 19s, 04 26s, 05 34s, 06 46s, 07 57s. See SPEC.md.
-      No music yet: add an <audio> on the track lane once the track is chosen, then snap cuts to its BPM.
+      Adstra CES 2027 closing proof-point sequence. 85.5 s, 30 fps, 1920 x 1080.
+      Each scene overlaps the one before by 0.5 s and wipes in over it, so the lanes alternate.
+      Scene starts: 01 0s, 02 9.5s, 03 20s, 04 35.5s, 05 49s, 06 64s, 07 76.5s.
+      No music yet: add an <audio> on lane 2 once the track is chosen, then snap the scene starts to its bars.
     -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="66" data-width="1920" data-height="1080">
-      <div id="s01" data-composition-id="s01" data-composition-src="compositions/s01-faster.html" data-start="0" data-duration="9" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
-      <div id="s02" data-composition-id="s02" data-composition-src="compositions/s02-control.html" data-start="9" data-duration="10" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
-      <div id="s03" data-composition-id="s03" data-composition-src="compositions/s03-composable.html" data-start="19" data-duration="7" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
-      <div id="s04" data-composition-id="s04" data-composition-src="compositions/s04-coverage.html" data-start="26" data-duration="8" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
-      <div id="s05" data-composition-id="s05" data-composition-src="compositions/s05-quality.html" data-start="34" data-duration="12" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
-      <div id="s06" data-composition-id="s06" data-composition-src="compositions/s06-incremental.html" data-start="46" data-duration="11" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
-      <div id="s07" data-composition-id="s07" data-composition-src="compositions/s07-closing.html" data-start="57" data-duration="9" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="85.5" data-width="1920" data-height="1080">
+      <div id="s01" data-composition-id="s01" data-composition-src="compositions/s01-faster.html" data-start="0" data-duration="10" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="s02" data-composition-id="s02" data-composition-src="compositions/s02-control.html" data-start="9.5" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="s03" data-composition-id="s03" data-composition-src="compositions/s03-composable.html" data-start="20" data-duration="16" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3"></div>
+      <div id="s04" data-composition-id="s04" data-composition-src="compositions/s04-coverage.html" data-start="35.5" data-duration="14" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:4"></div>
+      <div id="s05" data-composition-id="s05" data-composition-src="compositions/s05-quality.html" data-start="49" data-duration="15.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="s06" data-composition-id="s06" data-composition-src="compositions/s06-incremental.html" data-start="64" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:6"></div>
+      <div id="s07" data-composition-id="s07" data-composition-src="compositions/s07-closing.html" data-start="76.5" data-duration="9" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:7"></div>
     </div>
     <script>
       window.__timelines = window.__timelines || {};

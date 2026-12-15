@@ -1,69 +1,154 @@
 <template>
   <style>
     @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
-    #root { position: absolute; inset: 0; overflow: hidden; background: #9747ff; font-family: "Manrope", sans-serif; color: #ffffff; }
-    .h1 { position: absolute; left: 140px; top: 100px; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #ffffff; }
-    #venn { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-    #hero { position: absolute; left: 1060px; top: 260px; font-size: 150px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #ffffff; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    #hero-cap { position: absolute; left: 1060px; top: 470px; width: 760px; font-size: 40px; font-weight: 600; line-height: 1.25; color: #ffffff; }
-    .stat { position: absolute; left: 1060px; width: 780px; font-size: 38px; font-weight: 600; line-height: 1.25; color: #ffffff; }
-    .stat b { font-weight: 800; color: #461478; }
-    .lab { position: absolute; font-size: 28px; font-weight: 700; color: #ffffff; }
-    .foot { position: absolute; left: 140px; bottom: 70px; font-size: 28px; font-weight: 500; color: #ffffff; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Manrope", sans-serif; color: #1e1e1e; }
+    #s6-stage { position: absolute; inset: 0; overflow: hidden; background-color: #f6f9fc; }
+    .s6-h { position: absolute; left: 140px; top: 96px; font-size: 92px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: #461478; white-space: nowrap; }
+    .s6-h .dot { color: #9747ff; }
+    .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+    .w { display: inline-block; }
+    #s6-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .s6-lab { position: absolute; font-size: 28px; font-weight: 800; white-space: nowrap; }
+    .s6-stat { position: absolute; left: 1120px; width: 680px; font-size: 36px; font-weight: 600; line-height: 1.25; color: #4a4458; }
+    .s6-stat b { display: block; font-size: 72px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: #461478; }
+    #s6-hero { position: absolute; left: 1110px; top: 600px; font-size: 148px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: #fdb514; white-space: nowrap; font-variant-numeric: tabular-nums; transform-origin: 0% 60%; }
+    #s6-herocap { position: absolute; left: 1120px; top: 760px; font-size: 50px; font-weight: 800; letter-spacing: -0.015em; color: #ffffff; white-space: nowrap; }
+    #s6-ex { position: absolute; left: 1120px; top: 850px; font-size: 44px; font-weight: 700; color: #eadaff; white-space: nowrap; }
+    #s6-ex b { font-size: 72px; font-weight: 800; letter-spacing: -0.035em; color: #fdb514; margin-right: 14px; font-variant-numeric: tabular-nums; }
+    .s6-foot { position: absolute; left: 140px; bottom: 44px; font-size: 24px; font-weight: 500; color: #4a4458; }
   </style>
   <div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
-    <div class="h1" id="h1">See what you're missing.</div>
+    <div id="s6-stage">
+      <div class="s6-h" id="s6-h">See what you're missing<span class="dot">.</span></div>
+      <svg id="s6-svg" viewBox="0 0 1920 1080">
+        <g id="s6-dots"></g>
+      </svg>
+      <div class="s6-lab" id="s6-lad" style="left:170px; top:300px; color:#461478; font-size:36px;">Adstra</div>
+      <div class="s6-lab" id="s6-la" style="left:720px; top:360px; color:#9747ff;">Competitor A</div>
+      <div class="s6-lab" id="s6-lb" style="left:720px; top:840px; color:#8d63c2;">Competitor B</div>
+      <div class="s6-lab" id="s6-lab" style="left:720px; top:790px; color:#8d63c2;">Competitors A + B</div>
 
-    <svg id="venn" viewBox="0 0 1920 1080">
-      <circle id="c-adstra" cx="520" cy="590" r="270" fill="#fdb514" fill-opacity="0.92" />
-      <circle id="c-a" cx="800" cy="440" r="230" fill="none" stroke="#ffffff" stroke-width="4" />
-      <circle id="c-b" cx="800" cy="720" r="230" fill="none" stroke="#ffffff" stroke-width="4" />
-    </svg>
-    <div class="lab" id="lab-adstra" style="left:360px; top:560px; color:#461478; font-size:44px; font-weight:800;">Adstra</div>
-    <div class="lab" id="lab-a" style="left:880px; top:200px;">Competitor A</div>
-    <div class="lab" id="lab-b" style="left:1000px; top:990px;">Competitor B</div>
+      <div class="s6-stat" id="s6-s1" style="top:300px"><b>Up to 14x</b>as many unique IDs identified.</div>
+      <div class="s6-stat" id="s6-s2" style="top:440px"><b>Nearly 4x</b>as many unique IDs as two competing providers combined.</div>
+      <div id="s6-hero">0.0 million</div>
+      <div id="s6-herocap">incremental IDs.</div>
+      <div id="s6-ex"><b id="s6-pct">0%</b>exclusive to Adstra.</div>
 
-    <div id="hero">0.0 million</div>
-    <div id="hero-cap">incremental IDs not identified by either competing provider.</div>
-
-    <div class="stat" id="s1" style="top:610px"><b>Up to 14x</b> as many unique IDs identified as a competing provider.</div>
-    <div class="stat" id="s2" style="top:730px"><b>Nearly 4x</b> as many unique IDs as both competitors combined.</div>
-    <div class="stat" id="s3" style="top:850px"><b>96%</b> of Adstra-identified IDs exclusive to Adstra in the comparison.</div>
-
-    <div class="foot" id="foot">Third-party visitor intelligence evaluation.</div>
+      <div class="s6-foot" id="s6-foot">Third-party visitor intelligence evaluation. Dot counts are illustrative.</div>
+    </div>
   </div>
   <script>
     (function () {
+      const NS = "http://www.w3.org/2000/svg";
+      function el(tag, attrs, parent) {
+        const e = document.createElementNS(NS, tag);
+        for (const k in attrs) e.setAttribute(k, attrs[k]);
+        parent.appendChild(e);
+        return e;
+      }
+      function words(el) {
+        const parts = el.innerHTML.split(/(<span class="dot">.<\/span>)/);
+        el.innerHTML = parts[0].trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ") + (parts[1] || "");
+        return el.querySelectorAll(".w, .dot");
+      }
+      function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+      // Evenly spread points in a disc (sunflower layout), with a little seeded jitter
+      function disc(n, cx, cy, r, seed, half) {
+        const rand = rng(seed), out = [];
+        let i = 0, k = 0;
+        while (out.length < n && k < n * 4) {
+          const rr = r * Math.sqrt((k + 0.5) / (half ? n * 2 : n)), th = k * 2.39996;
+          k++;
+          const x = cx + rr * Math.cos(th) + (rand() - 0.5) * 8, y = cy + rr * Math.sin(th) + (rand() - 0.5) * 8;
+          if (half === "top" && y > cy) continue;
+          if (half === "bottom" && y <= cy) continue;
+          out.push([x, y]); i++;
+        }
+        return out;
+      }
+
+      const NA = 360, NA0 = 90, NC = 70;
+      const MERGE = [830, 625], MR = 150;
+      // Adstra: a small cluster that grows; its first 90 dots spread out to make room
+      const a1 = disc(NA0, 430, 610, 150, 11);
+      const a2 = disc(NA, 500, 625, 330, 12);
+      // Keep the first 90 dots' relative layout as the cluster grows
+      const a2first = a1.map(([x, y]) => [500 + (x - 430) * 2.2, 625 + (y - 610) * 2.2]);
+      const A = [], B = [];
+      const ca1 = disc(NC, 610, 515, 120, 21), ca2 = disc(NC, 790, 470, 105, 22), ca3 = disc(NC, MERGE[0], MERGE[1], MR, 23, "top");
+      const cb1 = disc(NC, 610, 715, 120, 31), cb2 = disc(NC, 790, 790, 105, 32), cb3 = disc(NC, MERGE[0], MERGE[1], MR, 33, "bottom");
+
+      const g = document.getElementById("s6-dots");
+      // New Adstra dots fill the grown disc, skipping spots the first 90 already cover
+      const fill = a2.filter(([x, y]) => !a2first.some(([fx, fy]) => Math.hypot(fx - x, fy - y) < 15)).slice(0, NA - NA0);
+      const adstra = [];
+      a1.forEach((p, i) => adstra.push({ s1: p, s2: a2first[i], first: true }));
+      fill.forEach((p) => adstra.push({ s1: p, s2: p, first: false }));
+      adstra.forEach((d) => {
+        d.overlap = Math.hypot(d.s2[0] - MERGE[0], d.s2[1] - MERGE[1]) < MR + 6;
+        d.el = el("circle", { cx: d.s1[0], cy: d.s1[1], r: 6, fill: "#461478", class: "s6-ad " + (d.first ? "s6-ad1" : "s6-ad2") + (d.overlap ? " s6-ov" : " s6-exc") }, g);
+      });
+      const comp = (pts1, pts2, pts3, color, cls) => pts1.map((p, i) => el("circle", { cx: p[0], cy: p[1], r: 6, fill: color, "fill-opacity": 0.85, class: "s6-c " + cls, "data-x2": pts2[i][0], "data-y2": pts2[i][1], "data-x3": pts3[i % pts3.length][0], "data-y3": pts3[i % pts3.length][1] }, g));
+      comp(ca1, ca2, ca3, "#9747ff", "s6-ca");
+      comp(cb1, cb2, cb3, "#b48cf0", "s6-cb");
+      // Adstra on top of the competitors
+      adstra.forEach((d) => g.appendChild(d.el));
+
+      const stage = document.getElementById("s6-stage");
+      gsap.set([".s6-lab", ".s6-stat", "#s6-hero", "#s6-herocap", "#s6-ex", "#s6-foot"], { autoAlpha: 0 });
+      gsap.set(".s6-ad2", { autoAlpha: 0 });
+
       const tl = gsap.timeline({ paused: true });
-      gsap.set(["#c-adstra", "#c-a", "#c-b", "#hero", "#hero-cap", ".stat", ".lab", "#foot"], { autoAlpha: 0 });
-      gsap.set("#c-adstra", { scale: 0.6, transformOrigin: "520px 590px" });
-      gsap.set(["#c-a", "#c-b"], { scale: 1.2, transformOrigin: "800px 580px" });
+      tl.fromTo(stage, { clipPath: "inset(0px 100% 0px 0px)" }, { clipPath: "inset(0px 0% 0px 0px)", duration: 0.7, ease: "power3.inOut" }, 0);
+      tl.from(words(document.getElementById("s6-h")), { yPercent: 110, duration: 0.7, stagger: 0.06, ease: "expo.out" }, 0.3);
 
-      tl.fromTo("#h1", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.2);
+      // Three overlapping groups of IDs
+      tl.fromTo(".s6-ad1", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, stagger: { amount: 0.9, from: "random" }, ease: "back.out(3)" }, 0.8);
+      tl.fromTo(".s6-c", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, stagger: { amount: 0.9, from: "random" }, ease: "back.out(3)" }, 0.9);
+      tl.fromTo(["#s6-lad", "#s6-la", "#s6-lb"], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.1, ease: "power2.out" }, 1.6);
+      tl.to("#s6-foot", { autoAlpha: 1, duration: 0.4 }, 1.8);
 
-      // Adstra's identifiers fill its circle; competitors come in around them
-      tl.to("#c-adstra", { autoAlpha: 1, scale: 1, duration: 0.8, ease: "expo.out" }, 0.6);
-      tl.to(["#c-a", "#c-b"], { autoAlpha: 1, scale: 1, duration: 0.7, stagger: 0.15, ease: "power3.out" }, 1.2);
-      tl.to(".lab", { autoAlpha: 1, duration: 0.4, stagger: 0.1 }, 1.8);
+      // Up to 14x: Adstra's group expands well beyond the others
+      tl.fromTo("#s6-s1", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.8);
+      tl.to(".s6-ad1", { attr: { cx: (i) => a2first[i][0], cy: (i) => a2first[i][1] }, duration: 1.2, ease: "expo.inOut" }, 2.9);
+      tl.fromTo(".s6-ad2", { autoAlpha: 0, scale: 0, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.35, stagger: { amount: 1.3, from: "center" }, ease: "back.out(3)" }, 3.3);
+      tl.to(".s6-c", { attr: { cx: (i, e) => +e.getAttribute("data-x2"), cy: (i, e) => +e.getAttribute("data-y2") }, duration: 1.2, ease: "expo.inOut" }, 2.9);
+      tl.to("#s6-lad", { x: 0, y: -10, duration: 1.0, ease: "expo.inOut" }, 2.9);
+      tl.to("#s6-la", { x: 180, y: -20, duration: 1.2, ease: "expo.inOut" }, 2.9);
+      tl.to("#s6-lb", { x: 180, y: 70, duration: 1.2, ease: "expo.inOut" }, 2.9);
 
-      // Hero statistic counts up to 13.9 million
-      const o = { v: 0 };
-      const write = () => { document.getElementById("hero").textContent = o.v.toFixed(1) + " million"; };
-      tl.fromTo("#hero", { autoAlpha: 0, filter: "blur(12px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.4, ease: "power2.out" }, 1.4);
-      tl.to(o, { v: 13.9, duration: 1.4, ease: "power3.out", onUpdate: write, onComplete: write }, 1.5);
-      tl.to("#hero-cap", { autoAlpha: 1, duration: 0.5, ease: "power2.out" }, 2.6);
+      // Nearly 4x: the two competitors combined
+      tl.fromTo("#s6-s2", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.0);
+      tl.to("#s6-s1", { opacity: 0.45, duration: 0.4 }, 5.0);
+      tl.to(".s6-c", { attr: { cx: (i, e) => +e.getAttribute("data-x3"), cy: (i, e) => +e.getAttribute("data-y3") }, duration: 1.0, ease: "expo.inOut" }, 5.1);
+      tl.to(["#s6-la", "#s6-lb"], { autoAlpha: 0, duration: 0.3 }, 5.1);
+      tl.fromTo("#s6-lab", { autoAlpha: 0, x: 0, y: 10 }, { autoAlpha: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out" }, 5.9);
 
-      // Slow breathing move on the Adstra circle so the hold stays alive
-      tl.to("#c-adstra", { scale: 1.04, duration: 4.2, ease: "sine.inOut", yoyo: true, repeat: 1, transformOrigin: "520px 590px" }, 6.6);
+      // 13.9 million: lights down, Adstra's exclusive IDs light up
+      tl.to(stage, { backgroundColor: "#2a0c4e", duration: 0.8, ease: "power2.inOut" }, 7.2);
+      tl.to("#s6-h", { color: "#ffffff", duration: 0.8 }, 7.2);
+      tl.to("#s6-h .dot", { color: "#fdb514", duration: 0.8 }, 7.2);
+      tl.to(".s6-stat", { color: "#c9a6ff", opacity: 0.55, duration: 0.8 }, 7.2);
+      tl.to(".s6-stat b", { color: "#ffffff", duration: 0.8 }, 7.2);
+      tl.to("#s6-lad", { color: "#fdb514", duration: 0.8 }, 7.2);
+      tl.to("#s6-lab", { color: "#c9a6ff", opacity: 0.6, duration: 0.8 }, 7.2);
+      tl.to("#s6-foot", { color: "#c9a6ff", duration: 0.8 }, 7.2);
+      tl.to([".s6-c", ".s6-ov"], { opacity: 0.18, duration: 0.8 }, 7.3);
+      tl.to(".s6-exc", { attr: { fill: "#fdb514", r: 6.5 }, duration: 0.4, stagger: { amount: 0.9, from: "random" }, ease: "power2.out" }, 7.4);
+      const o = { v: 0 }, hero = document.getElementById("s6-hero");
+      const write = () => { hero.textContent = o.v.toFixed(1) + " million"; };
+      tl.fromTo("#s6-hero", { autoAlpha: 0, y: 40, filter: "blur(14px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 7.6);
+      tl.to(o, { v: 13.9, duration: 1.6, ease: "power3.out", onUpdate: write, onComplete: write }, 7.6);
+      tl.fromTo("#s6-herocap", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 8.1);
+      tl.to("#s6-hero", { scale: 1.06, duration: 0.14, ease: "power2.out" }, 9.2);
+      tl.to("#s6-hero", { scale: 1, duration: 0.5, ease: "back.out(2.5)" }, 9.34);
 
-      // The overlap fades so the exclusive region carries the scene
-      tl.to(["#c-a", "#c-b"], { attr: { "stroke-opacity": 0.35 }, duration: 0.8, ease: "power2.inOut" }, 3.2);
-      tl.to("#c-a, #c-b", { autoAlpha: 0.35, duration: 0.8, ease: "power2.inOut" }, 3.2);
-
-      tl.to("#s1", { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, 3.0);
-      tl.to("#s2", { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, 4.0);
-      tl.to("#s3", { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, 5.0);
-      tl.to("#foot", { autoAlpha: 1, duration: 0.4, ease: "power2.out" }, 6.0);
+      // 96% exclusive to Adstra
+      const p = { v: 0 }, pct = document.getElementById("s6-pct");
+      const wp = () => { pct.textContent = Math.round(p.v) + "%"; };
+      tl.fromTo("#s6-ex", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 9.9);
+      tl.to(p, { v: 96, duration: 1.1, ease: "power2.out", onUpdate: wp, onComplete: wp }, 9.95);
+      tl.to("#s6-dots", { scale: 1.03, svgOrigin: "500 625", duration: 2.5, ease: "sine.inOut" }, 10.0);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["s06"] = tl;

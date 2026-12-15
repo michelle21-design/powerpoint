@@ -1,45 +1,83 @@
 <template>
   <style>
     @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
-    #root { position: absolute; inset: 0; overflow: hidden; background: #461478; font-family: "Manrope", sans-serif; color: #ffffff; }
-    .h1 { position: absolute; left: 140px; top: 150px; width: 1500px; font-size: 80px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; color: #ffffff; }
-    .pt { position: absolute; left: 140px; font-size: 56px; font-weight: 700; letter-spacing: -0.01em; color: #eadaff; }
-    .pt span { color: #fdb514; margin-right: 26px; }
-    .aw-lab { position: absolute; left: 140px; top: 760px; font-size: 28px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #fdb514; }
-    .aw { position: absolute; left: 140px; display: flex; align-items: center; gap: 28px; font-size: 34px; font-weight: 600; color: #ffffff; }
-    .aw .mark { width: 260px; height: 56px; display: flex; align-items: center; flex-shrink: 0; }
-    .aw .mark img { max-height: 56px; max-width: 260px; width: auto; height: auto; display: block; }
-    #brand { position: absolute; left: 1080px; top: 780px; display: flex; align-items: center; gap: 34px; }
-    #brand .co { font-size: 56px; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; }
-    #brand .div { width: 2px; height: 90px; background: #9747ff; }
-    #brand img { width: 320px; height: auto; display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Manrope", sans-serif; color: #ffffff; }
+    #s7-stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 50%, #5b1f99 0%, #461478 55%, #300d55 100%); }
+    .s7-h { position: absolute; left: 140px; top: 110px; width: 1640px; font-size: 88px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; color: #ffffff; }
+    .s7-h .dot { color: #fdb514; }
+    .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+    .w { display: inline-block; }
+    .s7-card { position: absolute; top: 360px; width: 520px; height: 310px; border-radius: 26px; background: rgba(255, 255, 255, 0.07); border: 2px solid rgba(201, 166, 255, 0.45); padding: 34px 38px; }
+    .s7-card .n { font-size: 34px; font-weight: 800; letter-spacing: 0.06em; color: #fdb514; }
+    .s7-card .t { margin-top: 16px; font-size: 42px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #ffffff; }
+    .s7-card .bar { position: absolute; left: 38px; bottom: 32px; width: 80px; height: 6px; border-radius: 3px; background: #9747ff; transform-origin: 0 50%; }
+    #s7-awl { position: absolute; left: 140px; top: 716px; font-size: 26px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #fdb514; }
+    .s7-aw { position: absolute; top: 766px; display: flex; align-items: center; gap: 26px; font-size: 34px; font-weight: 700; color: #ffffff; white-space: nowrap; }
+    .s7-aw .mk { width: 250px; height: 96px; border-radius: 18px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .s7-aw .mk img { display: block; width: auto; }
+    #s7-brand { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center; gap: 56px; }
+    #s7-brand .co { font-size: 108px; font-weight: 800; letter-spacing: -0.03em; color: #ffffff; }
+    #s7-brand .dv { width: 4px; height: 150px; border-radius: 2px; background: #fdb514; }
+    #s7-brand img { width: 520px; height: auto; display: block; }
+    #s7-ring { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
   </style>
   <div id="root" data-composition-id="s07" data-width="1920" data-height="1080">
-    <div class="h1" id="h1">Award-winning omnichannel identity intelligence.</div>
+    <div id="s7-stage">
+      <div id="s7-recap">
+        <div class="s7-h" id="s7-h">Award-winning omnichannel identity intelligence<span class="dot">.</span></div>
+        <div class="s7-card" id="s7-c0" style="left:140px"><div class="n">01</div><div class="t">Faster time<br />to value.</div><div class="bar"></div></div>
+        <div class="s7-card" id="s7-c1" style="left:700px"><div class="n">02</div><div class="t">Greater<br />transparency<br />and control.</div><div class="bar"></div></div>
+        <div class="s7-card" id="s7-c2" style="left:1260px"><div class="n">03</div><div class="t">Flexible<br />composability.</div><div class="bar"></div></div>
+        <div id="s7-awl">Industry recognition</div>
+        <div class="s7-aw" id="s7-a0" style="left:140px"><span class="mk"><img src="assets/partners/adexchanger-awards-2026.png" alt="AdExchanger Awards 2026" style="height:62px" /></span>Best Identity Technology</div>
+        <div class="s7-aw" id="s7-a1" style="left:940px"><span class="mk"><img src="assets/partners/snowflake-logo-cropped.svg" alt="Snowflake" style="height:46px" /></span>One to Watch, Modern<br />Marketing Data Stack</div>
+      </div>
 
-    <div class="pt" id="p1" style="top:440px"><span>01</span>Faster time to value.</div>
-    <div class="pt" id="p2" style="top:540px"><span>02</span>Greater transparency and control.</div>
-    <div class="pt" id="p3" style="top:640px"><span>03</span>Flexible composability.</div>
-
-    <div class="aw-lab" id="awl">Industry recognition</div>
-    <div class="aw" id="aw1" style="top:800px"><span class="mark"><img src="assets/partners/adexchanger-awards-2026.png" alt="AdExchanger Awards 2026" /></span>Best Identity Technology</div>
-    <div class="aw" id="aw2" style="top:872px"><span class="mark"><img src="assets/partners/snowflake-logo.svg" alt="Snowflake" /></span>One to Watch, Modern Marketing Data Stack</div>
-
-    <div id="brand">
-      <div class="co">Conexa™</div>
-      <div class="div"></div>
-      <img src="assets/brand/adstra-logo-white.svg" alt="Adstra" />
+      <svg id="s7-ring" viewBox="0 0 1920 1080">
+        <circle id="s7-r1" cx="960" cy="540" r="10" fill="none" stroke="#fdb514" stroke-width="4" />
+        <circle id="s7-r2" cx="960" cy="540" r="10" fill="none" stroke="#9747ff" stroke-width="3" />
+      </svg>
+      <div id="s7-brand" data-layout-allow-overflow>
+        <div class="co" id="s7-co">Conexa™</div>
+        <div class="dv" id="s7-dv"></div>
+        <img id="s7-logo" src="assets/brand/adstra-logo-white.svg" alt="Adstra" />
+      </div>
     </div>
   </div>
   <script>
     (function () {
-      const tl = gsap.timeline({ paused: true });
-      gsap.set(["#p1", "#p2", "#p3", "#awl", "#aw1", "#aw2", "#brand"], { autoAlpha: 0 });
+      function words(el) {
+        const parts = el.innerHTML.split(/(<span class="dot">.<\/span>)/);
+        el.innerHTML = parts[0].trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ") + (parts[1] || "");
+        return el.querySelectorAll(".w, .dot");
+      }
+      const stage = document.getElementById("s7-stage");
+      gsap.set([".s7-card", "#s7-awl", ".s7-aw", "#s7-co", "#s7-logo"], { autoAlpha: 0 });
+      gsap.set(".s7-card .bar", { scaleX: 0 });
+      gsap.set("#s7-dv", { scaleY: 0 });
+      gsap.set(["#s7-r1", "#s7-r2"], { opacity: 0 });
 
-      tl.fromTo("#h1", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.2);
-      tl.fromTo(["#p1", "#p2", "#p3"], { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.5, stagger: 0.5, ease: "expo.out" }, 1.4);
-      tl.to(["#awl", "#aw1", "#aw2"], { autoAlpha: 1, duration: 0.5, stagger: 0.12, ease: "power2.out" }, 4.0);
-      tl.fromTo("#brand", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "expo.out" }, 5.4);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(stage, { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1150px at 960px 540px)", duration: 0.7, ease: "power3.inOut" }, 0);
+      tl.from(words(document.getElementById("s7-h")), { yPercent: 110, duration: 0.7, stagger: 0.06, ease: "expo.out" }, 0.3);
+
+      // The three pillars, recapped
+      tl.fromTo(".s7-card", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.22, ease: "expo.out" }, 1.1);
+      tl.to(".s7-card .bar", { scaleX: 1, duration: 0.5, stagger: 0.22, ease: "power3.out" }, 1.5);
+      tl.to(".s7-card .bar", { backgroundColor: "#fdb514", duration: 0.3, stagger: 0.22 }, 2.1);
+
+      // Industry recognition
+      tl.fromTo("#s7-awl", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.4);
+      tl.fromTo(".s7-aw", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.5, stagger: 0.2, ease: "expo.out" }, 2.55);
+
+      // Clear to the brand lockup
+      tl.to("#s7-recap", { autoAlpha: 0, scale: 0.94, transformOrigin: "960px 540px", duration: 0.5, ease: "power3.in" }, 5.1);
+      tl.fromTo("#s7-r1", { opacity: 1, attr: { r: 10, "stroke-width": 8 } }, { opacity: 0, attr: { r: 900, "stroke-width": 1 }, duration: 1.4, ease: "power3.out", immediateRender: false }, 5.5);
+      tl.fromTo("#s7-r2", { opacity: 1, attr: { r: 10, "stroke-width": 6 } }, { opacity: 0, attr: { r: 700, "stroke-width": 1 }, duration: 1.4, ease: "power3.out", immediateRender: false }, 5.6);
+      tl.to("#s7-dv", { scaleY: 1, duration: 0.5, ease: "expo.out" }, 5.55);
+      tl.fromTo("#s7-co", { autoAlpha: 0, x: 60 }, { autoAlpha: 1, x: 0, duration: 0.7, ease: "expo.out" }, 5.65);
+      tl.fromTo("#s7-logo", { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 0.7, ease: "expo.out" }, 5.65);
+      tl.fromTo("#s7-brand", { scale: 1 }, { scale: 1.04, duration: 3.0, ease: "sine.out" }, 6.0);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["s07"] = tl;
