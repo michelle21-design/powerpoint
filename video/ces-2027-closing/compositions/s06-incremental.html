@@ -7,15 +7,15 @@
     .s6-h .dot { color: #9747ff; }
     .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
     .w { display: inline-block; }
-    #s6-dark { position: absolute; inset: 0; background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); }
+    #s6-dark { position: absolute; inset: 0; background: radial-gradient(circle at 30% 58%, #3a1a6e 0%, #1c1036 62%); }
     #s6-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
     .s6-lab { position: absolute; font-size: 28px; font-weight: 800; white-space: nowrap; }
-    .s6-stat { position: absolute; left: 1120px; width: 680px; font-size: 36px; font-weight: 600; line-height: 1.25; color: #4a4458; }
-    .s6-stat b { display: block; font-size: 72px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: #461478; }
-    #s6-hero { position: absolute; left: 1110px; top: 600px; font-size: 148px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: #ffffff; white-space: nowrap; font-variant-numeric: tabular-nums; transform-origin: 0% 60%; }
-    #s6-herocap { position: absolute; left: 1120px; top: 760px; font-size: 50px; font-weight: 800; letter-spacing: -0.015em; color: #ffffff; white-space: nowrap; }
-    #s6-ex { position: absolute; left: 1120px; top: 850px; font-size: 44px; font-weight: 700; color: #eadaff; white-space: nowrap; }
-    #s6-ex b { font-size: 72px; font-weight: 800; letter-spacing: -0.035em; color: #ffffff; margin-right: 14px; font-variant-numeric: tabular-nums; }
+    .s6-stat { position: absolute; left: 1180px; width: 620px; font-size: 32px; font-weight: 600; line-height: 1.25; color: #4a4458; }
+    .s6-stat b { display: block; margin-bottom: 6px; font-size: 64px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: #461478; }
+    #s6-hero { position: absolute; left: 1174px; top: 650px; font-size: 118px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: #ffffff; white-space: nowrap; font-variant-numeric: tabular-nums; transform-origin: 0% 60%; }
+    #s6-herocap { position: absolute; left: 1180px; top: 786px; font-size: 46px; font-weight: 800; letter-spacing: -0.015em; color: #ffffff; white-space: nowrap; }
+    #s6-ex { position: absolute; left: 1180px; top: 864px; font-size: 40px; font-weight: 700; color: #eadaff; white-space: nowrap; }
+    #s6-ex b { font-size: 64px; font-weight: 800; letter-spacing: -0.035em; color: #ffffff; margin-right: 14px; font-variant-numeric: tabular-nums; }
     .s6-foot { position: absolute; left: 140px; bottom: 44px; font-size: 24px; font-weight: 500; color: #4a4458; }
   </style>
   <div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
@@ -23,15 +23,17 @@
       <div id="s6-dark"></div>
       <div class="s6-h" id="s6-h">See what you're missing<span class="dot">.</span></div>
       <svg id="s6-svg" viewBox="0 0 1920 1080">
+        <defs><filter id="s6-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
         <g id="s6-dots"></g>
+        <g id="s6-halo" filter="url(#s6-glow)"></g>
       </svg>
-      <div class="s6-lab" id="s6-lad" style="left:170px; top:300px; color:#461478; font-size:36px;">Adstra</div>
-      <div class="s6-lab" id="s6-la" style="left:720px; top:360px; color:#9747ff;">Competitor A</div>
-      <div class="s6-lab" id="s6-lb" style="left:720px; top:840px; color:#8d63c2;">Competitor B</div>
-      <div class="s6-lab" id="s6-lab" style="left:720px; top:790px; color:#8d63c2;">Competitors A + B</div>
+      <div class="s6-lab" id="s6-lad" style="left:170px; top:300px; color:#9747ff; font-size:36px;">Adstra</div>
+      <div class="s6-lab" id="s6-la" style="left:720px; top:360px; color:#6b6b78;">Competitor A</div>
+      <div class="s6-lab" id="s6-lb" style="left:720px; top:840px; color:#6b6b78;">Competitor B</div>
+      <div class="s6-lab" id="s6-lab" style="left:720px; top:790px; color:#6b6b78;">Competitors A + B</div>
 
-      <div class="s6-stat" id="s6-s1" style="top:300px"><b>Up to 14x</b>as many unique IDs identified.</div>
-      <div class="s6-stat" id="s6-s2" style="top:440px"><b>Nearly 4x</b>as many unique IDs as two competing providers combined.</div>
+      <div class="s6-stat" id="s6-s1" style="top:290px"><b>Up to 14x</b>as many unique IDs identified.</div>
+      <div class="s6-stat" id="s6-s2" style="top:450px"><b>Nearly 4x</b>as many unique IDs as two competing providers combined.</div>
       <div id="s6-hero">0.0 million</div>
       <div id="s6-herocap">incremental IDs.</div>
       <div id="s6-ex"><b id="s6-pct">0%</b>exclusive to Adstra.</div>
@@ -88,13 +90,16 @@
       fill.forEach((p) => adstra.push({ s1: p, s2: p, first: false }));
       adstra.forEach((d) => {
         d.overlap = Math.hypot(d.s2[0] - MERGE[0], d.s2[1] - MERGE[1]) < MR + 6;
-        d.el = el("circle", { cx: d.s1[0], cy: d.s1[1], r: 6, fill: "#461478", class: "s6-ad " + (d.first ? "s6-ad1" : "s6-ad2") + (d.overlap ? " s6-ov" : " s6-exc") }, g);
+        d.el = el("circle", { cx: d.s1[0], cy: d.s1[1], r: 6, fill: "#9747ff", class: "s6-ad " + (d.first ? "s6-ad1" : "s6-ad2") + (d.overlap ? " s6-ov" : " s6-exc") }, g);
       });
       const comp = (pts1, pts2, pts3, color, cls) => pts1.map((p, i) => el("circle", { cx: p[0], cy: p[1], r: 6, fill: color, "fill-opacity": 0.85, class: "s6-c " + cls, "data-x2": pts2[i][0], "data-y2": pts2[i][1], "data-x3": pts3[i % pts3.length][0], "data-y3": pts3[i % pts3.length][1] }, g));
-      comp(ca1, ca2, ca3, "#9747ff", "s6-ca");
-      comp(cb1, cb2, cb3, "#b48cf0", "s6-cb");
+      comp(ca1, ca2, ca3, "#8c8c99", "s6-ca");
+      comp(cb1, cb2, cb3, "#c4c4cc", "s6-cb");
       // Adstra on top of the competitors
       adstra.forEach((d) => g.appendChild(d.el));
+      // A glowing twin for each exclusive Adstra ID, lit in the dark beat
+      const halo = document.getElementById("s6-halo");
+      adstra.filter((d) => !d.overlap).forEach((d) => el("circle", { cx: d.s2[0], cy: d.s2[1], r: 7, fill: "#b57dff", class: "s6-hl", opacity: 0 }, halo));
 
       const stage = document.getElementById("s6-stage");
       gsap.set([".s6-lab", ".s6-stat", "#s6-hero", "#s6-herocap", "#s6-ex", "#s6-foot"], { autoAlpha: 0 });
@@ -133,11 +138,11 @@
       tl.to("#s6-h .dot", { color: "#fdb514", duration: 0.8 }, 7.2);
       tl.to(".s6-stat", { color: "#eadaff", opacity: 0.6, duration: 0.8 }, 7.2);
       tl.to(".s6-stat b", { color: "#ffffff", duration: 0.8 }, 7.2);
-      tl.to("#s6-lad", { color: "#ffffff", duration: 0.8 }, 7.2);
-      tl.to("#s6-lab", { color: "#eadaff", opacity: 0.7, duration: 0.8 }, 7.2);
+      tl.to("#s6-lad", { color: "#c9a6ff", duration: 0.8 }, 7.2);
+      tl.to("#s6-lab", { color: "#8c8c99", duration: 0.8 }, 7.2);
       tl.to("#s6-foot", { color: "#ffffff", duration: 0.8 }, 7.2);
-      tl.to([".s6-c", ".s6-ov"], { opacity: 0.18, duration: 0.8 }, 7.3);
-      tl.to(".s6-exc", { attr: { fill: "#fdb514", r: 6.5 }, duration: 0.4, stagger: { amount: 0.9, from: "random" }, ease: "power2.out" }, 7.4);
+      tl.to([".s6-c", ".s6-ov"], { opacity: 0.16, duration: 0.8 }, 7.3);
+      tl.fromTo(".s6-hl", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: { amount: 0.9, from: "random" }, ease: "power2.out" }, 7.4);
       const o = { v: 0 }, hero = document.getElementById("s6-hero");
       const write = () => { hero.textContent = o.v.toFixed(1) + " million"; };
       tl.fromTo("#s6-hero", { autoAlpha: 0, y: 40, filter: "blur(14px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 7.6);
@@ -151,7 +156,7 @@
       const wp = () => { pct.textContent = Math.round(p.v) + "%"; };
       tl.fromTo("#s6-ex", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 9.9);
       tl.to(p, { v: 96, duration: 1.1, ease: "power2.out", onUpdate: wp, onComplete: wp }, 9.95);
-      tl.to("#s6-dots", { scale: 1.03, svgOrigin: "500 625", duration: 2.5, ease: "sine.inOut" }, 10.0);
+      tl.to(["#s6-dots", "#s6-halo"], { scale: 1.03, svgOrigin: "500 625", duration: 2.5, ease: "sine.inOut" }, 10.0);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["s06"] = tl;

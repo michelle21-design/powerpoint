@@ -4,8 +4,8 @@ Standalone HyperFrames project for the CES 2027 closing video. It is separate fr
 
 ## Current state
 
-- **Version:** v4, Dec 15 2026. v2 rebuilt the video from the updated storyboard, v3 applied the first round of review notes, and v4 adds the suspense intro copy, the six marketing outcomes and the AdExchanger-only award.
-- **Length:** 89 s, 1920x1080, 30 fps.
+- **Version:** v5, Dec 15 2026. v2 rebuilt the video from the updated storyboard, v3 applied the first round of review notes, v4 added the suspense intro copy, the six marketing outcomes and the AdExchanger-only award. v5 adds the glowing constellation intro, a smaller trademark footnote, slower s05 and s07, gray competitor dots and a reworked text column in s06.
+- **Length:** 96.5 s, 1920x1080, 30 fps.
 - **Render:** the latest MP4 in `renders/` (silent). Re-render with `npm run render`.
 - **Check:** `npx hyperframes check` passes with 0 errors. The remaining warnings:
   - `film_silent`: no music bed has been added yet.
@@ -20,14 +20,14 @@ Each scene starts 0.5 s before the previous one ends and wipes in over it (circl
 
 | Scene | Start | Dur | Storyboard section | What happens |
 |---|---|---|---|---|
-| s00-intro | 0 s | 7 s | Intro (added in v3, reworded in v4) | Suspense open on near-black purple with a faint identity network assembling. "Better identity changes what's possible." reveals word by word, then "Let us show you." The brand gradient blooms, the network lights up, and the camera zooms through into s01. |
+| s00-intro | 0 s | 7 s | Intro (added in v3, reworded in v4) | Suspense open on near-black purple with a constellation assembling: stars with soft halos (gold halos on the gold stars), a few twinkling, joined by thin faint lines. "Better identity changes what's possible." reveals word by word, then "Let us show you." The brand gradient blooms, the network lights up, and the camera zooms through into s01. |
 | s01-faster | 6.5 s | 10 s | Faster time to value | A clock rewinds 3.5 hours → 17 minutes ("down from 3.5 hours" is struck out). Then a signature → implementation → launch timeline races across six weeks. The big numbers use gradient text. |
 | s02-control | 16 s | 11 s | Greater transparency and control | An identity graph lights its connections level by level. **Level 1 is the strongest** (gold, thickest) and level 6 the weakest, with "Strongest"/"Weakest" legend labels. Then five validation dimensions flow into a five-segment ICS score ring. |
-| s03-composable | 26.5 s | 15 s | Flexible composability | Conexa™ hub with Snowflake, Databricks, Google BigQuery and "Your data". A boundary draws around "Your cloud environment" for zero data egress, with identity resolution and enrichment inside it. The environment then shrinks left and connects directly to six marketing outcome cards with line icons: Audience Development, Activation, Analytics, Measurement, Personalization and Customer Acquisition. |
+| s03-composable | 26.5 s | 15 s | Flexible composability (trademark footnote at 18px) | Conexa™ hub with Snowflake, Databricks, Google BigQuery and "Your data". A boundary draws around "Your cloud environment" for zero data egress, with identity resolution and enrichment inside it. The environment then shrinks left and connects directly to six marketing outcome cards with line icons: Audience Development, Activation, Analytics, Measurement, Personalization and Customer Acquisition. |
 | s04-coverage | 41 s | 12 s | The difference is in the data | Three beats: HEM (5.7x), MAID (82%), IP (4.6x). Each beat has Adstra's gold icons accumulating against a competing provider's row. The third-party evaluation sentence sits in the footnote. |
-| s05-quality | 52.5 s | 15.5 s | But a match is only part of the story | A statement card, then a pull back to Adstra, Vendor A and Vendor B: 2/18/735, 7/217/10, 3/190/9. Ends on "Greater coverage. Less over-association." |
-| s06-incremental | 67.5 s | 13 s | See what you're missing | Three overlapping dot groups. Adstra expands (up to 14x), the competitors merge (nearly 4x). Then the purple gradient fades in and Adstra's exclusive dots turn gold for 13.9 million and 96%. |
-| s07-closing | 80 s | 9 s | Not in the storyboard; kept from v1 | Three pillar cards and one featured award, Best Identity Technology (2026 AdExchanger Awards). Then the Conexa™ + Adstra lockup with a smaller ™. Snowflake was removed from this slide. |
+| s05-quality | 52.5 s | 20.5 s (slowed in v5) | But a match is only part of the story | A statement card, then a pull back to Adstra, Vendor A and Vendor B: 2/18/735, 7/217/10, 3/190/9. Ends on "Greater coverage. Less over-association." |
+| s06-incremental | 72.5 s | 13 s | See what you're missing | Three overlapping dot groups: Adstra in Electric Lavender, competitors in two grays. Adstra expands (up to 14x), the competitors merge (nearly 4x). Then the scene darkens to near-black purple, the competitor and overlap dots fade, and Adstra's exclusive dots glow for 13.9 million and 96%. Text column at x 1180, width 620. |
+| s07-closing | 85 s | 11.5 s (slowed in v5) | Not in the storyboard; kept from v1 | Three pillar cards and one featured award, Best Identity Technology (2026 AdExchanger Awards). Then the Conexa™ + Adstra lockup with a smaller ™. Snowflake was removed from this slide. |
 
 Scene files live in `compositions/`. `index.html` is the root timeline and references each scene with `data-composition-src`. Each scene's ids are prefixed (`s1-`, `s2-` and so on) so selectors never collide.
 

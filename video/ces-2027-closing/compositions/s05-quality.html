@@ -87,9 +87,9 @@
       const svg = document.getElementById("s5-svg");
       const CX = [400, 960, 1520], CY = 560, R = 165;
       const seqs = [
-        { key: "a", t: 3.4, end: 6.8, ctr: "person", sat: "ip", counts: [2, 18, 735], cap: "#s5-ca" },
-        { key: "b", t: 7.0, end: 10.3, ctr: "device", sat: "person", counts: [7, 217, 10], cap: "#s5-cb" },
-        { key: "c", t: 10.5, end: 99, ctr: "device", sat: "house", counts: [3, 190, 9], cap: "#s5-cc" }
+        { key: "a", t: 3.4, end: 8.2, ctr: "person", sat: "ip", counts: [2, 18, 735], cap: "#s5-ca" },
+        { key: "b", t: 8.4, end: 13.2, ctr: "device", sat: "person", counts: [7, 217, 10], cap: "#s5-cb" },
+        { key: "c", t: 13.4, end: 99, ctr: "device", sat: "house", counts: [3, 190, 9], cap: "#s5-cc" }
       ];
       const glow = document.getElementById("s5-glow");
       seqs.forEach((s, si) => {
@@ -139,15 +139,15 @@
         tl.fromTo(".s5-ctr-" + s.key, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, t + 0.1);
         s.counts.forEach((n, j) => {
           const crowded = n > 24;
-          const st = crowded ? { amount: 1.7, from: "random" } : { each: 0.14 };
+          const st = crowded ? { amount: 2.6, from: "random" } : { each: 0.2 };
           tl.to(`.s5-ln-${s.key}${j}`, { attr: { "stroke-dashoffset": 0 }, duration: 0.4, stagger: st, ease: "power2.out" }, t + 0.35);
           const sats = document.querySelectorAll('.s5-sat-' + s.key + j);
           tl.fromTo(sats, { x: (i, e) => +e.getAttribute("data-dx"), y: (i, e) => +e.getAttribute("data-dy"), autoAlpha: 0 }, { x: 0, y: 0, autoAlpha: 1, duration: 0.4, stagger: st, ease: "power2.out" }, t + 0.35);
-          if (crowded) tl.fromTo(`#s5-p-${s.key}-${j}`, { rotation: 0 }, { rotation: 9, svgOrigin: `${CX[j]} ${CY}`, duration: 3.3, ease: "sine.inOut" }, t);
+          if (crowded) tl.fromTo(`#s5-p-${s.key}-${j}`, { rotation: 0 }, { rotation: 9, svgOrigin: `${CX[j]} ${CY}`, duration: 4.6, ease: "sine.inOut" }, t);
           const numEl = document.getElementById('s5-n-' + s.key + '-' + j), o = { v: 0 };
           const write = () => { numEl.textContent = Math.round(o.v).toLocaleString("en-US"); };
           tl.fromTo(numEl, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" }, t + 0.35);
-          tl.to(o, { v: n, duration: crowded ? 1.9 : 0.8, ease: crowded ? "power2.in" : "power2.out", onUpdate: write, onComplete: write }, t + 0.4);
+          tl.to(o, { v: n, duration: crowded ? 2.8 : 1.0, ease: crowded ? "power2.in" : "power2.out", onUpdate: write, onComplete: write }, t + 0.4);
         });
         if (s.end < 99) {
           tl.to("#s5-seq-" + s.key, { autoAlpha: 0, scale: 0.92, svgOrigin: "960 560", duration: 0.3, ease: "power2.in" }, s.end - 0.3);
@@ -157,11 +157,11 @@
       });
 
       // Contrast: Adstra stays contained while the noise falls back
-      tl.to("#s5-cc", { autoAlpha: 0, y: -20, duration: 0.3, ease: "power2.in" }, 13.2);
-      tl.fromTo("#s5-cz", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 13.45);
-      tl.to(["#s5-p-c-1", "#s5-p-c-2", "#s5-n-c-1", "#s5-n-c-2"], { opacity: 0.22, duration: 0.6, ease: "power2.inOut" }, 13.4);
-      tl.fromTo("#s5-glow", { autoAlpha: 0, scale: 0.8, svgOrigin: "400 560" }, { autoAlpha: 1, scale: 1, svgOrigin: "400 560", duration: 0.7, ease: "back.out(1.6)" }, 13.5);
-      tl.to("#s5-p-c-0", { scale: 1.1, svgOrigin: "400 560", duration: 0.7, ease: "back.out(1.6)" }, 13.5);
+      tl.to("#s5-cc", { autoAlpha: 0, y: -20, duration: 0.3, ease: "power2.in" }, 18.2);
+      tl.fromTo("#s5-cz", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 18.45);
+      tl.to(["#s5-p-c-1", "#s5-p-c-2", "#s5-n-c-1", "#s5-n-c-2"], { opacity: 0.22, duration: 0.6, ease: "power2.inOut" }, 18.4);
+      tl.fromTo("#s5-glow", { autoAlpha: 0, scale: 0.8, svgOrigin: "400 560" }, { autoAlpha: 1, scale: 1, svgOrigin: "400 560", duration: 0.7, ease: "back.out(1.6)" }, 18.5);
+      tl.to("#s5-p-c-0", { scale: 1.1, svgOrigin: "400 560", duration: 0.7, ease: "back.out(1.6)" }, 18.5);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["s05"] = tl;
