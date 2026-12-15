@@ -7,18 +7,20 @@
     .s6-h .dot { color: #9747ff; }
     .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
     .w { display: inline-block; }
+    #s6-dark { position: absolute; inset: 0; background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); }
     #s6-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
     .s6-lab { position: absolute; font-size: 28px; font-weight: 800; white-space: nowrap; }
     .s6-stat { position: absolute; left: 1120px; width: 680px; font-size: 36px; font-weight: 600; line-height: 1.25; color: #4a4458; }
     .s6-stat b { display: block; font-size: 72px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: #461478; }
-    #s6-hero { position: absolute; left: 1110px; top: 600px; font-size: 148px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: #fdb514; white-space: nowrap; font-variant-numeric: tabular-nums; transform-origin: 0% 60%; }
+    #s6-hero { position: absolute; left: 1110px; top: 600px; font-size: 148px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: #ffffff; white-space: nowrap; font-variant-numeric: tabular-nums; transform-origin: 0% 60%; }
     #s6-herocap { position: absolute; left: 1120px; top: 760px; font-size: 50px; font-weight: 800; letter-spacing: -0.015em; color: #ffffff; white-space: nowrap; }
     #s6-ex { position: absolute; left: 1120px; top: 850px; font-size: 44px; font-weight: 700; color: #eadaff; white-space: nowrap; }
-    #s6-ex b { font-size: 72px; font-weight: 800; letter-spacing: -0.035em; color: #fdb514; margin-right: 14px; font-variant-numeric: tabular-nums; }
+    #s6-ex b { font-size: 72px; font-weight: 800; letter-spacing: -0.035em; color: #ffffff; margin-right: 14px; font-variant-numeric: tabular-nums; }
     .s6-foot { position: absolute; left: 140px; bottom: 44px; font-size: 24px; font-weight: 500; color: #4a4458; }
   </style>
   <div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
     <div id="s6-stage">
+      <div id="s6-dark"></div>
       <div class="s6-h" id="s6-h">See what you're missing<span class="dot">.</span></div>
       <svg id="s6-svg" viewBox="0 0 1920 1080">
         <g id="s6-dots"></g>
@@ -97,6 +99,7 @@
       const stage = document.getElementById("s6-stage");
       gsap.set([".s6-lab", ".s6-stat", "#s6-hero", "#s6-herocap", "#s6-ex", "#s6-foot"], { autoAlpha: 0 });
       gsap.set(".s6-ad2", { autoAlpha: 0 });
+      gsap.set("#s6-dark", { autoAlpha: 0 });
 
       const tl = gsap.timeline({ paused: true });
       tl.fromTo(stage, { clipPath: "inset(0px 100% 0px 0px)" }, { clipPath: "inset(0px 0% 0px 0px)", duration: 0.7, ease: "power3.inOut" }, 0);
@@ -125,14 +128,14 @@
       tl.fromTo("#s6-lab", { autoAlpha: 0, x: 0, y: 10 }, { autoAlpha: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out" }, 5.9);
 
       // 13.9 million: lights down, Adstra's exclusive IDs light up
-      tl.to(stage, { backgroundColor: "#2a0c4e", duration: 0.8, ease: "power2.inOut" }, 7.2);
+      tl.to("#s6-dark", { autoAlpha: 1, duration: 0.8, ease: "power2.inOut" }, 7.2);
       tl.to("#s6-h", { color: "#ffffff", duration: 0.8 }, 7.2);
       tl.to("#s6-h .dot", { color: "#fdb514", duration: 0.8 }, 7.2);
-      tl.to(".s6-stat", { color: "#c9a6ff", opacity: 0.55, duration: 0.8 }, 7.2);
+      tl.to(".s6-stat", { color: "#eadaff", opacity: 0.6, duration: 0.8 }, 7.2);
       tl.to(".s6-stat b", { color: "#ffffff", duration: 0.8 }, 7.2);
-      tl.to("#s6-lad", { color: "#fdb514", duration: 0.8 }, 7.2);
-      tl.to("#s6-lab", { color: "#c9a6ff", opacity: 0.6, duration: 0.8 }, 7.2);
-      tl.to("#s6-foot", { color: "#c9a6ff", duration: 0.8 }, 7.2);
+      tl.to("#s6-lad", { color: "#ffffff", duration: 0.8 }, 7.2);
+      tl.to("#s6-lab", { color: "#eadaff", opacity: 0.7, duration: 0.8 }, 7.2);
+      tl.to("#s6-foot", { color: "#ffffff", duration: 0.8 }, 7.2);
       tl.to([".s6-c", ".s6-ov"], { opacity: 0.18, duration: 0.8 }, 7.3);
       tl.to(".s6-exc", { attr: { fill: "#fdb514", r: 6.5 }, duration: 0.4, stagger: { amount: 0.9, from: "random" }, ease: "power2.out" }, 7.4);
       const o = { v: 0 }, hero = document.getElementById("s6-hero");

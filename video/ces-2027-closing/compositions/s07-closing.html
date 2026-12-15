@@ -2,21 +2,22 @@
   <style>
     @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
     #root { position: absolute; inset: 0; overflow: hidden; font-family: "Manrope", sans-serif; color: #ffffff; }
-    #s7-stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 50%, #5b1f99 0%, #461478 55%, #300d55 100%); }
+    #s7-stage { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); }
     .s7-h { position: absolute; left: 140px; top: 110px; width: 1640px; font-size: 88px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; color: #ffffff; }
     .s7-h .dot { color: #fdb514; }
     .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
     .w { display: inline-block; }
-    .s7-card { position: absolute; top: 360px; width: 520px; height: 310px; border-radius: 26px; background: rgba(255, 255, 255, 0.07); border: 2px solid rgba(201, 166, 255, 0.45); padding: 34px 38px; }
-    .s7-card .n { font-size: 34px; font-weight: 800; letter-spacing: 0.06em; color: #fdb514; }
+    .s7-card { position: absolute; top: 360px; width: 520px; height: 310px; border-radius: 26px; background: rgba(70, 20, 120, 0.35); border: 2px solid rgba(234, 218, 255, 0.4); padding: 34px 38px; }
+    .s7-card .n { font-size: 34px; font-weight: 800; letter-spacing: 0.06em; color: #eadaff; }
     .s7-card .t { margin-top: 16px; font-size: 42px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #ffffff; }
     .s7-card .bar { position: absolute; left: 38px; bottom: 32px; width: 80px; height: 6px; border-radius: 3px; background: #9747ff; transform-origin: 0 50%; }
-    #s7-awl { position: absolute; left: 140px; top: 716px; font-size: 26px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #fdb514; }
+    #s7-awl { position: absolute; left: 140px; top: 716px; font-size: 26px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #eadaff; }
     .s7-aw { position: absolute; top: 766px; display: flex; align-items: center; gap: 26px; font-size: 34px; font-weight: 700; color: #ffffff; white-space: nowrap; }
     .s7-aw .mk { width: 250px; height: 96px; border-radius: 18px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .s7-aw .mk img { display: block; width: auto; }
     #s7-brand { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center; gap: 56px; }
     #s7-brand .co { font-size: 108px; font-weight: 800; letter-spacing: -0.03em; color: #ffffff; }
+    #s7-brand .tm { font-size: 0.32em; vertical-align: top; position: relative; top: 0.3em; margin-left: 0.04em; font-weight: 700; }
     #s7-brand .dv { width: 4px; height: 150px; border-radius: 2px; background: #fdb514; }
     #s7-brand img { width: 520px; height: auto; display: block; }
     #s7-ring { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
@@ -38,7 +39,7 @@
         <circle id="s7-r2" cx="960" cy="540" r="10" fill="none" stroke="#9747ff" stroke-width="3" />
       </svg>
       <div id="s7-brand" data-layout-allow-overflow>
-        <div class="co" id="s7-co">Conexa™</div>
+        <div class="co" id="s7-co">Conexa<span class="tm">™</span></div>
         <div class="dv" id="s7-dv"></div>
         <img id="s7-logo" src="assets/brand/adstra-logo-white.svg" alt="Adstra" />
       </div>

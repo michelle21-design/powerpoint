@@ -2,28 +2,26 @@
   <style>
     @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
     #root { position: absolute; inset: 0; overflow: hidden; font-family: "Manrope", sans-serif; color: #ffffff; }
-    #s4-stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 75% 60%, #5b1f99 0%, #461478 50%, #300d55 100%); }
+    #s4-stage { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); }
     .s4-h { position: absolute; left: 140px; top: 96px; font-size: 92px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: #ffffff; white-space: nowrap; }
     .s4-h .dot { color: #fdb514; }
     .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
     .w { display: inline-block; }
-    #s4-sub { position: absolute; left: 140px; top: 212px; font-size: 50px; font-weight: 700; letter-spacing: -0.015em; color: #fdb514; white-space: nowrap; }
-    #s4-body { position: absolute; left: 140px; top: 330px; width: 1400px; font-size: 44px; font-weight: 600; line-height: 1.35; color: #eadaff; }
+    #s4-sub { position: absolute; left: 140px; top: 212px; font-size: 50px; font-weight: 700; letter-spacing: -0.015em; color: #eadaff; white-space: nowrap; }
     .s4-up { position: absolute; left: 140px; top: 372px; font-size: 46px; font-weight: 700; color: #ffffff; }
-    .s4-met { position: absolute; left: 128px; top: 420px; font-size: 240px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: #fdb514; white-space: nowrap; font-variant-numeric: tabular-nums; transform-origin: 0% 60%; }
+    .s4-met { position: absolute; left: 128px; top: 420px; font-size: 240px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: #ffffff; white-space: nowrap; font-variant-numeric: tabular-nums; transform-origin: 0% 60%; }
     .s4-desc { position: absolute; left: 140px; top: 690px; width: 700px; font-size: 50px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; color: #ffffff; }
     .s4-tag { position: absolute; left: 960px; font-size: 26px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
     #s4-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-    .s4-foot { position: absolute; left: 140px; bottom: 48px; font-size: 24px; font-weight: 500; color: #eadaff; }
+    .s4-foot { position: absolute; left: 140px; bottom: 40px; width: 1640px; font-size: 23px; font-weight: 500; line-height: 1.4; color: #ffffff; }
   </style>
   <div id="root" data-composition-id="s04" data-width="1920" data-height="1080">
     <div id="s4-stage">
       <div class="s4-h" id="s4-h">The difference is in the data<span class="dot">.</span></div>
       <div id="s4-sub">Superior omnichannel identity resolution</div>
-      <div id="s4-body">A third-party evaluation demonstrated Adstra's ability to deliver greater digital identity coverage across key identifiers at both the individual and household levels.</div>
 
-      <div class="s4-tag" id="s4-tagA" style="top:378px; color:#fdb514;">Adstra</div>
-      <div class="s4-tag" id="s4-tagC" style="top:650px; color:#c9a6ff;">Competing provider</div>
+      <div class="s4-tag" id="s4-tagA" style="top:378px; color:#ffffff;">Adstra</div>
+      <div class="s4-tag" id="s4-tagC" style="top:650px; color:#eadaff;">Competing provider</div>
       <svg id="s4-svg" viewBox="0 0 1920 1080"></svg>
 
       <div class="s4-up" id="s4-up">Up to</div>
@@ -36,7 +34,7 @@
       <div class="s4-met s4-b2" id="s4-m2">0.0x</div>
       <div class="s4-desc s4-b2">the IP match rate.</div>
 
-      <div class="s4-foot" id="s4-foot">Source: Third-party digital identity graph evaluation of 1MM consumer records. Icon counts are illustrative.</div>
+      <div class="s4-foot" id="s4-foot">A third-party evaluation demonstrated Adstra's ability to deliver greater digital identity coverage across key identifiers at both the individual and household levels. Source: Third-party digital identity graph evaluation of 1MM consumer records. Icon counts are illustrative.</div>
     </div>
   </div>
   <script>
@@ -74,9 +72,9 @@
 
       // Illustrative unit counts keep each comparison's ratio: 46/8 = 5.75x, 40/22 = 1.82x, 46/10 = 4.6x
       const beats = [
-        { type: "hem", a: 46, c: 8, to: 5.7, dec: 1, suf: "x", at: 3.4 },
-        { type: "maid", a: 40, c: 22, to: 82, dec: 0, suf: "%", at: 6.9 },
-        { type: "ip", a: 46, c: 10, to: 4.6, dec: 1, suf: "x", at: 10.4 }
+        { type: "hem", a: 46, c: 8, to: 5.7, dec: 1, suf: "x", at: 1.3 },
+        { type: "maid", a: 40, c: 22, to: 82, dec: 0, suf: "%", at: 4.8 },
+        { type: "ip", a: 46, c: 10, to: 4.6, dec: 1, suf: "x", at: 8.3 }
       ];
       const svg = document.getElementById("s4-svg");
       const PITCH = 51, PER = 16, AX = 960, AY = 424, CYY = 696;
@@ -93,18 +91,16 @@
       });
 
       const stage = document.getElementById("s4-stage");
-      gsap.set(["#s4-sub", "#s4-body", "#s4-tagA", "#s4-tagC", ".s4-up", ".s4-met", ".s4-desc", "#s4-foot"], { autoAlpha: 0 });
+      gsap.set(["#s4-sub", "#s4-tagA", "#s4-tagC", ".s4-up", ".s4-met", ".s4-desc", "#s4-foot"], { autoAlpha: 0 });
 
       const tl = gsap.timeline({ paused: true });
       tl.fromTo(stage, { clipPath: "inset(0px 0px 0px 100%)" }, { clipPath: "inset(0px 0px 0px 0%)", duration: 0.7, ease: "power3.inOut" }, 0);
       tl.from(words(document.getElementById("s4-h")), { yPercent: 110, duration: 0.7, stagger: 0.06, ease: "expo.out" }, 0.3);
       tl.fromTo("#s4-sub", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.8);
-      tl.fromTo("#s4-body", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.0);
-      tl.to("#s4-body", { autoAlpha: 0, y: -20, duration: 0.35, ease: "power2.in" }, 3.0);
-      tl.to("#s4-foot", { autoAlpha: 1, duration: 0.4 }, 3.4);
-      tl.fromTo(["#s4-tagA", "#s4-tagC"], { autoAlpha: 0, x: 20 }, { autoAlpha: 1, x: 0, duration: 0.4, stagger: 0.1, ease: "power2.out" }, 3.4);
+      tl.to("#s4-foot", { autoAlpha: 1, duration: 0.4 }, 1.0);
+      tl.fromTo(["#s4-tagA", "#s4-tagC"], { autoAlpha: 0, x: 20 }, { autoAlpha: 1, x: 0, duration: 0.4, stagger: 0.1, ease: "power2.out" }, 1.3);
 
-      tl.fromTo("#s4-up", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 3.4);
+      tl.fromTo("#s4-up", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.3);
       beats.forEach((b, k) => {
         const t = b.at, cls = ".s4-b" + k;
         const mEl = document.getElementById("s4-m" + k), o = { v: 0 };

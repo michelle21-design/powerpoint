@@ -4,13 +4,13 @@ Standalone HyperFrames project for the CES 2027 closing video. It is separate fr
 
 ## Current state
 
-- **Version:** v2, rebuilt Dec 15 2026 from the updated storyboard ("Conexa Video for CES_Closing Sequence for Opus").
-- **Length:** 85.5 s, 1920x1080, 30 fps.
+- **Version:** v3, Dec 15 2026. v2 rebuilt the video from the updated storyboard; v3 applies the first round of review notes (listed below).
+- **Length:** 89 s, 1920x1080, 30 fps.
 - **Render:** the latest MP4 in `renders/` (silent). Re-render with `npm run render`.
 - **Check:** `npx hyperframes check` passes with 0 errors. The remaining warnings:
   - `film_silent`: no music bed has been added yet.
   - `text_below_floor`: the footnotes and source lines are 23 to 24 px. They are deliberately small.
-  - `line_unread`: a false positive on the persistent "Up to" label in s04. The frames show it on screen from 38.9 s onward.
+  - `line_unread`: false positives on the s04 "Up to" label and the s01 headline and captions. Snapshots show all of them on screen for their full beats.
 - **Audience:** external. Do not add personal information, internal notes, or internal wording to the on-screen text or footnotes.
 - **Brand:** Adstra brand guidelines 2025. Use the Adstra logo only. Do not use the Conexa logo.
 
@@ -20,15 +20,24 @@ Each scene starts 0.5 s before the previous one ends and wipes in over it (circl
 
 | Scene | Start | Dur | Storyboard section | What happens |
 |---|---|---|---|---|
-| s01-faster | 0 s | 10 s | Faster time to value | A clock rewinds 3.5 hours → 17 minutes ("down from 3.5 hours" is struck out). Then a signature → implementation → launch timeline races across six weeks while the counter ticks to "6 weeks". |
-| s02-control | 9.5 s | 11 s | Greater transparency and control | An identity graph (people, households, HEM/MAID/IP chips) lights its connections level by level, 1 to 6, with a strength legend. Then five validation dimensions flow into a five-segment ICS score ring. |
-| s03-composable | 20 s | 16 s | Flexible composability | Conexa™ hub with Snowflake, Databricks and Google BigQuery\* and "Your data". A boundary draws around "Your cloud environment" for zero data egress, with identity resolution and enrichment inside it and a lock on the edge. The environment then shrinks left and connects to Native Applications, Data Delivery and Data Enhancement, then to "Your tech stack". |
-| s04-coverage | 35.5 s | 14 s | The difference is in the data | Third-party evaluation copy, then three beats: HEM (5.7x), MAID (82%), IP (4.6x). Each beat has Adstra icons accumulating against a competing provider's row. |
-| s05-quality | 49 s | 15.5 s | But a match is only part of the story | A statement card, then a pull back to three panels (Adstra, Vendor A, Vendor B). IPs per individual 2/18/735, individuals per device 7/217/10, households per device 3/190/9. Ends on "Greater coverage. Less over-association." with Adstra highlighted. |
-| s06-incremental | 64 s | 13 s | See what you're missing | Three overlapping dot groups. Adstra expands (up to 14x), the competitors merge (nearly 4x). Then the lights go down and Adstra's exclusive dots turn gold for 13.9 million incremental IDs and 96% exclusive. |
-| s07-closing | 76.5 s | 9 s | Not in the storyboard; kept from v1 | Three pillar cards and industry recognition (AdExchanger, Snowflake), then the Conexa™ + Adstra lockup. |
+| s00-intro | 0 s | 7 s | Intro (added in v3) | On the purple gradient, an identity network links up. Then "Conexa™", "Omnichannel identity intelligence.", "Three value pillars. Real proof points." and the three pillar chips appear, and the camera zooms through into s01. |
+| s01-faster | 6.5 s | 10 s | Faster time to value | A clock rewinds 3.5 hours → 17 minutes ("down from 3.5 hours" is struck out). Then a signature → implementation → launch timeline races across six weeks. The big numbers use gradient text. |
+| s02-control | 16 s | 11 s | Greater transparency and control | An identity graph lights its connections level by level. **Level 1 is the strongest** (gold, thickest) and level 6 the weakest, with "Strongest"/"Weakest" legend labels. Then five validation dimensions flow into a five-segment ICS score ring. |
+| s03-composable | 26.5 s | 15 s | Flexible composability | Conexa™ hub with Snowflake, Databricks, Google BigQuery and "Your data". A boundary draws around "Your cloud environment" for zero data egress, with identity resolution and enrichment inside it. The environment then shrinks left and connects directly to four outcome cards: Analytics, Activation, Measurement and Customer data. |
+| s04-coverage | 41 s | 12 s | The difference is in the data | Three beats: HEM (5.7x), MAID (82%), IP (4.6x). Each beat has Adstra's gold icons accumulating against a competing provider's row. The third-party evaluation sentence sits in the footnote. |
+| s05-quality | 52.5 s | 15.5 s | But a match is only part of the story | A statement card, then a pull back to Adstra, Vendor A and Vendor B: 2/18/735, 7/217/10, 3/190/9. Ends on "Greater coverage. Less over-association." |
+| s06-incremental | 67.5 s | 13 s | See what you're missing | Three overlapping dot groups. Adstra expands (up to 14x), the competitors merge (nearly 4x). Then the purple gradient fades in and Adstra's exclusive dots turn gold for 13.9 million and 96%. |
+| s07-closing | 80 s | 9 s | Not in the storyboard; kept from v1 | Three pillar cards and industry recognition, then the Conexa™ + Adstra lockup with a smaller ™. |
 
 Scene files live in `compositions/`. `index.html` is the root timeline and references each scene with `data-composition-src`. Each scene's ids are prefixed (`s1-`, `s2-` and so on) so selectors never collide.
+
+## Look rules (from review, Dec 15)
+
+- Brand gradients from the 2025 guide. The swatch puts the light stop top-left and the dark stop bottom-right, which is `135deg` in CSS.
+  - Purple gradient `linear-gradient(135deg, #9747ff, #5b2b99)`: the backgrounds of s00, s02, s04 and s07, the s03 hub and outcome cards, and the dark state of s06.
+  - Light purple gradient (`#eadaff` → `#9747ff`): the s03 boundary fill and the s01 dial face.
+- **No gold text on purple.** Gold is for accents and icons only: headline periods, icons, dots, bars, rules and the lock. Text on purple is white or lavender (`#eadaff`, `#c9a6ff`).
+- The ™ after Conexa is set small (`.tm`, about 0.3 to 0.5 em, raised).
 
 ## Illustrative visuals
 
@@ -46,13 +55,14 @@ The icon and dot counts are not data. They keep the ratios of the claims and are
 
 ## Open decisions
 
-1. **"Conexa™" text** appears in the s03 hub and the s07 lockup. The updated storyboard puts "Conexa at the center", so it is kept as a product name. The Conexa logo is not used.
-2. **BigQuery trademark footnote** in s03 (`*Google BigQuery is a trademark of Google LLC.`) is a placeholder. Legal should confirm the wording.
+1. **"Conexa™" text** appears in the s00 kicker, the s03 hub and the s07 lockup. The updated storyboard puts "Conexa at the center", so it is kept as a product name. The Conexa logo is not used.
+2. **Trademark footnote** in s03 now covers all three platforms: "Snowflake is a trademark of Snowflake Inc. Databricks is a trademark of Databricks, Inc. Google BigQuery is a trademark of Google LLC." Legal should confirm the wording. s07 also shows the Snowflake and AdExchanger marks without a notice.
 3. **Gold color:** the purple logo file's gold counter is `#f9ac42`; the brand guide specifies `#FDB514`. Decide whether to update the file.
 4. **s05 footnote** includes "Observed results of this evaluation, not universal association limits." This was approved to keep.
 5. **s07 closing card** is not in the updated storyboard, which ends on "96% exclusive to Adstra." Keep it, or cut it if the closing sequence hands back to the main video.
-6. **s03 tech-stack labels** (Analytics, Activation, Measurement, Customer data) are generic placeholders for "existing technology infrastructure". Confirm or replace them.
+6. **s03 outcome labels** (Analytics, Activation, Measurement, Customer data) are placeholders. Confirm or replace them.
 7. **Music:** the user is researching a track. When a file or link is provided, measure its BPM, snap the scene starts to bars, and add an `<audio>` element to `index.html` on lane 2. This clears `film_silent`.
+8. **Intro copy:** "Three value pillars. Real proof points." is new wording, adapted from the storyboard's creative direction. Confirm it.
 
 ## Working rules
 

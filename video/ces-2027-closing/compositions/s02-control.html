@@ -2,15 +2,16 @@
   <style>
     @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
     #root { position: absolute; inset: 0; overflow: hidden; font-family: "Manrope", sans-serif; color: #ffffff; }
-    #s2-stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 72% 58%, #5b1f99 0%, #461478 48%, #300d55 100%); }
+    #s2-stage { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); }
     .s2-h { position: absolute; left: 140px; top: 96px; font-size: 92px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: #ffffff; white-space: nowrap; }
     .s2-h .dot { color: #fdb514; }
     .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
     .w { display: inline-block; }
-    .s2-big { position: absolute; left: 128px; top: 270px; font-size: 280px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: #fdb514; }
+    .s2-big { position: absolute; left: 128px; top: 270px; font-size: 280px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: #ffffff; }
     .s2-lbl { position: absolute; left: 140px; top: 560px; width: 720px; font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; color: #ffffff; }
     #s2-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
     .s2-bar { position: absolute; bottom: 150px; width: 60px; border-radius: 8px 8px 2px 2px; transform-origin: 50% 100%; }
+    .s2-end { position: absolute; top: 990px; font-size: 28px; font-weight: 700; color: #eadaff; white-space: nowrap; }
     .s2-bn { position: absolute; top: 940px; width: 60px; text-align: center; font-size: 26px; font-weight: 800; color: #c9a6ff; }
     .s2-pill { position: absolute; left: 960px; width: 340px; height: 76px; border-radius: 999px; background: #ffffff; color: #461478; display: flex; align-items: center; gap: 16px; padding: 0 28px; font-size: 32px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
     .s2-pill i { width: 18px; height: 18px; border-radius: 50%; background: #fdb514; flex-shrink: 0; font-style: normal; }
@@ -30,7 +31,7 @@
         </g>
         <g id="s2-flows"></g>
         <g id="s2-gauge">
-          <circle cx="1590" cy="560" r="150" fill="none" stroke="#5f2b9c" stroke-width="22" />
+          <circle cx="1590" cy="560" r="150" fill="#461478" fill-opacity="0.35" stroke="#461478" stroke-opacity="0.6" stroke-width="22" />
           <g id="s2-segs"></g>
           <circle id="s2-ring" cx="1590" cy="560" r="150" fill="none" stroke="#fdb514" stroke-width="6" />
         </g>
@@ -76,35 +77,35 @@
         I5: [1300, 820, "MAID"], I6: [1790, 330, "IP"], I7: [1810, 730, "HEM"], I8: [1400, 980, "IP"]
       };
       const E = [
-        ["P5", "I7", 1], ["P4", "I5", 1],
-        ["P3", "I5", 2], ["P4", "I3", 2],
-        ["P2", "I3", 3], ["P5", "I6", 3], ["P6", "I8", 3],
-        ["P2", "I2", 4], ["P3", "I4", 4], ["P6", "H2", 4],
-        ["P1", "I1", 5], ["P3", "H1", 5], ["P5", "H2", 5],
-        ["P1", "H1", 6], ["P2", "H1", 6], ["P4", "H2", 6]
+        ["P1", "H1", 1], ["P2", "H1", 1], ["P4", "H2", 1],
+        ["P1", "I1", 2], ["P3", "H1", 2], ["P5", "H2", 2],
+        ["P2", "I2", 3], ["P3", "I4", 3], ["P6", "H2", 3],
+        ["P2", "I3", 4], ["P5", "I6", 4], ["P6", "I8", 4],
+        ["P3", "I5", 5], ["P4", "I3", 5],
+        ["P5", "I7", 6], ["P4", "I5", 6]
       ];
-      const LV = ["#7a52a8", "#9467cc", "#ae84ec", "#caa9ff", "#eadaff", "#fdb514"];
+      const LV = ["#fdb514", "#ffffff", "#eadaff", "#c9a6ff", "#a57ee0", "#8459c2"];
       const ghost = document.getElementById("s2-ghost"), lit = document.getElementById("s2-lit"), nodes = document.getElementById("s2-nodes");
       E.forEach(([a, b, lv]) => {
         const [x1, y1] = N[a], [x2, y2] = N[b];
         const len = Math.hypot(x2 - x1, y2 - y1);
         el("line", { x1, y1, x2, y2, stroke: "#c9a6ff", "stroke-opacity": 0.14, "stroke-width": 2 }, ghost);
-        el("line", { x1, y1, x2, y2, stroke: LV[lv - 1], "stroke-width": 1.5 + lv * 1.6, "stroke-linecap": "round", "stroke-dasharray": len, "stroke-dashoffset": len, class: "s2-e s2-l" + lv, "data-len": len }, lit);
+        el("line", { x1, y1, x2, y2, stroke: LV[lv - 1], "stroke-width": 1.5 + (7 - lv) * 1.6, "stroke-linecap": "round", "stroke-dasharray": len, "stroke-dashoffset": len, class: "s2-e s2-l" + lv, "data-len": len }, lit);
       });
       Object.keys(N).forEach((k) => {
         const [x, y, t] = N[k];
         const g = el("g", { class: "s2-n" }, nodes);
         if (t === "person") {
-          el("circle", { cx: x, cy: y, r: 32, fill: "#3a1068", stroke: "#c9a6ff", "stroke-width": 3 }, g);
+          el("circle", { cx: x, cy: y, r: 32, fill: "#461478", stroke: "#eadaff", "stroke-width": 3 }, g);
           el("circle", { cx: x, cy: y - 9, r: 9, fill: "#ffffff" }, g);
           el("path", { d: `M ${x - 15} ${y + 18} Q ${x - 15} ${y + 3} ${x} ${y + 3} Q ${x + 15} ${y + 3} ${x + 15} ${y + 18} Z`, fill: "#ffffff" }, g);
         } else if (t === "house") {
-          el("circle", { cx: x, cy: y, r: 44, fill: "#3a1068", stroke: "#fdb514", "stroke-width": 4 }, g);
+          el("circle", { cx: x, cy: y, r: 44, fill: "#461478", stroke: "#fdb514", "stroke-width": 4 }, g);
           el("path", { d: `M ${x - 20} ${y + 18} L ${x - 20} ${y - 3} L ${x} ${y - 21} L ${x + 20} ${y - 3} L ${x + 20} ${y + 18} Z`, fill: "#ffffff" }, g);
-          el("rect", { x: x - 6, y: y + 4, width: 12, height: 14, fill: "#3a1068" }, g);
+          el("rect", { x: x - 6, y: y + 4, width: 12, height: 14, fill: "#461478" }, g);
         } else {
           const w = t.length * 13 + 28;
-          el("rect", { x: x - w / 2, y: y - 18, width: w, height: 36, rx: 18, fill: "#2a0b4a", stroke: "#9747ff", "stroke-width": 2.5 }, g);
+          el("rect", { x: x - w / 2, y: y - 18, width: w, height: 36, rx: 18, fill: "#461478", stroke: "#eadaff", "stroke-width": 2.5 }, g);
           const tx = el("text", { x, y: y + 6.5, "text-anchor": "middle", fill: "#ffffff", "font-family": "Manrope", "font-weight": 800, "font-size": 18, "letter-spacing": "1" }, g);
           tx.textContent = t;
         }
@@ -115,12 +116,13 @@
       for (let i = 0; i < 6; i++) {
         const b = document.createElement("div");
         b.className = "s2-bar"; b.id = "s2-b" + (i + 1);
-        b.style.left = 140 + i * 84 + "px"; b.style.height = 40 + i * 30 + "px"; b.style.background = LV[i];
+        b.style.left = 140 + i * 84 + "px"; b.style.height = 40 + (5 - i) * 30 + "px"; b.style.background = LV[i];
         bars.appendChild(b);
         const n = document.createElement("div");
         n.className = "s2-bn"; n.style.left = 140 + i * 84 + "px"; n.textContent = i + 1;
         bars.appendChild(n);
       }
+      [["Strongest", 140], ["Weakest", 560]].forEach(([t, x]) => { const d = document.createElement("div"); d.className = "s2-end"; d.style.left = x + "px"; d.textContent = t; bars.appendChild(d); });
 
       // ICS gauge: five segments, one per dimension
       const CX = 1590, CY = 560, R = 150, segs = document.getElementById("s2-segs");
@@ -136,7 +138,7 @@
       }
 
       const stage = document.getElementById("s2-stage");
-      gsap.set(["#s2-six", "#s2-lbl6", "#s2-five", "#s2-lbl5", ".s2-pill", "#s2-ics", "#s2-gauge", ".s2-bn"], { autoAlpha: 0 });
+      gsap.set(["#s2-six", "#s2-lbl6", "#s2-five", "#s2-lbl5", ".s2-pill", "#s2-ics", "#s2-gauge", ".s2-bn", ".s2-end"], { autoAlpha: 0 });
       gsap.set(".s2-bar", { scaleY: 0 });
       gsap.set("#s2-ghost", { opacity: 0 });
       gsap.set("#s2-ring", { opacity: 0 });
@@ -153,17 +155,18 @@
       tl.to("#s2-ghost", { opacity: 1, duration: 0.6 }, 1.0);
       tl.fromTo(".s2-n", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, stagger: { each: 0.04, from: "random" }, ease: "back.out(2)" }, 1.0);
       tl.to(".s2-bn", { autoAlpha: 1, duration: 0.3, stagger: 0.05 }, 1.6);
+      tl.to(".s2-end", { autoAlpha: 1, duration: 0.4, stagger: 0.3 }, 2.2);
       for (let lv = 1; lv <= 6; lv++) {
         const at = 2.0 + (lv - 1) * 0.42;
         tl.to(".s2-l" + lv, { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out" }, at);
         tl.to("#s2-b" + lv, { scaleY: 1, duration: 0.45, ease: "back.out(1.8)" }, at);
       }
-      tl.to(".s2-l6", { attr: { "stroke-width": 16 }, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, 4.7);
+      tl.to(".s2-l1", { attr: { "stroke-width": 16 }, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, 4.7);
       tl.to("#s2-graph", { rotation: 2, svgOrigin: "1380 620", duration: 4.6, ease: "sine.inOut" }, 0.8);
 
       // Beat B
       tl.to(["#s2-six", "#s2-lbl6"], { autoAlpha: 0, y: -40, duration: 0.4, stagger: 0.05, ease: "power3.in" }, 5.4);
-      tl.to([".s2-bar", ".s2-bn"], { autoAlpha: 0, y: 30, duration: 0.35, stagger: 0.02, ease: "power2.in" }, 5.4);
+      tl.to([".s2-bar", ".s2-bn", ".s2-end"], { autoAlpha: 0, y: 30, duration: 0.35, stagger: 0.02, ease: "power2.in" }, 5.4);
       tl.to("#s2-graph", { opacity: 0.12, scale: 0.9, svgOrigin: "1380 620", duration: 0.7, ease: "power2.inOut" }, 5.4);
       tl.fromTo("#s2-five", { autoAlpha: 0, scale: 1.4, filter: "blur(14px)" }, { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "power4.out" }, 5.8);
       tl.fromTo("#s2-lbl5", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 6.0);
@@ -177,7 +180,7 @@
       }
       tl.fromTo(".s2-f", { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -216 }, duration: 4.7, ease: "none" }, 6.3);
       tl.fromTo("#s2-ring", { opacity: 1, attr: { r: 150, "stroke-width": 10 } }, { opacity: 0, attr: { r: 250, "stroke-width": 1 }, duration: 0.9, ease: "power2.out", immediateRender: false }, 8.4);
-      tl.to("#s2-ics b", { scale: 1.12, color: "#fdb514", duration: 0.15, ease: "power2.out" }, 8.4);
+      tl.to("#s2-ics b", { scale: 1.12, duration: 0.15, ease: "power2.out" }, 8.4);
       tl.to("#s2-ics b", { scale: 1, duration: 0.5, ease: "back.out(2.5)" }, 8.55);
 
       window.__timelines = window.__timelines || {};

@@ -2,19 +2,20 @@
   <style>
     @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
     #root { position: absolute; inset: 0; overflow: hidden; font-family: "Manrope", sans-serif; color: #ffffff; }
-    #s5-stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 55%, #3d1170 0%, #2a0c4e 60%, #1c0736 100%); }
+    #s5-stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 55%, #5b2b99 0%, #461478 55%, #34105c 100%); }
     #s5-intro { position: absolute; left: 0; top: 420px; width: 1920px; text-align: center; font-size: 112px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; color: #ffffff; }
     #s5-intro .dot { color: #fdb514; }
     .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
     .w { display: inline-block; }
-    .s5-cap { position: absolute; left: 140px; top: 96px; font-size: 80px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #ffffff; white-space: nowrap; }
-    .s5-cap em { font-style: normal; color: #fdb514; }
+    .s5-cap { position: absolute; left: 140px; top: 96px; font-size: 80px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #c9a6ff; white-space: nowrap; }
+    .s5-cap em { font-style: normal; color: #ffffff; }
     #s5-panels { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
     .s5-ph { position: absolute; top: 262px; width: 500px; margin-left: -250px; text-align: center; font-size: 40px; font-weight: 800; color: #c9a6ff; }
-    .s5-ph.adstra { color: #fdb514; }
+    .s5-ph.adstra { color: #ffffff; }
     #s5-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-    .s5-pn { position: absolute; top: 790px; width: 500px; margin-left: -250px; text-align: center; font-size: 132px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #ffffff; font-variant-numeric: tabular-nums; }
-    .s5-pn.adstra { color: #fdb514; }
+    .s5-pn { position: absolute; top: 790px; width: 500px; margin-left: -250px; text-align: center; font-size: 132px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #c9a6ff; font-variant-numeric: tabular-nums; }
+    .s5-pn.adstra { color: #ffffff; }
+    .s5-ul { position: absolute; top: 320px; width: 70px; height: 6px; margin-left: -35px; border-radius: 3px; background: #fdb514; }
     .s5-foot { position: absolute; left: 140px; bottom: 40px; width: 1640px; font-size: 23px; font-weight: 500; line-height: 1.4; color: #c9a6ff; }
   </style>
   <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
@@ -28,6 +29,7 @@
 
       <div id="s5-panels">
         <div class="s5-ph adstra" style="left:400px">Adstra</div>
+        <div class="s5-ul s5-ph" style="left:400px"></div>
         <div class="s5-ph" style="left:960px">Vendor A</div>
         <div class="s5-ph" style="left:1520px">Vendor B</div>
         <svg id="s5-svg" viewBox="0 0 1920 1080">
@@ -50,7 +52,7 @@
   <script>
     (function () {
       const NS = "http://www.w3.org/2000/svg";
-      const BG = "#2a0c4e";
+      const BG = "#461478";
       function el(tag, attrs, parent) {
         const e = document.createElementNS(NS, tag);
         for (const k in attrs) e.setAttribute(k, attrs[k]);
