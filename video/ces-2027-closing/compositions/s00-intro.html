@@ -19,8 +19,8 @@
       <div id="s0-glow"></div>
       <svg id="s0-net" viewBox="0 0 1920 1080"><defs><radialGradient id="s0-halo"><stop offset="0" stop-color="#ffffff" stop-opacity="0.75" /><stop offset="0.25" stop-color="#e2ccff" stop-opacity="0.35" /><stop offset="1" stop-color="#9747ff" stop-opacity="0" /></radialGradient><radialGradient id="s0-ghalo"><stop offset="0" stop-color="#ffe7a8" stop-opacity="0.85" /><stop offset="0.3" stop-color="#fdb514" stop-opacity="0.35" /><stop offset="1" stop-color="#fdb514" stop-opacity="0" /></radialGradient></defs><g id="s0-lines"></g><g id="s0-nodes"></g></svg>
       <div id="s0-copy">
-        <div class="s0-line" id="s0-l1" style="top:420px">Better identity changes<br />what's possible<span class="dot">.</span></div>
-        <div class="s0-line" id="s0-l2">Let us show you<span class="dot">.</span></div>
+        <div class="s0-line" id="s0-l1" style="top:420px">Better identity changes<br />what's possible</div>
+        <div class="s0-line" id="s0-l2">Let us show you</div>
       </div>
     </div>
   </div>
@@ -36,7 +36,7 @@
       function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
       function words(el) {
         const html = el.innerHTML.replace(/<span class="dot">.<\/span>/, "");
-        el.innerHTML = html.split(/<br\s*\/?>/).map((line) => line.trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ")).join("<br />") + '<span class="dot">.</span>';
+        el.innerHTML = html.split(/<br\s*\/?>/).map((line) => line.trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ")).join("<br />");
         return el.querySelectorAll(".w, .dot");
       }
 

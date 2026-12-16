@@ -5,7 +5,6 @@
     #s3-stage { position: absolute; inset: 0; overflow: hidden; background: #f6f9fc; }
     #s3-dots { position: absolute; inset: -40px; background-image: radial-gradient(#d9c8f2 2px, transparent 2.5px); background-size: 40px 40px; opacity: 0.6; }
     .s3-h { position: absolute; left: 140px; top: 96px; font-size: 92px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: #461478; white-space: nowrap; }
-    .s3-h .dot { color: #9747ff; }
     .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
     .w { display: inline-block; }
     .tm { font-size: 0.4em; vertical-align: top; position: relative; top: 0.25em; margin-left: 0.04em; font-weight: 700; }
@@ -18,7 +17,7 @@
     .s3-logo sup { position: absolute; right: 22px; top: 18px; font-size: 30px; font-weight: 800; color: #461478; }
     #s3-hub { position: absolute; left: 850px; top: 610px; width: 220px; height: 220px; border-radius: 50%; background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); box-shadow: 0 0 0 12px rgba(151, 71, 255, 0.18); display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 800; letter-spacing: -0.01em; color: #ffffff; }
     #s3-datalbl { position: absolute; left: 480px; top: 800px; width: 160px; text-align: center; font-size: 28px; font-weight: 800; color: #461478; }
-    .s3-pill { position: absolute; left: 1158px; width: 410px; height: 70px; border-radius: 999px; background: #ffffff; border: 3px solid #9747ff; display: flex; align-items: center; gap: 14px; padding: 0 24px; font-size: 30px; font-weight: 800; color: #461478; white-space: nowrap; }
+    .s3-pill { position: absolute; left: 1158px; width: 452px; height: 70px; border-radius: 999px; background: #ffffff; border: 3px solid #9747ff; display: flex; align-items: center; gap: 14px; padding: 0 24px; font-size: 30px; font-weight: 800; color: #461478; white-space: nowrap; }
     .s3-pill i { width: 16px; height: 16px; border-radius: 50%; background: #fdb514; flex-shrink: 0; }
     #s3-tab { position: absolute; left: 340px; top: 304px; padding: 10px 22px; border-radius: 12px; background: #9747ff; font-size: 28px; font-weight: 800; color: #ffffff; white-space: nowrap; }
     .s3-out { position: absolute; width: 352px; height: 140px; border-radius: 22px; background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-size: 28px; font-weight: 800; letter-spacing: -0.01em; color: #ffffff; white-space: nowrap; box-shadow: 0 14px 34px rgba(70, 20, 120, 0.22); }
@@ -28,10 +27,10 @@
   <div id="root" data-composition-id="s03" data-width="1920" data-height="1080">
     <div id="s3-stage">
       <div id="s3-dots"></div>
-      <div class="s3-h" id="s3-h">Flexible composability<span class="dot">.</span></div>
-      <div class="s3-sub" id="s3-sA">Identity where your data lives.</div>
-      <div class="s3-sub" id="s3-sB"><b>Zero data egress.</b> Your data. Your control.</div>
-      <div class="s3-sub" id="s3-sC">Identity on your terms.</div>
+      <div class="s3-h" id="s3-h">Flexible composability</div>
+      <div class="s3-sub" id="s3-sA">Identity where your data lives</div>
+      <div class="s3-sub" id="s3-sB"><b>Zero data egress.</b> Your data. Your control</div>
+      <div class="s3-sub" id="s3-sC">Identity on your terms</div>
 
       <!-- The customer's environment: Conexa runs where the data lives -->
       <div id="s3-dia">
@@ -58,12 +57,12 @@
             <path d="M 504 737 A 56 18 0 0 0 616 737" fill="none" stroke="#9747ff" stroke-width="4" />
             <ellipse cx="560" cy="670" rx="56" ry="18" fill="#ffffff" stroke="#9747ff" stroke-width="4" />
           </g>
-          <g id="s3-lock">
+          <g transform="translate(0 -190)"><g id="s3-lock">
             <circle id="s3-lockring" cx="1620" cy="630" r="44" fill="none" stroke="#fdb514" stroke-width="6" />
             <circle cx="1620" cy="630" r="44" fill="#461478" stroke="#fdb514" stroke-width="5" />
             <path d="M 1606 624 L 1606 612 A 14 14 0 0 1 1634 612 L 1634 624" fill="none" stroke="#ffffff" stroke-width="6" />
             <rect x="1598" y="622" width="44" height="32" rx="6" fill="#fdb514" />
-          </g>
+          </g></g>
         </svg>
         <div id="s3-tab">Your cloud environment</div>
         <div class="s3-logo" id="s3-l0" style="left:600px"><img src="assets/partners/snowflake-logo-cropped.svg" alt="Snowflake" style="height:58px" /></div>
@@ -71,8 +70,9 @@
         <div class="s3-logo" id="s3-l2" style="left:1320px"><img src="assets/partners/google-bigquery-cropped.svg" alt="Google BigQuery" style="height:70px" /></div>
         <div id="s3-hub">Conexa<span class="tm">™</span></div>
         <div id="s3-datalbl">Your data</div>
-        <div class="s3-pill" id="s3-r0" style="top:620px"><i></i>Identity resolution</div>
-        <div class="s3-pill" id="s3-r1" style="top:750px"><i></i>Enrichment</div>
+        <div class="s3-pill" id="s3-r0" style="top:575px"><i></i>Identity resolution</div>
+        <div class="s3-pill" id="s3-r1" style="top:685px"><i></i>Enrichment</div>
+        <div class="s3-pill" id="s3-r2" style="top:795px"><i></i>Clean room collaboration</div>
       </div>
 
       <!-- Delivery options connect to the customer's existing stack -->
@@ -97,9 +97,8 @@
         return e;
       }
       function words(el) {
-        const parts = el.innerHTML.split(/(<span class="dot">.<\/span>)/);
-        el.innerHTML = parts[0].trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ") + (parts[1] || "");
-        return el.querySelectorAll(".w, .dot");
+        el.innerHTML = el.innerHTML.trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ");
+        return el.querySelectorAll(".w");
       }
       // A connector: a solid line that draws on, plus a dotted flow that travels along it
       function conn(d, parent, cls, color) {
@@ -111,8 +110,9 @@
       conn("M 960 612 L 960 526", gA, "s3-a");
       conn("M 960 612 L 1320 526", gA, "s3-a");
       conn("M 624 720 L 848 720", gD, "s3-d");
-      conn("M 1072 720 C 1110 720 1115 655 1156 655", gB, "s3-b");
-      conn("M 1072 720 C 1110 720 1115 785 1156 785", gB, "s3-b");
+      conn("M 1072 720 C 1110 720 1115 610 1156 610", gB, "s3-b");
+      conn("M 1072 720 L 1156 720", gB, "s3-b");
+      conn("M 1072 720 C 1110 720 1115 830 1156 830", gB, "s3-b");
       [470, 630, 790].forEach((y) => conn(`M 986 630 C 1030 630 1030 ${y} 1062 ${y}`, gC, "s3-c"));
 
       const stage = document.getElementById("s3-stage");
@@ -123,13 +123,13 @@
       const tl = gsap.timeline({ paused: true });
       tl.fromTo(stage, { clipPath: "circle(0px at 1780px 120px)" }, { clipPath: "circle(2200px at 1780px 120px)", duration: 0.8, ease: "power3.inOut" }, 0);
       tl.from(words(document.getElementById("s3-h")), { yPercent: 110, duration: 0.7, stagger: 0.07, ease: "expo.out" }, 0.3);
-      tl.fromTo("#s3-dots", { x: 0, y: 0 }, { x: -40, y: -20, duration: 16, ease: "none" }, 0);
+      tl.fromTo("#s3-dots", { x: 0, y: 0 }, { x: -40, y: -20, duration: 18, ease: "none" }, 0);
 
       // Beat A: Conexa at the centre, where the data already lives
       tl.fromTo("#s3-sA", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.9);
       tl.fromTo("#s3-hub", { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "back.out(1.7)" }, 1.0);
       tl.to("#s3-orbit", { autoAlpha: 1, duration: 0.6 }, 1.2);
-      tl.fromTo("#s3-orbit", { rotation: 0 }, { rotation: 240, svgOrigin: "960 720", duration: 15, ease: "none" }, 1.0);
+      tl.fromTo("#s3-orbit", { rotation: 0 }, { rotation: 240, svgOrigin: "960 720", duration: 17, ease: "none" }, 1.0);
       tl.fromTo(".s3-logo", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.15, ease: "expo.out" }, 1.4);
       tl.to(".s3-a", { attr: { "stroke-dashoffset": 0 }, duration: 0.5, stagger: 0.1, ease: "power2.out" }, 1.8);
       tl.to(".s3-af", { opacity: 1, duration: 0.3 }, 2.3);
@@ -138,7 +138,7 @@
       tl.to(".s3-d", { attr: { "stroke-dashoffset": 0 }, duration: 0.4, ease: "power2.out" }, 2.6);
       tl.to(".s3-df", { opacity: 1, duration: 0.3 }, 3.0);
       tl.to("#s3-foot", { autoAlpha: 1, duration: 0.4 }, 2.4);
-      tl.fromTo(".s3-flow", { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -440 }, duration: 12.7, ease: "none" }, 2.3);
+      tl.fromTo(".s3-flow", { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -440 }, duration: 14.7, ease: "none" }, 2.3);
 
       // Beat B: a boundary around the customer's cloud. Resolution and enrichment happen inside it.
       tl.to("#s3-sA", { autoAlpha: 0, y: -20, duration: 0.35, ease: "power2.in" }, 5.0);
@@ -146,8 +146,8 @@
       tl.to("#s3-bound", { attr: { "stroke-dashoffset": 0 }, duration: 1.1, ease: "power2.inOut" }, 5.3);
       tl.to("#s3-bfill", { opacity: 1, duration: 0.8 }, 5.9);
       tl.fromTo("#s3-tab", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 6.1);
-      tl.fromTo(".s3-pill", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.5, stagger: 0.25, ease: "expo.out" }, 6.5);
-      tl.to(".s3-b", { attr: { "stroke-dashoffset": 0 }, duration: 0.45, stagger: 0.25, ease: "power2.out" }, 6.5);
+      tl.fromTo(".s3-pill", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.5, stagger: 0.35, ease: "expo.out" }, 6.5);
+      tl.to(".s3-b", { attr: { "stroke-dashoffset": 0 }, duration: 0.45, stagger: 0.35, ease: "power2.out" }, 6.5);
       tl.to(".s3-bf", { opacity: 1, duration: 0.3 }, 7.0);
       tl.fromTo("#s3-lock", { autoAlpha: 0, scale: 0.3, svgOrigin: "1620 630" }, { autoAlpha: 1, scale: 1, svgOrigin: "1620 630", duration: 0.5, ease: "back.out(2.2)" }, 7.5);
       tl.fromTo("#s3-lockring", { opacity: 1, attr: { r: 44, "stroke-width": 8 } }, { opacity: 0, attr: { r: 120, "stroke-width": 1 }, duration: 0.9, ease: "power2.out", immediateRender: false }, 7.7);
@@ -161,6 +161,11 @@
       tl.fromTo(".s3-out", { autoAlpha: 0, y: 40, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, stagger: 0.1, ease: "expo.out" }, 11.3);
       tl.to(".s3-cf", { opacity: 1, duration: 0.3 }, 11.8);
       tl.fromTo(".s3-out svg", { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.45, stagger: 0.1, ease: "back.out(3)" }, 11.5);
+
+      // Beat D: clean room collaboration steps forward and opens into its own scene
+      tl.to(".s3-out", { opacity: 0.35, duration: 0.5 }, 15.0);
+      tl.to(["#s3-r0", "#s3-r1"], { opacity: 0.4, duration: 0.5 }, 15.0);
+      tl.to("#s3-r2", { backgroundColor: "#461478", borderColor: "#fdb514", color: "#ffffff", boxShadow: "0 0 0 14px rgba(253, 181, 20, 0.3)", scale: 1.08, duration: 0.6, ease: "back.out(2)" }, 15.1);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["s03"] = tl;

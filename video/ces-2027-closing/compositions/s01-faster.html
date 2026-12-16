@@ -5,7 +5,9 @@
     #s1-stage { position: absolute; inset: 0; overflow: hidden; background: #f6f9fc; }
     #s1-grid { position: absolute; inset: 0; background-image: linear-gradient(#e6dcf5 1px, transparent 1px), linear-gradient(90deg, #e6dcf5 1px, transparent 1px); background-size: 120px 120px; background-position: -1px -1px; opacity: 0.5; }
     .s1-h { position: absolute; left: 140px; top: 96px; font-size: 92px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: #461478; white-space: nowrap; }
-    .s1-h .dot { color: #9747ff; }
+    #s1-sup { position: absolute; left: 140px; top: 318px; width: 980px; font-size: 40px; font-weight: 600; line-height: 1.3; color: #4a4458; }
+    #s1-sup b { color: #9747ff; font-weight: 800; }
+    .s1-ms3 { position: absolute; top: 742px; left: 1760px; width: 200px; margin-left: -100px; text-align: center; font-size: 30px; font-weight: 800; color: #461478; }
     .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
     .w { display: inline-block; }
     .s1-cap { position: absolute; left: 140px; top: 320px; font-size: 44px; font-weight: 700; letter-spacing: -0.01em; color: #9747ff; white-space: nowrap; }
@@ -21,12 +23,13 @@
   <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
     <div id="s1-stage">
       <div id="s1-grid"></div>
-      <div class="s1-h" id="s1-h">Faster time to value<span class="dot">.</span></div>
+      <div class="s1-h" id="s1-h">Identity resolution at<br />unprecedented speed</div>
+      <div class="s1-h" id="s1-h2">Faster time to value</div>
 
       <!-- Beat A: operational efficiency -->
-      <div class="s1-cap" id="s1-capA">Increase operational efficiency.</div>
-      <div class="s1-num" id="s1-num">3.5 hours</div>
-      <div id="s1-was">down from <span id="s1-old" style="position:relative; display:inline-block;">3.5 hours<span id="s1-strike"></span></span></div>
+      <div id="s1-sup">Early testing reduced identity resolution processing time to <b>just 17 minutes</b></div>
+      <div class="s1-num" id="s1-num" style="top:452px">3.5 hours</div>
+      <div id="s1-was" style="top:680px">down from <span id="s1-old" style="position:relative; display:inline-block;">3.5 hours<span id="s1-strike"></span></span></div>
       <svg id="s1-dial" viewBox="0 0 1920 1080">
         <defs><linearGradient id="s1-pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9747ff" /><stop offset="1" stop-color="#5b2b99" /></linearGradient><linearGradient id="s1-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eadaff" /><stop offset="1" stop-color="#9747ff" /></linearGradient></defs>
         <g id="s1-ticks"></g>
@@ -39,23 +42,32 @@
       </svg>
 
       <!-- Beat B: speed to market -->
-      <div class="s1-cap" id="s1-capB">Accelerate speed to market.</div>
-      <div class="s1-num" id="s1-wnum">1 week</div>
-      <div id="s1-wsub">from signature to launch.</div>
+      <div class="s1-cap" id="s1-capB">Accelerate speed to market</div>
+      <div class="s1-num" id="s1-wnum">6 weeks</div>
+      <div id="s1-wsub">from signature to launch</div>
       <svg id="s1-tl" viewBox="0 0 1920 1080">
-        <defs><linearGradient id="s1-tg" gradientUnits="userSpaceOnUse" x1="160" y1="0" x2="1760" y2="0"><stop offset="0" stop-color="#9747ff" /><stop offset="1" stop-color="#5b2b99" /></linearGradient></defs>
+        <defs><linearGradient id="s1-tg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9747ff" /><stop offset="1" stop-color="#5b2b99" /></linearGradient><linearGradient id="s1-tg" gradientUnits="userSpaceOnUse" x1="160" y1="0" x2="1760" y2="0"><stop offset="0" stop-color="#9747ff" /><stop offset="1" stop-color="#5b2b99" /></linearGradient></defs>
         <line id="s1-base" x1="160" y1="820" x2="1760" y2="820" stroke="#e6dcf5" stroke-width="10" stroke-linecap="round" />
         <line id="s1-prog" x1="160" y1="820" x2="1760" y2="820" stroke="url(#s1-tg)" stroke-width="10" stroke-linecap="round" />
         <g id="s1-ticksB"></g>
         <circle id="s1-sig" cx="160" cy="820" r="20" fill="#461478" />
         <path id="s1-brk" d="M 450 790 L 450 776 L 1470 776 L 1470 790" fill="none" stroke="#c9a6ff" stroke-width="4" />
         <circle id="s1-burst" cx="1760" cy="820" r="30" fill="none" stroke="#fdb514" stroke-width="6" />
-        <circle id="s1-launch" cx="1760" cy="820" r="30" fill="#fdb514" />
-        <path id="s1-check" d="M 1746 821 L 1756 831 L 1775 810" fill="none" stroke="#461478" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        <circle id="s1-launch" cx="1760" cy="820" r="20" fill="#461478" />
+        <circle id="s1-lcore" cx="1760" cy="820" r="8" fill="#fdb514" />
+        <g transform="translate(1760 655) scale(1.35)"><g id="s1-rocket">
+          <g id="s1-rk">
+            <path id="s1-flame" d="M -9 22 Q 0 58 9 22 Z" fill="#fdb514" />
+            <path d="M -15 4 L -30 30 L -14 24 Z" fill="#9747ff" />
+            <path d="M 15 4 L 30 30 L 14 24 Z" fill="#9747ff" />
+            <path d="M 0 -48 C 18 -32 20 -6 15 24 L -15 24 C -20 -6 -18 -32 0 -48 Z" fill="url(#s1-tg2)" />
+            <circle cx="0" cy="-12" r="8" fill="#eadaff" stroke="#ffffff" stroke-width="3" />
+          </g>
+        </g></g>
       </svg>
       <div class="s1-ms" id="s1-ms1" style="left:140px">Contract signature</div>
       <div class="s1-ms" id="s1-ms2" style="left:960px; transform:translateX(-50%); top:716px; color:#9747ff;">Implementation</div>
-      <div class="s1-ms" id="s1-ms3" style="right:140px">Launch</div>
+      <div class="s1-ms3" id="s1-ms3">Launch</div>
       <div id="s1-wks"></div>
     </div>
   </div>
@@ -64,9 +76,8 @@
       const NS = "http://www.w3.org/2000/svg";
       const CX = 1490, CY = 600;
       function words(el) {
-        const parts = el.innerHTML.split(/(<span class="dot">.<\/span>)/);
-        el.innerHTML = parts[0].trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ") + (parts[1] || "");
-        return el.querySelectorAll(".w, .dot");
+        el.innerHTML = el.innerHTML.split(/<br\s*\/?>/).map((line) => line.trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ")).join("<br />");
+        return el.querySelectorAll(".w");
       }
 
       // Dial ticks
@@ -98,20 +109,20 @@
 
       const C = 2 * Math.PI * 220;
       gsap.set("#s1-arc", { attr: { "stroke-dasharray": C, "stroke-dashoffset": 0 } });
-      gsap.set(["#s1-capA", "#s1-num", "#s1-was", "#s1-dial", "#s1-capB", "#s1-wnum", "#s1-wsub", "#s1-tl", ".s1-ms", ".s1-wk"], { autoAlpha: 0 });
+      gsap.set(["#s1-sup", "#s1-num", "#s1-was", "#s1-dial", "#s1-capB", "#s1-wnum", "#s1-wsub", "#s1-tl", ".s1-ms", "#s1-ms3", ".s1-wk", "#s1-rocket"], { autoAlpha: 0 });
       gsap.set("#s1-strike", { scaleX: 0 });
       gsap.set("#s1-pulse", { opacity: 0 });
 
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#s1-stage", { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1150px at 960px 540px)", duration: 0.7, ease: "power3.inOut" }, 0);
 
-      // Headline
+      // Beat A: identity resolution at unprecedented speed
       tl.from(words(document.getElementById("s1-h")), { yPercent: 110, duration: 0.7, stagger: 0.07, ease: "expo.out" }, 0.1);
-
-      // Beat A: the clock rewinds from 3.5 hours to 17 minutes
-      tl.fromTo("#s1-capA", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.7);
-      tl.fromTo("#s1-num", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.85);
-      tl.fromTo("#s1-dial", { autoAlpha: 0, scale: 0.7, rotation: -30, transformOrigin: "1490px 600px" }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.9, ease: "expo.out" }, 0.8);
+      const wordsB = words(document.getElementById("s1-h2"));
+      gsap.set(wordsB, { yPercent: 110 });
+      tl.fromTo("#s1-sup", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.9);
+      tl.fromTo("#s1-num", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, 1.4);
+      tl.fromTo("#s1-dial", { autoAlpha: 0, scale: 0.7, rotation: -30, transformOrigin: "1490px 600px" }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.9, ease: "expo.out" }, 1.2);
 
       const v = { h: 3.5 };
       const numEl = document.getElementById("s1-num");
@@ -119,60 +130,63 @@
         numEl.textContent = v.h >= 1 ? v.h.toFixed(1) + " hours" : Math.round(v.h * 60) + " minutes";
         gsap.set("#s1-arc", { attr: { "stroke-dashoffset": C * (1 - v.h / 3.5) } });
       };
-      tl.to(v, { h: 17 / 60, duration: 2.0, ease: "power3.inOut", onUpdate: readout, onComplete: readout }, 1.5);
-      tl.to("#s1-hand", { rotation: -(3.5 - 17 / 60) * 360, svgOrigin: "1490 600", duration: 2.0, ease: "power3.inOut" }, 1.5);
+      tl.to(v, { h: 17 / 60, duration: 2.6, ease: "power3.inOut", onUpdate: readout, onComplete: readout }, 2.2);
+      tl.to("#s1-hand", { rotation: -(3.5 - 17 / 60) * 360, svgOrigin: "1490 600", duration: 2.6, ease: "power3.inOut" }, 2.2);
 
       // The final number lands
-      tl.to("#s1-num", { scale: 1.08, duration: 0.14, ease: "power2.out" }, 3.5);
-      tl.to("#s1-num", { scale: 1, duration: 0.5, ease: "back.out(2.5)" }, 3.64);
-      tl.fromTo("#s1-pulse", { opacity: 1, attr: { r: 220, "stroke-width": 10 } }, { opacity: 0, attr: { r: 330, "stroke-width": 1 }, duration: 0.9, ease: "power2.out", immediateRender: false }, 3.5);
-      tl.fromTo("#s1-was", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 3.7);
-      tl.to("#s1-strike", { scaleX: 1, duration: 0.4, ease: "power3.inOut" }, 4.0);
+      tl.to("#s1-num", { scale: 1.08, duration: 0.14, ease: "power2.out" }, 4.8);
+      tl.to("#s1-num", { scale: 1, duration: 0.5, ease: "back.out(2.5)" }, 4.94);
+      tl.fromTo("#s1-pulse", { opacity: 1, attr: { r: 220, "stroke-width": 10 } }, { opacity: 0, attr: { r: 330, "stroke-width": 1 }, duration: 0.9, ease: "power2.out", immediateRender: false }, 4.8);
+      tl.fromTo("#s1-was", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 5.0);
+      tl.to("#s1-strike", { scaleX: 1, duration: 0.4, ease: "power3.inOut" }, 5.3);
 
       // Beat A out
-      tl.to(["#s1-capA", "#s1-num", "#s1-was"], { autoAlpha: 0, y: -40, duration: 0.45, stagger: 0.05, ease: "power3.in" }, 5.0);
-      tl.to("#s1-dial", { autoAlpha: 0, scale: 0.6, rotation: 40, transformOrigin: "1490px 600px", duration: 0.5, ease: "power3.in" }, 5.0);
+      tl.to(document.querySelectorAll("#s1-h .w"), { yPercent: -110, duration: 0.45, stagger: 0.03, ease: "power3.in" }, 7.6);
+      tl.to(["#s1-sup", "#s1-num", "#s1-was"], { autoAlpha: 0, y: -40, duration: 0.45, stagger: 0.05, ease: "power3.in" }, 7.6);
+      tl.to("#s1-dial", { autoAlpha: 0, scale: 0.6, rotation: 40, transformOrigin: "1490px 600px", duration: 0.5, ease: "power3.in" }, 7.6);
 
-      // Beat B: six weeks from signature to launch
-      tl.fromTo("#s1-capB", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.45);
-      tl.fromTo("#s1-wnum", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, 5.55);
-      tl.fromTo("#s1-wsub", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.7);
-      tl.set("#s1-tl", { autoAlpha: 1 }, 5.6);
-      tl.fromTo("#s1-base", { attr: { x2: 160 } }, { attr: { x2: 1760 }, duration: 0.7, ease: "expo.inOut" }, 5.6);
-      tl.fromTo("#s1-prog", { attr: { x2: 160 } }, { attr: { x2: 160 }, duration: 0.01 }, 5.6);
-      tl.fromTo(".s1-wt", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, stagger: 0.06, ease: "back.out(2)" }, 5.9);
-      tl.fromTo("#s1-sig", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 5.8);
-      tl.fromTo("#s1-ms1", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 5.9);
-      tl.to(".s1-wk", { autoAlpha: 1, duration: 0.3, stagger: 0.06 }, 6.0);
-      tl.fromTo("#s1-launch", { scale: 0, transformOrigin: "50% 50%" }, { scale: 0.45, duration: 0.3 }, 6.1);
-      tl.fromTo("#s1-check", { autoAlpha: 0 }, { autoAlpha: 0, duration: 0.01 }, 6.1);
-      tl.fromTo("#s1-burst", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 6.1);
+      // Beat B: six weeks from signature to launch (the number never counts up)
+      const B = 8.2;
+      tl.to(wordsB, { yPercent: 0, duration: 0.7, stagger: 0.07, ease: "expo.out" }, B);
+      tl.fromTo("#s1-capB", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, B + 0.35);
+      tl.fromTo("#s1-wnum", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, B + 0.5);
+      tl.fromTo("#s1-wsub", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, B + 0.65);
+      tl.set("#s1-tl", { autoAlpha: 1 }, B + 0.5);
+      tl.fromTo("#s1-base", { attr: { x2: 160 } }, { attr: { x2: 1760 }, duration: 0.8, ease: "expo.inOut" }, B + 0.5);
+      tl.fromTo("#s1-prog", { attr: { x2: 160 } }, { attr: { x2: 160 }, duration: 0.01 }, B + 0.5);
+      tl.fromTo(".s1-wt", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, stagger: 0.06, ease: "back.out(2)" }, B + 0.8);
+      tl.fromTo("#s1-sig", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, B + 0.7);
+      tl.fromTo("#s1-ms1", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, B + 0.8);
+      tl.to(".s1-wk", { autoAlpha: 1, duration: 0.3, stagger: 0.06 }, B + 0.9);
+      tl.fromTo(["#s1-launch", "#s1-lcore"], { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, B + 1.0);
+      tl.fromTo("#s1-burst", { opacity: 0 }, { opacity: 0, duration: 0.01 }, B + 1.0);
+      tl.fromTo("#s1-ms3", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, B + 1.1);
+      tl.fromTo("#s1-rocket", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "back.out(2)" }, B + 1.1);
 
-      // Progress races across the six weeks
+      // Progress travels across the six weeks toward the rocket
       const w = { p: 0 };
-      const wn = document.getElementById("s1-wnum");
       const wtEls = document.querySelectorAll(".s1-wt");
       const runB = () => {
         gsap.set("#s1-prog", { attr: { x2: X0 + (X1 - X0) * w.p } });
-        const n = Math.max(1, Math.min(6, Math.ceil(w.p * 6 - 0.001)));
-        wn.textContent = n + (n === 1 ? " week" : " weeks");
         wtEls.forEach((el, i) => { const lit = w.p * 6 >= i + 1 - 0.001; el.setAttribute("fill", lit ? "#9747ff" : "#f6f9fc"); el.setAttribute("stroke", lit ? "#9747ff" : "#c9a6ff"); });
       };
-      tl.to(w, { p: 1, duration: 2.0, ease: "power2.inOut", onUpdate: runB, onComplete: runB }, 6.4);
-      tl.fromTo("#s1-brk", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.9);
-      tl.fromTo("#s1-ms2", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 6.9);
+      tl.to(w, { p: 1, duration: 2.6, ease: "power1.inOut", onUpdate: runB, onComplete: runB }, B + 1.4);
+      tl.fromTo("#s1-brk", { opacity: 0 }, { opacity: 1, duration: 0.4 }, B + 2.0);
+      tl.fromTo("#s1-ms2", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, B + 2.0);
 
-      // Launch
-      tl.to("#s1-launch", { scale: 1.25, duration: 0.18, ease: "power2.out" }, 8.4);
-      tl.to("#s1-launch", { scale: 1, duration: 0.45, ease: "back.out(3)" }, 8.58);
-      tl.fromTo("#s1-check", { autoAlpha: 0, scale: 0.4, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)", immediateRender: false }, 8.5);
-      tl.fromTo("#s1-burst", { opacity: 1, attr: { r: 30, "stroke-width": 8 } }, { opacity: 0, attr: { r: 110, "stroke-width": 1 }, duration: 0.8, ease: "power2.out", immediateRender: false }, 8.4);
-      tl.fromTo("#s1-ms3", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 8.45);
-      tl.to("#s1-wnum", { scale: 1.08, duration: 0.14, ease: "power2.out" }, 8.4);
-      tl.to("#s1-wnum", { scale: 1, duration: 0.5, ease: "back.out(2.5)" }, 8.54);
+      // Launch: the rocket lifts off
+      const L = B + 4.0;
+      tl.fromTo("#s1-burst", { opacity: 1, attr: { r: 20, "stroke-width": 8 } }, { opacity: 0, attr: { r: 110, "stroke-width": 1 }, duration: 0.8, ease: "power2.out", immediateRender: false }, L);
+      tl.to("#s1-launch", { attr: { fill: "#9747ff" }, duration: 0.2 }, L);
+      tl.to("#s1-rk", { y: -26, duration: 0.6, ease: "back.out(2)" }, L);
+      tl.fromTo("#s1-flame", { scaleY: 1, transformOrigin: "50% 0%" }, { scaleY: 1.8, duration: 0.25, ease: "power2.out", immediateRender: false }, L);
+      tl.to("#s1-flame", { scaleY: 1.15, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 5 }, L + 0.25);
+      tl.to("#s1-rk", { y: -18, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 1 }, L + 0.6);
+      tl.to("#s1-wnum", { scale: 1.08, duration: 0.14, ease: "power2.out" }, L);
+      tl.to("#s1-wnum", { scale: 1, duration: 0.5, ease: "back.out(2.5)" }, L + 0.14);
 
       // Keep the grid drifting so held frames stay alive
-      tl.fromTo("#s1-grid", { backgroundPosition: "-1px -1px" }, { backgroundPosition: "-61px -31px", duration: 10, ease: "none" }, 0);
+      tl.fromTo("#s1-grid", { backgroundPosition: "-1px -1px" }, { backgroundPosition: "-61px -31px", duration: 15, ease: "none" }, 0);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["s01"] = tl;

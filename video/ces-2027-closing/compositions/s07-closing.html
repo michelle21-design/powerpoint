@@ -3,41 +3,55 @@
     @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
     #root { position: absolute; inset: 0; overflow: hidden; font-family: "Manrope", sans-serif; color: #ffffff; }
     #s7-stage { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); }
-    .s7-h { position: absolute; left: 140px; top: 110px; width: 1640px; font-size: 88px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; color: #ffffff; }
-    .s7-h .dot { color: #fdb514; }
+    .s7-h { position: absolute; left: 140px; top: 100px; width: 1640px; font-size: 80px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; color: #ffffff; }
     .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
     .w { display: inline-block; }
-    .s7-card { position: absolute; top: 360px; width: 520px; height: 310px; border-radius: 26px; background: rgba(70, 20, 120, 0.35); border: 2px solid rgba(234, 218, 255, 0.4); padding: 34px 38px; }
-    .s7-card .n { font-size: 34px; font-weight: 800; letter-spacing: 0.06em; color: #eadaff; }
-    .s7-card .t { margin-top: 16px; font-size: 42px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #ffffff; }
-    .s7-card .bar { position: absolute; left: 38px; bottom: 32px; width: 80px; height: 6px; border-radius: 3px; background: #9747ff; transform-origin: 0 50%; }
-    #s7-awl { position: absolute; left: 140px; top: 716px; font-size: 26px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #eadaff; }
-    .s7-aw { position: absolute; top: 766px; display: flex; align-items: center; gap: 36px; color: #ffffff; white-space: nowrap; }
-    .s7-aw .aw-t { display: flex; flex-direction: column; gap: 6px; font-size: 54px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+    #s7-psvg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .s7-ic { position: absolute; top: 410px; width: 96px; height: 96px; margin-left: -48px; }
+    .s7-ic svg { width: 96px; height: 96px; display: block; fill: none; stroke: #ffffff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .s7-pl { position: absolute; top: 616px; width: 480px; margin-left: -240px; text-align: center; font-size: 42px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; color: #ffffff; }
+    #s7-awl { position: absolute; left: 0; top: 774px; width: 1920px; text-align: center; font-size: 26px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #eadaff; }
+    .s7-aw { position: absolute; left: 960px; top: 818px; transform: translateX(-50%); display: flex; align-items: center; gap: 36px; color: #ffffff; white-space: nowrap; }
+    .s7-aw .aw-t { display: flex; flex-direction: column; gap: 6px; font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
     .s7-aw .aw-t small { font-size: 30px; font-weight: 600; letter-spacing: 0; color: #eadaff; }
-    .s7-aw .mk { width: 380px; height: 128px; border-radius: 18px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .s7-aw .mk { width: 360px; height: 120px; border-radius: 18px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .s7-aw .mk img { display: block; width: auto; }
-    #s7-brand { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center; gap: 56px; }
-    #s7-brand .co { font-size: 108px; font-weight: 800; letter-spacing: -0.03em; color: #ffffff; }
-    #s7-brand .tm { font-size: 0.32em; vertical-align: top; position: relative; top: 0.3em; margin-left: 0.04em; font-weight: 700; }
+    #s7-brand { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center; gap: 60px; }
+    #s7-brand .co { font-size: 132px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #ffffff; position: relative; top: -6px; }
+    #s7-brand .tm { font-size: 0.26em; vertical-align: top; position: relative; top: 0.25em; margin-left: 0.04em; font-weight: 700; }
     #s7-brand .dv { width: 4px; height: 150px; border-radius: 2px; background: #fdb514; }
-    #s7-brand img { width: 520px; height: auto; display: block; }
+    #s7-brand img { width: 470px; height: auto; display: block; }
     #s7-ring { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
   </style>
   <div id="root" data-composition-id="s07" data-width="1920" data-height="1080">
     <div id="s7-stage">
       <div id="s7-recap">
-        <div class="s7-h" id="s7-h">Award-winning omnichannel identity intelligence<span class="dot">.</span></div>
-        <div class="s7-card" id="s7-c0" style="left:140px"><div class="n">01</div><div class="t">Faster time<br />to value.</div><div class="bar"></div></div>
-        <div class="s7-card" id="s7-c1" style="left:700px"><div class="n">02</div><div class="t">Greater<br />transparency<br />and control.</div><div class="bar"></div></div>
-        <div class="s7-card" id="s7-c2" style="left:1260px"><div class="n">03</div><div class="t">Flexible<br />composability.</div><div class="bar"></div></div>
+        <div class="s7-h" id="s7-h">Award-winning omnichannel identity intelligence</div>
+
+        <!-- The three pillars as stars in one constellation -->
+        <svg id="s7-psvg" viewBox="0 0 1920 1080">
+          <defs>
+            <linearGradient id="s7-rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" /><stop offset="1" stop-color="#eadaff" stop-opacity="0.5" /></linearGradient>
+            <radialGradient id="s7-hg"><stop offset="0" stop-color="#ffffff" stop-opacity="0.35" /><stop offset="0.55" stop-color="#eadaff" stop-opacity="0.12" /><stop offset="1" stop-color="#eadaff" stop-opacity="0" /></radialGradient>
+          </defs>
+          <path id="s7-path" d="M 420 458 C 600 398 780 398 960 458 C 1140 518 1320 518 1500 458" fill="none" stroke="#eadaff" stroke-opacity="0.55" stroke-width="3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" />
+          <path id="s7-flow" d="M 420 458 C 600 398 780 398 960 458 C 1140 518 1320 518 1500 458" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 26" opacity="0" />
+          <g id="s7-nodes"></g>
+        </svg>
+        <div class="s7-ic" id="s7-i0" style="left:420px"><svg viewBox="0 0 24 24"><path d="M12 2.5c2.9 2 4.7 5.8 4.2 10.3L14.5 15h-5l-1.7-2.2C7.3 8.3 9.1 4.5 12 2.5z" /><circle cx="12" cy="8.8" r="1.7" /><path d="M7.8 12.8 5.5 15.6l3.2.6M16.2 12.8l2.3 2.8-3.2.6" /><path d="M10.6 17.5 12 21l1.4-3.5" /></svg></div>
+        <div class="s7-ic" id="s7-i1" style="left:960px"><svg viewBox="0 0 24 24"><path d="M3.5 7h10M17.5 7h3M3.5 17h4M11.5 17h9" /><circle cx="15.5" cy="7" r="2.2" /><circle cx="9.5" cy="17" r="2.2" /><path d="M3.5 12h2M9.5 12h11" /><circle cx="7.5" cy="12" r="2.2" /></svg></div>
+        <div class="s7-ic" id="s7-i2" style="left:1500px"><svg viewBox="0 0 24 24"><rect x="3" y="13" width="8" height="8" rx="1.5" /><rect x="13" y="13" width="8" height="8" rx="1.5" /><rect x="8" y="3" width="8" height="8" rx="1.5" /></svg></div>
+        <div class="s7-pl" id="s7-p0" style="left:420px">Faster time<br />to value</div>
+        <div class="s7-pl" id="s7-p1" style="left:960px">Greater transparency<br />and control</div>
+        <div class="s7-pl" id="s7-p2" style="left:1500px">Flexible<br />composability</div>
+
         <div id="s7-awl">Industry recognition</div>
-        <div class="s7-aw" id="s7-a0" style="left:140px"><span class="mk"><img src="assets/partners/adexchanger-awards-2026.png" alt="AdExchanger Awards 2026" style="height:84px" /></span><span class="aw-t">Best Identity Technology<small>2026 AdExchanger Awards</small></span></div>
-        </div>
+        <div class="s7-aw" id="s7-a0"><span class="mk"><img src="assets/partners/adexchanger-awards-2026.png" alt="AdExchanger Awards 2026" style="height:78px" /></span><span class="aw-t">Best Identity Technology<small>2026 AdExchanger Awards</small></span></div>
+      </div>
 
       <svg id="s7-ring" viewBox="0 0 1920 1080">
         <circle id="s7-r1" cx="960" cy="540" r="10" fill="none" stroke="#fdb514" stroke-width="4" />
-        <circle id="s7-r2" cx="960" cy="540" r="10" fill="none" stroke="#9747ff" stroke-width="3" />
+        <circle id="s7-r2" cx="960" cy="540" r="10" fill="none" stroke="#eadaff" stroke-width="3" />
       </svg>
       <div id="s7-brand" data-layout-allow-overflow>
         <div class="co" id="s7-co">Conexa<span class="tm">™</span></div>
@@ -48,39 +62,69 @@
   </div>
   <script>
     (function () {
-      function words(el) {
-        const parts = el.innerHTML.split(/(<span class="dot">.<\/span>)/);
-        el.innerHTML = parts[0].trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ") + (parts[1] || "");
-        return el.querySelectorAll(".w, .dot");
+      const NS = "http://www.w3.org/2000/svg";
+      function el(tag, attrs, parent) {
+        const e = document.createElementNS(NS, tag);
+        for (const k in attrs) e.setAttribute(k, attrs[k]);
+        parent.appendChild(e);
+        return e;
       }
-      const stage = document.getElementById("s7-stage");
-      gsap.set([".s7-card", "#s7-awl", "#s7-a0 .mk", "#s7-a0 .aw-t", "#s7-co", "#s7-logo"], { autoAlpha: 0 });
-      gsap.set(".s7-card .bar", { scaleX: 0 });
+      function words(node) {
+        node.innerHTML = node.innerHTML.trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ");
+        return node.querySelectorAll(".w");
+      }
+
+      // Each pillar is a star: a soft halo, a glass disc, a ring that draws on, and an orbiting gold spark
+      const NX = [420, 960, 1500], NY = 458;
+      const ng = document.getElementById("s7-nodes");
+      NX.forEach((x, i) => {
+        const g = el("g", { id: "s7-n" + i }, ng);
+        el("circle", { cx: x, cy: NY, r: 190, fill: "url(#s7-hg)", class: "s7-halo" }, g);
+        el("circle", { cx: x, cy: NY, r: 112, fill: "#461478", "fill-opacity": 0.45, class: "s7-disc" }, g);
+        el("circle", { cx: x, cy: NY, r: 112, fill: "none", stroke: "url(#s7-rg)", "stroke-width": 4, pathLength: 1, "stroke-dasharray": "1 1", "stroke-dashoffset": 1, transform: "rotate(-90 " + x + " " + NY + ")", class: "s7-ringd" }, g);
+        const orb = el("g", { class: "s7-orb" }, g);
+        el("circle", { cx: x, cy: NY - 130, r: 9, fill: "#fdb514" }, orb);
+      });
+
+      gsap.set([".s7-ic", ".s7-pl", "#s7-awl", "#s7-a0 .mk", "#s7-a0 .aw-t", "#s7-co", "#s7-logo"], { autoAlpha: 0 });
+      gsap.set([".s7-halo", ".s7-disc", ".s7-orb"], { opacity: 0 });
       gsap.set("#s7-dv", { scaleY: 0 });
       gsap.set(["#s7-r1", "#s7-r2"], { opacity: 0 });
 
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(stage, { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1150px at 960px 540px)", duration: 0.7, ease: "power3.inOut" }, 0);
+      tl.fromTo("#s7-stage", { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1150px at 960px 540px)", duration: 0.7, ease: "power3.inOut" }, 0);
       tl.from(words(document.getElementById("s7-h")), { yPercent: 110, duration: 0.7, stagger: 0.06, ease: "expo.out" }, 0.3);
 
-      // The three pillars, recapped
-      tl.fromTo(".s7-card", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.7, ease: "expo.out" }, 1.2);
-      tl.to(".s7-card .bar", { scaleX: 1, duration: 0.5, stagger: 0.7, ease: "power3.out" }, 1.6);
-      tl.to(".s7-card .bar", { backgroundColor: "#fdb514", duration: 0.3, stagger: 0.7 }, 2.2);
+      // A line travels through the three pillars; each lights up as it arrives
+      tl.to("#s7-path", { attr: { "stroke-dashoffset": 0 }, duration: 2.8, ease: "power1.inOut" }, 1.3);
+      tl.to("#s7-flow", { opacity: 0.85, duration: 0.5 }, 4.2);
+      tl.fromTo("#s7-flow", { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -260 }, duration: 6.0, ease: "none" }, 4.2);
+      const at = [1.2, 2.6, 4.0];
+      NX.forEach((x, i) => {
+        const t = at[i], n = "#s7-n" + i;
+        tl.fromTo(n + " .s7-halo", { opacity: 0, scale: 0.4, svgOrigin: x + " " + NY }, { opacity: 1, scale: 1, svgOrigin: x + " " + NY, duration: 0.9, ease: "expo.out" }, t);
+        tl.fromTo(n + " .s7-disc", { opacity: 0, scale: 0.6, svgOrigin: x + " " + NY }, { opacity: 1, scale: 1, svgOrigin: x + " " + NY, duration: 0.6, ease: "back.out(1.8)" }, t);
+        tl.to(n + " .s7-ringd", { attr: { "stroke-dashoffset": 0 }, duration: 0.8, ease: "power2.inOut" }, t + 0.1);
+        tl.fromTo("#s7-i" + i, { autoAlpha: 0, scale: 0.5, rotation: -15 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2.2)" }, t + 0.25);
+        tl.fromTo("#s7-p" + i, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, t + 0.4);
+        tl.to(n + " .s7-orb", { opacity: 1, duration: 0.3 }, t + 0.7);
+        tl.fromTo(n + " .s7-orb", { rotation: i * 40 }, { rotation: i * 40 + 200, svgOrigin: x + " " + NY, duration: 9.5 - t, ease: "none" }, t + 0.7);
+      });
 
       // Industry recognition
-      tl.fromTo("#s7-awl", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 3.8);
-      tl.fromTo("#s7-a0 .mk", { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 3.95);
-      tl.fromTo("#s7-a0 .aw-t", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: "expo.out" }, 4.15);
+      tl.fromTo("#s7-awl", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 5.4);
+      tl.fromTo("#s7-a0 .mk", { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 5.55);
+      tl.fromTo("#s7-a0 .aw-t", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: "expo.out" }, 5.75);
 
-      // Clear to the brand lockup
-      tl.to("#s7-recap", { autoAlpha: 0, scale: 0.94, transformOrigin: "960px 540px", duration: 0.5, ease: "power3.in" }, 7.4);
-      tl.fromTo("#s7-r1", { opacity: 1, attr: { r: 10, "stroke-width": 8 } }, { opacity: 0, attr: { r: 900, "stroke-width": 1 }, duration: 1.4, ease: "power3.out", immediateRender: false }, 7.8);
-      tl.fromTo("#s7-r2", { opacity: 1, attr: { r: 10, "stroke-width": 6 } }, { opacity: 0, attr: { r: 700, "stroke-width": 1 }, duration: 1.4, ease: "power3.out", immediateRender: false }, 7.9);
-      tl.to("#s7-dv", { scaleY: 1, duration: 0.5, ease: "expo.out" }, 7.85);
-      tl.fromTo("#s7-co", { autoAlpha: 0, x: 60 }, { autoAlpha: 1, x: 0, duration: 0.7, ease: "expo.out" }, 7.95);
-      tl.fromTo("#s7-logo", { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 0.7, ease: "expo.out" }, 7.95);
-      tl.fromTo("#s7-brand", { scale: 1 }, { scale: 1.04, duration: 3.2, ease: "sine.out" }, 8.3);
+      // Clear to the brand lockup, then hold
+      const L = 9.4;
+      tl.to("#s7-recap", { autoAlpha: 0, scale: 0.94, transformOrigin: "960px 540px", duration: 0.5, ease: "power3.in" }, L);
+      tl.fromTo("#s7-r1", { opacity: 1, attr: { r: 10, "stroke-width": 8 } }, { opacity: 0, attr: { r: 900, "stroke-width": 1 }, duration: 1.4, ease: "power3.out", immediateRender: false }, L + 0.4);
+      tl.fromTo("#s7-r2", { opacity: 1, attr: { r: 10, "stroke-width": 6 } }, { opacity: 0, attr: { r: 700, "stroke-width": 1 }, duration: 1.4, ease: "power3.out", immediateRender: false }, L + 0.5);
+      tl.to("#s7-dv", { scaleY: 1, duration: 0.5, ease: "expo.out" }, L + 0.45);
+      tl.fromTo("#s7-co", { autoAlpha: 0, x: 60 }, { autoAlpha: 1, x: 0, duration: 0.7, ease: "expo.out" }, L + 0.55);
+      tl.fromTo("#s7-logo", { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 0.7, ease: "expo.out" }, L + 0.55);
+      tl.fromTo("#s7-brand", { scale: 1 }, { scale: 1.03, duration: 5.0, ease: "sine.out" }, L + 0.9);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["s07"] = tl;

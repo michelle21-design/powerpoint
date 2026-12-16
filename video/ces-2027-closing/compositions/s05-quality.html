@@ -4,7 +4,15 @@
     #root { position: absolute; inset: 0; overflow: hidden; font-family: "Manrope", sans-serif; color: #ffffff; }
     #s5-stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 55%, #5b2b99 0%, #461478 55%, #34105c 100%); }
     #s5-intro { position: absolute; left: 0; top: 420px; width: 1920px; text-align: center; font-size: 112px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; color: #ffffff; }
-    #s5-intro .dot { color: #fdb514; }
+    #s5-exsvg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .s5-ex { position: absolute; left: 1000px; width: 820px; color: #eadaff; }
+    #s5-x1 { top: 320px; font-size: 40px; font-weight: 600; line-height: 1.3; }
+    #s5-x1 b { color: #ffffff; font-weight: 800; }
+    .s5-xr { position: absolute; left: 1000px; display: flex; align-items: center; gap: 18px; font-size: 36px; font-weight: 700; color: #ffffff; white-space: nowrap; }
+    .s5-xr svg { width: 40px; height: 40px; fill: none; stroke: #fdb514; stroke-width: 2.4; stroke-linecap: round; }
+    #s5-x2 { top: 780px; font-size: 48px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.18; color: #ffffff; }
+    #s5-x2 em { font-style: normal; color: #c9a6ff; }
+    #s5-x3 { top: 922px; font-size: 30px; font-weight: 600; color: #c9a6ff; white-space: nowrap; }
     .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
     .w { display: inline-block; }
     .s5-cap { position: absolute; left: 140px; top: 96px; font-size: 80px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #c9a6ff; white-space: nowrap; }
@@ -20,12 +28,22 @@
   </style>
   <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
     <div id="s5-stage">
-      <div id="s5-intro">But a match is only<br />part of the story<span class="dot">.</span></div>
+      <div id="s5-intro">But a match is only<br />part of the story</div>
+
+      <!-- Explainer: what over-association is and why it hurts -->
+      <div class="s5-cap" id="s5-cx">What is <em>over-association?</em></div>
+      <svg id="s5-exsvg" viewBox="0 0 1920 1080"><g id="s5-xfalse"></g><g id="s5-xtrue"></g><g id="s5-xctr"></g></svg>
+      <div class="s5-ex" id="s5-x1"><b>Over-association</b> happens when an identity is linked to IPs, devices or people that aren't really connected to it</div>
+      <div class="s5-xr" id="s5-xr0" style="top:548px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" /></svg>Messages reach the wrong people</div>
+      <div class="s5-xr" id="s5-xr1" style="top:618px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" /></svg>Reach looks bigger than it really is</div>
+      <div class="s5-xr" id="s5-xr2" style="top:688px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" /></svg>Measurement loses accuracy</div>
+      <div class="s5-ex" id="s5-x2"><em>More associations</em> don't mean more accurate identity</div>
+      <div class="s5-ex" id="s5-x3">Connection quality matters more than match rates alone</div>
 
       <div class="s5-cap" id="s5-ca">One individual. <em>How many IPs?</em></div>
       <div class="s5-cap" id="s5-cb">One device. <em>How many individuals?</em></div>
       <div class="s5-cap" id="s5-cc">One device. <em>How many households?</em></div>
-      <div class="s5-cap" id="s5-cz">Greater coverage. <em>Less over-association.</em></div>
+      <div class="s5-cap" id="s5-cz" style="font-size:68px">More accurate connections. <em>More meaningful reach</em></div>
 
       <div id="s5-panels">
         <div class="s5-ph adstra" style="left:400px">Adstra</div>
@@ -61,8 +79,8 @@
       }
       function words(el) {
         const html = el.innerHTML.replace(/<span class="dot">.<\/span>/, "");
-        el.innerHTML = html.split(/<br\s*\/?>/).map((line) => line.trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ")).join("<br />") + '<span class="dot">.</span>';
-        return el.querySelectorAll(".w, .dot");
+        el.innerHTML = html.split(/<br\s*\/?>/).map((line) => line.trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ")).join("<br />");
+        return el.querySelectorAll(".w");
       }
       // Seeded random so every render is identical
       function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -83,6 +101,27 @@
           el("circle", { cx: x, cy: y + 37, r: 4, fill: "#461478" }, g);
         }
       }
+
+      // Explainer visual: three true links, then a growing tangle of false ones
+      const XC = 520, XY = 610;
+      sat.device = function (g, x, y, s, c) { el("rect", { x: x - 7 * s, y: y - 11 * s, width: 14 * s, height: 22 * s, rx: 3 * s, fill: c }, g); };
+      const xr = rng(5150);
+      const xf = document.getElementById("s5-xfalse"), xt = document.getElementById("s5-xtrue");
+      const kinds = ["ip", "device", "person", "ip", "person", "device"];
+      for (let i = 0; i < 20; i++) {
+        const th = (2 * Math.PI * i) / 20 + (xr() - 0.5) * 0.25, rad = 200 + xr() * 95;
+        const x = XC + rad * Math.cos(th), y = XY + rad * Math.sin(th);
+        el("line", { x1: XC, y1: XY, x2: XC, y2: XY, "data-x": x.toFixed(1), "data-y": y.toFixed(1), stroke: "#c9a6ff", "stroke-opacity": 0.5, "stroke-width": 2, "stroke-dasharray": "6 8", class: "s5-xfl" }, xf);
+        const g = el("g", { class: "s5-xfs" }, xf);
+        sat[kinds[i % 6]](g, x, y, 1.1, "#8c7aa8");
+      }
+      [[-140, 150, "device"], [-30, 160, "ip"], [95, 150, "house"]].forEach((a) => {
+        const th = (a[0] * Math.PI) / 180, x = XC + a[1] * Math.cos(th), y = XY + a[1] * Math.sin(th);
+        el("line", { x1: XC, y1: XY, x2: x, y2: y, stroke: "#fdb514", "stroke-width": 5, "stroke-linecap": "round", pathLength: 1, "stroke-dasharray": "1 1", "stroke-dashoffset": 1, class: "s5-xtl" }, xt);
+        const g = el("g", { class: "s5-xts" }, xt);
+        sat[a[2]](g, x, y, 1.6, "#fdb514");
+      });
+      center(el("g", { id: "s5-xc" }, document.getElementById("s5-xctr")), XC, XY, "person");
 
       const svg = document.getElementById("s5-svg");
       const CX = [400, 960, 1520], CY = 560, R = 165;
@@ -118,7 +157,7 @@
       svg.appendChild(glow);
 
       const stage = document.getElementById("s5-stage");
-      gsap.set([".s5-cap", ".s5-pn", "#s5-foot", ".s5-ph"], { autoAlpha: 0 });
+      gsap.set([".s5-cap", ".s5-pn", "#s5-foot", ".s5-ph", ".s5-ex", ".s5-xr", ".s5-xfs", ".s5-xts", "#s5-xc"], { autoAlpha: 0 });
       gsap.set(["#s5-seq-a", "#s5-seq-b", "#s5-seq-c"], { autoAlpha: 0 });
       gsap.set("#s5-glow", { autoAlpha: 0 });
 
@@ -128,12 +167,29 @@
       // The statement, then pull back to reveal the connections behind a match
       tl.from(words(document.getElementById("s5-intro")), { yPercent: 110, duration: 0.7, stagger: 0.06, ease: "expo.out" }, 0.35);
       tl.to("#s5-intro", { autoAlpha: 0, scale: 0.85, duration: 0.5, ease: "power3.in" }, 2.9);
-      tl.fromTo("#s5-panels", { scale: 2.6, transformOrigin: "960px 560px", autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.0, ease: "expo.out" }, 3.2);
-      tl.to(".s5-ph", { autoAlpha: 1, duration: 0.4, stagger: 0.1 }, 3.5);
-      tl.to("#s5-foot", { autoAlpha: 1, duration: 0.4 }, 3.7);
+
+      // Explainer
+      const E = 3.2;
+      tl.fromTo("#s5-cx", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, E);
+      tl.fromTo("#s5-xc", { autoAlpha: 0, scale: 0.3, svgOrigin: XC + " " + XY }, { autoAlpha: 1, scale: 1, svgOrigin: XC + " " + XY, duration: 0.5, ease: "back.out(2)" }, E + 0.3);
+      tl.to(".s5-xtl", { attr: { "stroke-dashoffset": 0 }, duration: 0.5, stagger: 0.25, ease: "power2.out" }, E + 0.7);
+      tl.fromTo(".s5-xts", { autoAlpha: 0, scale: 0.3, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.4, stagger: 0.25, ease: "back.out(2.5)" }, E + 1.0);
+      tl.fromTo("#s5-x1", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out" }, E + 1.4);
+      tl.to(".s5-xfl", { attr: { x2: (i, e) => +e.getAttribute("data-x"), y2: (i, e) => +e.getAttribute("data-y") }, duration: 0.45, stagger: { amount: 2.4, from: "random" }, ease: "power2.out" }, E + 2.4);
+      tl.fromTo(".s5-xfs", { autoAlpha: 0, scale: 0.3, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.4, stagger: { amount: 2.4, from: "random" }, ease: "back.out(2)" }, E + 2.6);
+      tl.to(".s5-xts", { opacity: 0.55, duration: 0.8 }, E + 4.2);
+      tl.fromTo(".s5-xr", { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, duration: 0.45, stagger: 0.6, ease: "power3.out" }, E + 3.0);
+      tl.fromTo("#s5-x2", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out" }, E + 5.4);
+      tl.fromTo("#s5-x3", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, E + 6.0);
+      tl.to(["#s5-cx", "#s5-exsvg", ".s5-ex", ".s5-xr"], { autoAlpha: 0, duration: 0.45, ease: "power2.in" }, E + 9.0);
+
+      const D = 9.6;
+      tl.fromTo("#s5-panels", { scale: 2.6, transformOrigin: "960px 560px", autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.0, ease: "expo.out" }, 3.2 + D);
+      tl.to(".s5-ph", { autoAlpha: 1, duration: 0.4, stagger: 0.1 }, 3.5 + D);
+      tl.to("#s5-foot", { autoAlpha: 1, duration: 0.4 }, 3.7 + D);
 
       seqs.forEach((s) => {
-        const t = s.t;
+        const t = s.t + D;
         tl.set("#s5-seq-" + s.key, { autoAlpha: 1 }, t);
         tl.fromTo(s.cap, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" }, t);
         tl.fromTo(".s5-ctr-" + s.key, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, t + 0.1);
@@ -150,18 +206,18 @@
           tl.to(o, { v: n, duration: crowded ? 2.8 : 1.0, ease: crowded ? "power2.in" : "power2.out", onUpdate: write, onComplete: write }, t + 0.4);
         });
         if (s.end < 99) {
-          tl.to("#s5-seq-" + s.key, { autoAlpha: 0, scale: 0.92, svgOrigin: "960 560", duration: 0.3, ease: "power2.in" }, s.end - 0.3);
-          tl.to(s.cap, { autoAlpha: 0, y: -20, duration: 0.3, ease: "power2.in" }, s.end - 0.3);
-          tl.to(`#s5-n-${s.key}-0, #s5-n-${s.key}-1, #s5-n-${s.key}-2`, { autoAlpha: 0, duration: 0.25 }, s.end - 0.3);
+          tl.to("#s5-seq-" + s.key, { autoAlpha: 0, scale: 0.92, svgOrigin: "960 560", duration: 0.3, ease: "power2.in" }, s.end + D - 0.3);
+          tl.to(s.cap, { autoAlpha: 0, y: -20, duration: 0.3, ease: "power2.in" }, s.end + D - 0.3);
+          tl.to(`#s5-n-${s.key}-0, #s5-n-${s.key}-1, #s5-n-${s.key}-2`, { autoAlpha: 0, duration: 0.25 }, s.end + D - 0.3);
         }
       });
 
       // Contrast: Adstra stays contained while the noise falls back
-      tl.to("#s5-cc", { autoAlpha: 0, y: -20, duration: 0.3, ease: "power2.in" }, 18.2);
-      tl.fromTo("#s5-cz", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 18.45);
-      tl.to(["#s5-p-c-1", "#s5-p-c-2", "#s5-n-c-1", "#s5-n-c-2"], { opacity: 0.22, duration: 0.6, ease: "power2.inOut" }, 18.4);
-      tl.fromTo("#s5-glow", { autoAlpha: 0, scale: 0.8, svgOrigin: "400 560" }, { autoAlpha: 1, scale: 1, svgOrigin: "400 560", duration: 0.7, ease: "back.out(1.6)" }, 18.5);
-      tl.to("#s5-p-c-0", { scale: 1.1, svgOrigin: "400 560", duration: 0.7, ease: "back.out(1.6)" }, 18.5);
+      tl.to("#s5-cc", { autoAlpha: 0, y: -20, duration: 0.3, ease: "power2.in" }, 18.2 + D);
+      tl.fromTo("#s5-cz", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 18.45 + D);
+      tl.to(["#s5-p-c-1", "#s5-p-c-2", "#s5-n-c-1", "#s5-n-c-2"], { opacity: 0.22, duration: 0.6, ease: "power2.inOut" }, 18.4 + D);
+      tl.fromTo("#s5-glow", { autoAlpha: 0, scale: 0.8, svgOrigin: "400 560" }, { autoAlpha: 1, scale: 1, svgOrigin: "400 560", duration: 0.7, ease: "back.out(1.6)" }, 18.5 + D);
+      tl.to("#s5-p-c-0", { scale: 1.1, svgOrigin: "400 560", duration: 0.7, ease: "back.out(1.6)" }, 18.5 + D);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["s05"] = tl;

@@ -4,53 +4,69 @@
     #root { position: absolute; inset: 0; overflow: hidden; font-family: "Manrope", sans-serif; color: #ffffff; }
     #s2-stage { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); }
     .s2-h { position: absolute; left: 140px; top: 96px; font-size: 92px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: #ffffff; white-space: nowrap; }
-    .s2-h .dot { color: #fdb514; }
     .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
     .w { display: inline-block; }
-    .s2-big { position: absolute; left: 128px; top: 270px; font-size: 280px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: #ffffff; }
-    .s2-lbl { position: absolute; left: 140px; top: 560px; width: 720px; font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; color: #ffffff; }
+    .s2-sub { position: absolute; left: 140px; top: 214px; font-size: 38px; font-weight: 600; color: #eadaff; white-space: nowrap; }
+    .s2-sub b { color: #ffffff; font-weight: 800; }
     #s2-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-    .s2-bar { position: absolute; bottom: 150px; width: 60px; border-radius: 8px 8px 2px 2px; transform-origin: 50% 100%; }
-    .s2-end { position: absolute; top: 990px; font-size: 28px; font-weight: 700; color: #eadaff; white-space: nowrap; }
-    .s2-bn { position: absolute; top: 940px; width: 60px; text-align: center; font-size: 26px; font-weight: 800; color: #c9a6ff; }
-    .s2-pill { position: absolute; left: 960px; width: 340px; height: 76px; border-radius: 999px; background: #ffffff; color: #461478; display: flex; align-items: center; gap: 16px; padding: 0 28px; font-size: 32px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
-    .s2-pill i { width: 18px; height: 18px; border-radius: 50%; background: #fdb514; flex-shrink: 0; font-style: normal; }
-    #s2-ics { position: absolute; left: 1440px; top: 470px; width: 300px; text-align: center; }
-    #s2-ics b { display: block; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #ffffff; }
-    #s2-ics span { display: block; margin-top: 8px; font-size: 32px; font-weight: 700; color: #eadaff; }
+    #s2-hub { position: absolute; left: 830px; top: 570px; width: 260px; height: 260px; text-align: center; }
+    #s2-hub b { display: block; margin-top: 70px; font-size: 92px; font-weight: 800; letter-spacing: 0.02em; line-height: 1; color: #ffffff; }
+    #s2-hub span { display: block; margin-top: 8px; font-size: 28px; font-weight: 800; letter-spacing: 0.2em; color: #c9a6ff; }
+    .s2-card { position: absolute; width: 340px; height: 204px; margin: -102px 0 0 -170px; border-radius: 22px; background: #ffffff; box-shadow: 0 18px 40px rgba(40, 10, 80, 0.28); text-align: center; color: #461478; }
+    .s2-card .ic { width: 60px; height: 60px; margin: 22px auto 10px; border-radius: 14px; background: #eadaff; display: flex; align-items: center; justify-content: center; }
+    .s2-card .ic svg { width: 34px; height: 34px; fill: none; stroke: #9747ff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .s2-card b { display: block; font-size: 32px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
+    .s2-card span { display: block; margin-top: 6px; font-size: 28px; font-weight: 600; color: #6b5a85; white-space: nowrap; }
+    /* Beat B: the score range */
+    #s2-range { position: absolute; left: 132px; top: 300px; font-size: 200px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: #ffffff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    #s2-rlbl { position: absolute; left: 140px; top: 520px; width: 1300px; font-size: 44px; font-weight: 700; line-height: 1.25; color: #eadaff; }
+    #s2-rlbl b { color: #ffffff; font-weight: 800; }
+    .s2-end { position: absolute; top: 850px; font-size: 30px; font-weight: 700; color: #eadaff; white-space: nowrap; }
+    .s2-end b { display: block; font-size: 44px; font-weight: 800; color: #ffffff; }
+    .s2-pin { position: absolute; top: 668px; width: 120px; margin-left: -60px; text-align: center; font-size: 36px; font-weight: 800; color: #461478; }
+    .s2-pin i { display: block; height: 58px; line-height: 58px; border-radius: 14px; background: #ffffff; font-style: normal; font-variant-numeric: tabular-nums; }
+    #s2-scan { position: absolute; top: 668px; width: 140px; margin-left: -70px; text-align: center; }
+    #s2-scan i { display: block; height: 58px; line-height: 58px; border-radius: 14px; background: #fdb514; color: #461478; font-style: normal; font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; }
   </style>
   <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
     <div id="s2-stage">
-      <div class="s2-h" id="s2-h">Greater transparency and control<span class="dot">.</span></div>
+      <div class="s2-h" id="s2-h">Greater transparency and control</div>
+      <div class="s2-sub" id="s2-sA"><b>ID Connection Strength (ICS)</b> scores every identity linkage</div>
+      <div class="s2-sub" id="s2-sB">Scored in tenths, from strongest to weakest</div>
 
       <svg id="s2-svg" viewBox="0 0 1920 1080">
-        <g id="s2-graph">
-          <g id="s2-ghost"></g>
-          <g id="s2-lit"></g>
-          <g id="s2-nodes" data-layout-allow-occlusion data-layout-ignore></g>
+        <defs>
+          <linearGradient id="s2-sc" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="1720" y2="0"><stop offset="0" stop-color="#fdb514" /><stop offset="0.3" stop-color="#ffffff" /><stop offset="1" stop-color="#5b2b99" /></linearGradient>
+        </defs>
+        <g id="s2-wheel">
+          <circle id="s2-orbit" cx="960" cy="700" r="300" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="3 10" />
+          <g id="s2-spokes"></g>
+          <g id="s2-flow"></g>
+          <circle id="s2-halo" cx="960" cy="700" r="160" fill="none" stroke="#eadaff" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="6 8" />
+          <circle id="s2-core" cx="960" cy="700" r="130" fill="#2a1255" stroke="#eadaff" stroke-width="3" />
+          <circle id="s2-pulse" cx="960" cy="700" r="130" fill="none" stroke="#fdb514" stroke-width="6" />
         </g>
-        <g id="s2-flows"></g>
-        <g id="s2-gauge">
-          <circle cx="1590" cy="560" r="150" fill="#461478" fill-opacity="0.35" stroke="#461478" stroke-opacity="0.6" stroke-width="22" />
-          <g id="s2-segs"></g>
-          <circle id="s2-ring" cx="1590" cy="560" r="150" fill="none" stroke="#fdb514" stroke-width="6" />
+        <g id="s2-scale">
+          <line id="s2-bar" x1="200" y1="790" x2="1720" y2="790" stroke="url(#s2-sc)" stroke-width="18" stroke-linecap="round" />
+          <g id="s2-ticks"></g>
+          <g id="s2-stems"></g>
         </g>
       </svg>
 
-      <!-- Beat A: six levels of connection strength -->
-      <div class="s2-big" id="s2-six">6</div>
-      <div class="s2-lbl" id="s2-lbl6">levels of connection strength.</div>
-      <div id="s2-bars"></div>
+      <div id="s2-hub"><b>ICS</b><span>SCORE</span></div>
+      <div class="s2-card" id="s2-c0" style="left:960px; top:390px"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></div><b>Recency</b><span>How recently observed</span></div>
+      <div class="s2-card" id="s2-c1" style="left:1450px; top:540px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4" /><path d="M3 11V9a3 3 0 0 1 3-3h15" /><path d="M7 22l-4-4 4-4" /><path d="M21 13v2a3 3 0 0 1-3 3H3" /></svg></div><b>Frequency</b><span>How often confirmed</span></div>
+      <div class="s2-card" id="s2-c2" style="left:1390px; top:890px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></div><b>Cardinality</b><span>Breadth of linkages</span></div>
+      <div class="s2-card" id="s2-c3" style="left:530px; top:890px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg></div><b>Congruency</b><span>Signals in agreement</span></div>
+      <div class="s2-card" id="s2-c4" style="left:470px; top:540px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg></div><b>Signal Integrity</b><span>Quality and reliability</span></div>
 
-      <!-- Beat B: five dimensions of signal validation feed the ICS score -->
-      <div class="s2-big" id="s2-five">5</div>
-      <div class="s2-lbl" id="s2-lbl5">dimensions of signal validation.</div>
-      <div class="s2-pill" id="s2-p0" style="top:300px"><i></i>Recency</div>
-      <div class="s2-pill" id="s2-p1" style="top:412px"><i></i>Frequency</div>
-      <div class="s2-pill" id="s2-p2" style="top:524px"><i></i>Signal Integrity</div>
-      <div class="s2-pill" id="s2-p3" style="top:636px"><i></i>Congruency</div>
-      <div class="s2-pill" id="s2-p4" style="top:748px"><i></i>Cardinality</div>
-      <div id="s2-ics"><b>ICS</b><span>score</span></div>
+      <!-- Beat B: a granular score from 1.0 to 6.0 -->
+      <div id="s2-range">1.0 – 6.0</div>
+      <div id="s2-rlbl">Every digital ID linkage gets a score. <b>The lower the score, the stronger the connection</b></div>
+      <div id="s2-pins"></div>
+      <div id="s2-scan"><i id="s2-scanv">1.0</i></div>
+      <div class="s2-end" id="s2-e0" style="left:170px"><b>1.0</b>Highest connection strength</div>
+      <div class="s2-end" id="s2-e1" style="right:170px; text-align:right"><b>6.0</b>Lowest connection strength</div>
     </div>
   </div>
   <script>
@@ -62,126 +78,100 @@
         parent.appendChild(e);
         return e;
       }
-      function words(el) {
-        const parts = el.innerHTML.split(/(<span class="dot">.<\/span>)/);
-        el.innerHTML = parts[0].trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ") + (parts[1] || "");
-        return el.querySelectorAll(".w, .dot");
+      function words(node) {
+        node.innerHTML = node.innerHTML.trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ");
+        return node.querySelectorAll(".w");
       }
 
-      // Identity graph: households, individuals and digital identifiers
-      const N = {
-        H1: [1200, 560, "house"], H2: [1600, 740, "house"],
-        P1: [1040, 400, "person"], P2: [1330, 380, "person"], P3: [1090, 740, "person"],
-        P4: [1480, 560, "person"], P5: [1760, 520, "person"], P6: [1620, 930, "person"],
-        I1: [960, 560, "HEM"], I2: [1400, 260, "MAID"], I3: [1530, 380, "IP"], I4: [980, 900, "HEM"],
-        I5: [1300, 820, "MAID"], I6: [1790, 330, "IP"], I7: [1810, 730, "HEM"], I8: [1400, 980, "IP"]
-      };
-      const E = [
-        ["P1", "H1", 1], ["P2", "H1", 1], ["P4", "H2", 1],
-        ["P1", "I1", 2], ["P3", "H1", 2], ["P5", "H2", 2],
-        ["P2", "I2", 3], ["P3", "I4", 3], ["P6", "H2", 3],
-        ["P2", "I3", 4], ["P5", "I6", 4], ["P6", "I8", 4],
-        ["P3", "I5", 5], ["P4", "I3", 5],
-        ["P5", "I7", 6], ["P4", "I5", 6]
-      ];
-      const LV = ["#fdb514", "#ffffff", "#eadaff", "#c9a6ff", "#a57ee0", "#8459c2"];
-      const ghost = document.getElementById("s2-ghost"), lit = document.getElementById("s2-lit"), nodes = document.getElementById("s2-nodes");
-      E.forEach(([a, b, lv]) => {
-        const [x1, y1] = N[a], [x2, y2] = N[b];
-        const len = Math.hypot(x2 - x1, y2 - y1);
-        el("line", { x1, y1, x2, y2, stroke: "#c9a6ff", "stroke-opacity": 0.14, "stroke-width": 2 }, ghost);
-        el("line", { x1, y1, x2, y2, stroke: LV[lv - 1], "stroke-width": 1.5 + (7 - lv) * 1.6, "stroke-linecap": "round", "stroke-dasharray": len, "stroke-dashoffset": len, class: "s2-e s2-l" + lv, "data-len": len }, lit);
-      });
-      Object.keys(N).forEach((k) => {
-        const [x, y, t] = N[k];
-        const g = el("g", { class: "s2-n" }, nodes);
-        if (t === "person") {
-          el("circle", { cx: x, cy: y, r: 32, fill: "#461478", stroke: "#eadaff", "stroke-width": 3 }, g);
-          el("circle", { cx: x, cy: y - 9, r: 9, fill: "#ffffff" }, g);
-          el("path", { d: `M ${x - 15} ${y + 18} Q ${x - 15} ${y + 3} ${x} ${y + 3} Q ${x + 15} ${y + 3} ${x + 15} ${y + 18} Z`, fill: "#ffffff" }, g);
-        } else if (t === "house") {
-          el("circle", { cx: x, cy: y, r: 44, fill: "#461478", stroke: "#fdb514", "stroke-width": 4 }, g);
-          el("path", { d: `M ${x - 20} ${y + 18} L ${x - 20} ${y - 3} L ${x} ${y - 21} L ${x + 20} ${y - 3} L ${x + 20} ${y + 18} Z`, fill: "#ffffff" }, g);
-          el("rect", { x: x - 6, y: y + 4, width: 12, height: 14, fill: "#461478" }, g);
-        } else {
-          const w = t.length * 13 + 28;
-          el("rect", { x: x - w / 2, y: y - 18, width: w, height: 36, rx: 18, fill: "#461478", stroke: "#eadaff", "stroke-width": 2.5 }, g);
-          const tx = el("text", { x, y: y + 6.5, "text-anchor": "middle", fill: "#ffffff", "font-family": "Manrope", "font-weight": 800, "font-size": 18, "letter-spacing": "1" }, g);
-          tx.textContent = t;
-        }
+      // Spokes from the ICS hub to each factor card
+      const HX = 960, HY = 700;
+      const cards = [[960, 390], [1450, 540], [1390, 890], [530, 890], [470, 540]];
+      const spokes = document.getElementById("s2-spokes"), flow = document.getElementById("s2-flow");
+      cards.forEach((c) => {
+        const dx = c[0] - HX, dy = c[1] - HY, dl = Math.hypot(dx, dy), ex = HX + (dx / dl) * 165, ey = HY + (dy / dl) * 165;
+        el("line", { x1: c[0], y1: c[1], x2: ex, y2: ey, stroke: "#eadaff", "stroke-opacity": 0.7, "stroke-width": 3, pathLength: 1, "stroke-dasharray": "1 1", "stroke-dashoffset": 1, class: "s2-sp" }, spokes);
+        el("line", { x1: c[0], y1: c[1], x2: ex, y2: ey, stroke: "#fdb514", "stroke-width": 8, "stroke-linecap": "round", "stroke-dasharray": "0.1 22", class: "s2-fl", opacity: 0 }, flow);
       });
 
-      // Strength legend: six bars
-      const bars = document.getElementById("s2-bars");
-      for (let i = 0; i < 6; i++) {
-        const b = document.createElement("div");
-        b.className = "s2-bar"; b.id = "s2-b" + (i + 1);
-        b.style.left = 140 + i * 84 + "px"; b.style.height = 40 + (5 - i) * 30 + "px"; b.style.background = LV[i];
-        bars.appendChild(b);
-        const n = document.createElement("div");
-        n.className = "s2-bn"; n.style.left = 140 + i * 84 + "px"; n.textContent = i + 1;
-        bars.appendChild(n);
+      // Scale: 1.0 to 6.0 in tenths
+      const X0 = 200, X1 = 1720, sx = (v) => X0 + ((v - 1) / 5) * (X1 - X0);
+      const ticks = document.getElementById("s2-ticks");
+      for (let i = 0; i <= 50; i++) {
+        const big = i % 10 === 0;
+        el("line", { x1: sx(1 + i / 10), y1: big ? 812 : 808, x2: sx(1 + i / 10), y2: big ? 834 : 820, stroke: "#ffffff", "stroke-opacity": big ? 0.9 : 0.5, "stroke-width": big ? 4 : 2, class: "s2-tk" }, ticks);
       }
-      [["Strongest", 140], ["Weakest", 560]].forEach(([t, x]) => { const d = document.createElement("div"); d.className = "s2-end"; d.style.left = x + "px"; d.textContent = t; bars.appendChild(d); });
+      // Example linkage scores
+      const PINS = [1.2, 2.2, 3.4, 4.7, 5.6];
+      const pins = document.getElementById("s2-pins"), stems = document.getElementById("s2-stems");
+      PINS.forEach((v) => {
+        const d = document.createElement("div");
+        d.className = "s2-pin"; d.style.left = sx(v) + "px"; d.innerHTML = "<i>" + v.toFixed(1) + "</i>";
+        pins.appendChild(d);
+        el("line", { x1: sx(v), y1: 728, x2: sx(v), y2: 790, stroke: "#ffffff", "stroke-width": 3, class: "s2-stem" }, stems);
+        el("circle", { cx: sx(v), cy: 790, r: 14, fill: "#2a1255", stroke: "#ffffff", "stroke-width": 4, class: "s2-dot" }, stems);
+      });
 
-      // ICS gauge: five segments, one per dimension
-      const CX = 1590, CY = 560, R = 150, segs = document.getElementById("s2-segs");
-      for (let i = 0; i < 5; i++) {
-        const a0 = (-90 + i * 72 + 4) * Math.PI / 180, a1 = (-90 + (i + 1) * 72 - 4) * Math.PI / 180;
-        el("path", { d: `M ${CX + R * Math.cos(a0)} ${CY + R * Math.sin(a0)} A ${R} ${R} 0 0 1 ${CX + R * Math.cos(a1)} ${CY + R * Math.sin(a1)}`, fill: "none", stroke: "#fdb514", "stroke-width": 22, "stroke-linecap": "butt", class: "s2-seg", id: "s2-seg" + i, opacity: 0 }, segs);
-      }
-      // Signal flows from each dimension into the gauge
-      const flows = document.getElementById("s2-flows");
-      for (let i = 0; i < 5; i++) {
-        const y = 338 + i * 112;
-        el("path", { d: `M 1300 ${y} C 1370 ${y} 1370 ${CY} 1428 ${CY}`, fill: "none", stroke: "#fdb514", "stroke-width": 7, "stroke-linecap": "round", "stroke-dasharray": "0.1 18", class: "s2-f", id: "s2-f" + i, opacity: 0 }, flows);
-      }
-
-      const stage = document.getElementById("s2-stage");
-      gsap.set(["#s2-six", "#s2-lbl6", "#s2-five", "#s2-lbl5", ".s2-pill", "#s2-ics", "#s2-gauge", ".s2-bn", ".s2-end"], { autoAlpha: 0 });
-      gsap.set(".s2-bar", { scaleY: 0 });
-      gsap.set("#s2-ghost", { opacity: 0 });
-      gsap.set("#s2-ring", { opacity: 0 });
+      gsap.set(["#s2-sA", "#s2-sB", "#s2-hub", ".s2-card", "#s2-range", "#s2-rlbl", ".s2-pin", "#s2-scan", ".s2-end", "#s2-scale"], { autoAlpha: 0 });
+      gsap.set(["#s2-orbit", "#s2-halo", "#s2-core", "#s2-pulse"], { opacity: 0 });
 
       const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s2-stage", { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1150px at 960px 540px)", duration: 0.7, ease: "power3.inOut" }, 0);
+      tl.from(words(document.getElementById("s2-h")), { yPercent: 110, duration: 0.7, stagger: 0.07, ease: "expo.out" }, 0.1);
+      tl.fromTo("#s2-sA", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.7);
 
-      // Wipe in from the centre over the previous scene
-      tl.fromTo(stage, { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1150px at 960px 540px)", duration: 0.7, ease: "power3.inOut" }, 0);
-      tl.from(words(document.getElementById("s2-h")), { yPercent: 110, duration: 0.7, stagger: 0.06, ease: "expo.out" }, 0.3);
+      // Beat A: ICS at the center, five factors around it
+      tl.fromTo("#s2-core", { opacity: 0, scale: 0.3, transformOrigin: "960px 700px" }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.8)" }, 1.0);
+      tl.fromTo("#s2-hub", { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.7, ease: "back.out(1.8)" }, 1.05);
+      tl.fromTo("#s2-halo", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 1.2);
+      tl.fromTo("#s2-halo", { rotation: 0, svgOrigin: "960 700" }, { rotation: 60, svgOrigin: "960 700", duration: 6.6, ease: "none" }, 1.2);
+      tl.fromTo("#s2-orbit", { opacity: 0, scale: 0.8, transformOrigin: "960px 700px" }, { opacity: 1, scale: 1, duration: 1.0, ease: "power2.out" }, 1.3);
+      const cs = ["#s2-c0", "#s2-c1", "#s2-c2", "#s2-c3", "#s2-c4"];
+      cs.forEach((c, i) => {
+        const t = 1.7 + i * 0.4;
+        tl.to(document.querySelectorAll(".s2-sp")[i], { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out" }, t);
+        tl.fromTo(c, { autoAlpha: 0, scale: 0.7, y: 20 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.7)" }, t + 0.15);
+      });
+      // Signals flow from every factor into the score
+      tl.to(".s2-fl", { opacity: 0.9, duration: 0.5 }, 3.9);
+      tl.fromTo(".s2-fl", { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -176 }, duration: 4.0, ease: "none" }, 3.9);
+      tl.fromTo("#s2-pulse", { opacity: 1, attr: { r: 130, "stroke-width": 10 } }, { opacity: 0, attr: { r: 230, "stroke-width": 1 }, duration: 1.0, ease: "power2.out", immediateRender: false }, 4.4);
+      tl.to("#s2-core", { scale: 1.06, transformOrigin: "960px 700px", duration: 0.2, ease: "power2.out" }, 4.4);
+      tl.to("#s2-core", { scale: 1, transformOrigin: "960px 700px", duration: 0.5, ease: "back.out(2.5)" }, 4.6);
 
-      // Beat A
-      tl.fromTo("#s2-six", { autoAlpha: 0, scale: 1.4, filter: "blur(14px)" }, { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "power4.out" }, 0.8);
-      tl.fromTo("#s2-lbl6", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.0);
-      tl.to("#s2-ghost", { opacity: 1, duration: 0.6 }, 1.0);
-      tl.fromTo(".s2-n", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, stagger: { each: 0.04, from: "random" }, ease: "back.out(2)" }, 1.0);
-      tl.to(".s2-bn", { autoAlpha: 1, duration: 0.3, stagger: 0.05 }, 1.6);
-      tl.to(".s2-end", { autoAlpha: 1, duration: 0.4, stagger: 0.3 }, 2.2);
-      for (let lv = 1; lv <= 6; lv++) {
-        const at = 2.0 + (lv - 1) * 0.42;
-        tl.to(".s2-l" + lv, { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out" }, at);
-        tl.to("#s2-b" + lv, { scaleY: 1, duration: 0.45, ease: "back.out(1.8)" }, at);
-      }
-      tl.to(".s2-l1", { attr: { "stroke-width": 16 }, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, 4.7);
-      tl.to("#s2-graph", { rotation: 2, svgOrigin: "1380 620", duration: 4.6, ease: "sine.inOut" }, 0.8);
+      // Beat A out
+      const O = 7.9;
+      tl.to(".s2-fl", { opacity: 0, duration: 0.3 }, O);
+      tl.to(cs.slice().reverse(), { autoAlpha: 0, scale: 0.8, duration: 0.4, stagger: 0.05, ease: "power3.in" }, O);
+      tl.to(".s2-sp", { opacity: 0, duration: 0.4 }, O);
+      tl.to(["#s2-orbit", "#s2-halo"], { opacity: 0, duration: 0.4 }, O + 0.1);
+      tl.to("#s2-core", { opacity: 0, scale: 0.4, transformOrigin: "960px 700px", duration: 0.45, ease: "power3.in" }, O + 0.2);
+      tl.to("#s2-hub", { autoAlpha: 0, scale: 0.4, duration: 0.45, ease: "power3.in" }, O + 0.2);
+      tl.to("#s2-sA", { autoAlpha: 0, y: -12, duration: 0.35 }, O);
 
-      // Beat B
-      tl.to(["#s2-six", "#s2-lbl6"], { autoAlpha: 0, y: -40, duration: 0.4, stagger: 0.05, ease: "power3.in" }, 5.4);
-      tl.to([".s2-bar", ".s2-bn", ".s2-end"], { autoAlpha: 0, y: 30, duration: 0.35, stagger: 0.02, ease: "power2.in" }, 5.4);
-      tl.to("#s2-graph", { opacity: 0.12, scale: 0.9, svgOrigin: "1380 620", duration: 0.7, ease: "power2.inOut" }, 5.4);
-      tl.fromTo("#s2-five", { autoAlpha: 0, scale: 1.4, filter: "blur(14px)" }, { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "power4.out" }, 5.8);
-      tl.fromTo("#s2-lbl5", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 6.0);
-      tl.fromTo("#s2-gauge", { autoAlpha: 0, scale: 0.7, svgOrigin: "1590 560" }, { autoAlpha: 1, scale: 1, svgOrigin: "1590 560", duration: 0.6, ease: "expo.out" }, 6.0);
-      tl.fromTo("#s2-ics", { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "expo.out" }, 6.1);
-      for (let i = 0; i < 5; i++) {
-        const at = 6.3 + i * 0.4;
-        tl.fromTo("#s2-p" + i, { autoAlpha: 0, x: -50 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "expo.out" }, at);
-        tl.to("#s2-f" + i, { opacity: 1, duration: 0.3 }, at + 0.15);
-        tl.fromTo("#s2-seg" + i, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, at + 0.4);
-      }
-      tl.fromTo(".s2-f", { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -216 }, duration: 4.7, ease: "none" }, 6.3);
-      tl.fromTo("#s2-ring", { opacity: 1, attr: { r: 150, "stroke-width": 10 } }, { opacity: 0, attr: { r: 250, "stroke-width": 1 }, duration: 0.9, ease: "power2.out", immediateRender: false }, 8.4);
-      tl.to("#s2-ics b", { scale: 1.12, duration: 0.15, ease: "power2.out" }, 8.4);
-      tl.to("#s2-ics b", { scale: 1, duration: 0.5, ease: "back.out(2.5)" }, 8.55);
+      // Beat B: the score range
+      const B = O + 0.8;
+      tl.fromTo("#s2-sB", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, B);
+      tl.fromTo("#s2-range", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "expo.out" }, B + 0.2);
+      tl.fromTo("#s2-rlbl", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, B + 0.5);
+      tl.set("#s2-scale", { autoAlpha: 1 }, B + 0.6);
+      tl.fromTo("#s2-bar", { attr: { x2: 200 } }, { attr: { x2: 1720 }, duration: 0.9, ease: "expo.inOut" }, B + 0.6);
+      tl.fromTo(".s2-tk", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.012 }, B + 0.8);
+      tl.fromTo(".s2-end", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.15, ease: "power2.out" }, B + 1.2);
+
+      // A marker sweeps through the scale in tenths
+      const sc = { v: 1 };
+      const scanV = document.getElementById("s2-scanv"), scan = document.getElementById("s2-scan");
+      const upd = () => { scanV.textContent = sc.v.toFixed(1); scan.style.left = sx(sc.v) + "px"; };
+      upd();
+      tl.fromTo("#s2-scan", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, B + 1.5);
+      tl.to(sc, { v: 6, duration: 2.6, ease: "power1.inOut", onUpdate: upd, onComplete: upd }, B + 1.7);
+      tl.to("#s2-scan", { autoAlpha: 0, duration: 0.3 }, B + 4.4);
+
+      // Example linkages land at their scores
+      const P = B + 4.6;
+      tl.fromTo(".s2-stem", { attr: { y1: 790 } }, { attr: { y1: 728 }, duration: 0.4, stagger: 0.3, ease: "power2.out" }, P);
+      tl.fromTo(".s2-dot", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, stagger: 0.3, ease: "back.out(2.5)" }, P);
+      tl.fromTo(".s2-pin", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.3, ease: "back.out(2)" }, P + 0.1);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["s02"] = tl;
