@@ -12,21 +12,22 @@
   </head>
   <body>
     <!--
-      Adstra CES 2027 closing proof-point sequence. 152 s, 30 fps, 1920 x 1080.
+      Adstra CES 2027 closing proof-point sequence. 155.5 s, 30 fps, 1920 x 1080.
       Each scene overlaps the one before by 0.5 s and wipes in over it, so the lanes alternate.
-      Scene starts: 00 0s, 01 6.5s, 02 21s, 02b 37.5s, 03 56s, 04 71s, 05 85.5s, 06 117s, 07 136.5s.
-      No music yet: add an <audio> on lane 2 once the track is chosen, then snap the scene starts to its bars.
+      Scene starts sit on the music's bar lines (112 BPM, one bar = 2.144 s, first bar 4.123 s): 00 0, 01 6.267, 02 21.275, 02b 38.427, 03 55.578, 04 70.586, 05 85.594, 06 117.754, 07 137.122 (half bar).
+      Music: Adobe Stock 578411260 "Upbeat Corporate Music" (licensed), extended to 2:37 with 4-, 8- and 2-bar repeats so the outro lands on the lockup.
     -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="152" data-width="1920" data-height="1080">
-      <div id="s00" data-composition-id="s00" data-composition-src="compositions/s00-intro.html" data-start="0" data-duration="7" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
-      <div id="s01" data-composition-id="s01" data-composition-src="compositions/s01-faster.html" data-start="6.5" data-duration="15" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
-      <div id="s02" data-composition-id="s02" data-composition-src="compositions/s02-control.html" data-start="21" data-duration="17" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3"></div>
-      <div id="s02b" data-composition-id="s02b" data-composition-src="compositions/s02b-criteria.html" data-start="37.5" data-duration="19" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:4"></div>
-      <div id="s03" data-composition-id="s03" data-composition-src="compositions/s03-composable.html" data-start="56" data-duration="15.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
-      <div id="s04" data-composition-id="s04" data-composition-src="compositions/s04-coverage.html" data-start="71" data-duration="15" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:6"></div>
-      <div id="s05" data-composition-id="s05" data-composition-src="compositions/s05-quality.html" data-start="85.5" data-duration="32" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:7"></div>
-      <div id="s06" data-composition-id="s06" data-composition-src="compositions/s06-incremental.html" data-start="117" data-duration="20" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:8"></div>
-      <div id="s07" data-composition-id="s07" data-composition-src="compositions/s07-closing.html" data-start="136.5" data-duration="15.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:9"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="155.5" data-width="1920" data-height="1080">
+      <div id="s00" data-composition-id="s00" data-composition-src="compositions/s00-intro.html" data-start="0" data-duration="6.767" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="s01" data-composition-id="s01" data-composition-src="compositions/s01-faster.html" data-start="6.267" data-duration="15.508" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="s02" data-composition-id="s02" data-composition-src="compositions/s02-control.html" data-start="21.275" data-duration="17.652" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3"></div>
+      <div id="s02b" data-composition-id="s02b" data-composition-src="compositions/s02b-criteria.html" data-start="38.427" data-duration="17.651" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:4"></div>
+      <div id="s03" data-composition-id="s03" data-composition-src="compositions/s03-composable.html" data-start="55.578" data-duration="15.508" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="s04" data-composition-id="s04" data-composition-src="compositions/s04-coverage.html" data-start="70.586" data-duration="15.508" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:6"></div>
+      <div id="s05" data-composition-id="s05" data-composition-src="compositions/s05-quality.html" data-start="85.594" data-duration="32.66" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:7"></div>
+      <div id="s06" data-composition-id="s06" data-composition-src="compositions/s06-incremental.html" data-start="117.754" data-duration="19.868" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:8"></div>
+      <div id="s07" data-composition-id="s07" data-composition-src="compositions/s07-closing.html" data-start="137.122" data-duration="18.378" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:9"></div>
+      <audio id="music" src="assets/audio/ces-closing-music.m4a" data-start="0" data-duration="155.5" data-track-index="2" data-volume="1" data-fade-out="1.5"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};

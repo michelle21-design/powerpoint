@@ -117,14 +117,14 @@
       tl.fromTo("#s7-a0 .aw-t", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: "expo.out" }, 5.75);
 
       // Clear to the brand lockup, then hold
-      const L = 9.4;
+      const L = 8.6;
       tl.to("#s7-recap", { autoAlpha: 0, scale: 0.94, transformOrigin: "960px 540px", duration: 0.5, ease: "power3.in" }, L);
       tl.fromTo("#s7-r1", { opacity: 1, attr: { r: 10, "stroke-width": 8 } }, { opacity: 0, attr: { r: 900, "stroke-width": 1 }, duration: 1.4, ease: "power3.out", immediateRender: false }, L + 0.4);
       tl.fromTo("#s7-r2", { opacity: 1, attr: { r: 10, "stroke-width": 6 } }, { opacity: 0, attr: { r: 700, "stroke-width": 1 }, duration: 1.4, ease: "power3.out", immediateRender: false }, L + 0.5);
       tl.to("#s7-dv", { scaleY: 1, duration: 0.5, ease: "expo.out" }, L + 0.45);
       tl.fromTo("#s7-co", { autoAlpha: 0, x: 60 }, { autoAlpha: 1, x: 0, duration: 0.7, ease: "expo.out" }, L + 0.55);
       tl.fromTo("#s7-logo", { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 0.7, ease: "expo.out" }, L + 0.55);
-      tl.fromTo("#s7-brand", { scale: 1 }, { scale: 1.03, duration: 5.0, ease: "sine.out" }, L + 0.9);
+      tl.fromTo("#s7-brand", { scale: 1 }, { scale: 1.04, duration: 8.8, ease: "sine.out" }, L + 0.9);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["s07"] = tl;
