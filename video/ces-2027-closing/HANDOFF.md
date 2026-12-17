@@ -4,8 +4,8 @@ Standalone HyperFrames project for the CES 2027 closing video. It is separate fr
 
 ## Current state
 
-- **Version:** v6, Dec 16 2026. v2 rebuilt the video from the updated storyboard, v3 to v5 applied review rounds, and v6 applies the consolidated feedback of Dec 16: slower pacing, no headline periods, a new speed headline with a rocket at launch, a rebuilt ICS section in two scenes, a new clean room scene, an over-association explainer, a single-stat "See what you're missing" ending on 96%, constellation pillars and a balanced closing lockup.
-- **Length:** 166 s, 1920x1080, 30 fps.
+- **Version:** v6, Dec 16 2026. v2 rebuilt the video from the updated storyboard, v3 to v5 applied review rounds, and v6 applies the consolidated feedback of Dec 16: slower pacing, no headline periods, a new speed headline with a rocket at launch, a rebuilt ICS section in two scenes, a new clean room scene, an over-association explainer, a single-stat "See what you're missing" ending on 96%, constellation pillars and a balanced closing lockup. v6.1 (Dec 17) adds the ICS ring that completes as each factor arrives, renames the s02b axis to Precision ↔ Scale with the headline "Dial in precision or scale", clears the precision use cases once the scale ones appear, and removes the clean room scene.
+- **Length:** 152 s, 1920x1080, 30 fps.
 - **Render:** the latest MP4 in `renders/` (silent). Re-render with `npm run render`.
 - **Check:** `npx hyperframes check` passes with 0 errors. The remaining warnings:
   - `film_silent`: no music bed has been added yet.
@@ -23,14 +23,13 @@ Each scene starts 0.5 s before the previous one ends and wipes in over it (circl
 |---|---|---|---|---|
 | s00-intro | 0 s | 7 s | Intro | Constellation on near-black purple: stars with soft halos, a few twinkling. "Better identity changes what's possible" then "Let us show you". The brand gradient blooms and the camera zooms into s01. |
 | s01-faster | 6.5 s | 15 s | Speed and time to value | "Identity resolution at unprecedented speed" with "Early testing reduced identity resolution processing time to just 17 minutes". A clock rewinds 3.5 hours → 17 minutes. Then "Faster time to value": "6 weeks" is shown from the start (it never counts up), progress travels signature → implementation → week 6, and a rocket above "Launch" lifts off. |
-| s02-control | 21 s | 17 s | Greater transparency and control (ICS) | Matches the ICS sell sheet: ICS score at the center with Recency, Frequency, Cardinality, Congruency and Signal Integrity around it, signals flowing in. Then the score range "1.0 – 6.0": a marker sweeps the scale in tenths and example linkages land at 1.2, 2.2, 3.4, 4.7 and 5.6. Lower is stronger. |
-| s02b-criteria | 37.5 s | 19 s | Your objectives. Your match criteria | Connections sorted along a Precision ↔ Reach axis by ICS score. A threshold slider at 1.8 lights the strongest ones ("Greater precision" with use cases), then widens to 5.4 ("Expanded reach" with use cases), then settles at 3.4 on the takeaway about balancing precision and scale. Use cases come from the sell sheet. |
-| s03-composable | 56 s | 17 s | Flexible composability | Conexa™ hub with Snowflake, Databricks, Google BigQuery and "Your data". A boundary for zero data egress holds identity resolution, enrichment and clean room collaboration. The environment connects to six marketing outcomes, then the clean room pill steps forward. |
-| s03b-cleanroom | 72.5 s | 13 s | More possibilities through collaboration (new) | Opens from the clean room pill. A brand and a publisher each bring records into a locked clean room; Conexa identity intelligence joins matched pairs through common IDs. Ends on audience insights, joint activation and measurement. |
-| s04-coverage | 85 s | 15 s | The difference is in the data | HEM (5.7x), MAID (82%), IP (4.6x), each held longer. |
-| s05-quality | 99.5 s | 32 s | Data quality and over-association | "But a match is only part of the story", then a new explainer: what over-association is, why it hurts (wrong people, inflated reach, weaker measurement), and "More associations don't mean more accurate identity". Then the three vendor comparisons, ending on "More accurate connections. More meaningful reach". |
-| s06-incremental | 131 s | 20 s | See what you're missing | Up to 14x (Adstra expands), then it steps away; lights down and Adstra's exclusive IDs glow for 13.9 million incremental IDs; that steps away and 96% exclusive to Adstra fills the screen. The "nearly 4x" comparison was removed. |
-| s07-closing | 150.5 s | 15.5 s | Three pillars and closing | The pillars are three glowing stars on one constellation line, each with its own icon (no numbers, no gold bars), plus the Best Identity Technology award. Then a balanced Conexa™ \| Adstra lockup held about 5 s. |
+| s02-control | 21 s | 17 s | Greater transparency and control (ICS) | Matches the ICS sell sheet: ICS score at the center with Recency, Frequency, Cardinality, Congruency and Signal Integrity around it. A five-segment ring around ICS completes one segment per factor, then signals flow in. Then the score range "1.0 – 6.0": a marker sweeps the scale in tenths and example linkages land at 1.2, 2.2, 3.4, 4.7 and 5.6. Lower is stronger. |
+| s02b-criteria | 37.5 s | 19 s | Dial in precision or scale | Connections sorted along a Precision ↔ Scale axis by ICS score. A threshold slider at 1.8 lights the strongest ones ("Greater precision" with use cases), then widens to 5.4 ("Expanded reach" with use cases; the precision panel then clears), then settles at 3.4 on the takeaway about balancing precision and scale. Use cases come from the sell sheet. |
+| s03-composable | 56 s | 15.5 s | Flexible composability | Conexa™ hub with Snowflake, Databricks, Google BigQuery and "Your data". A boundary for zero data egress holds identity resolution, enrichment and clean room collaboration. The environment connects to six marketing outcomes. (The separate clean room scene was removed in v6.1.) |
+| s04-coverage | 71 s | 15 s | The difference is in the data | HEM (5.7x), MAID (82%), IP (4.6x), each held longer. |
+| s05-quality | 85.5 s | 32 s | Data quality and over-association | "But a match is only part of the story", then a new explainer: what over-association is, why it hurts (wrong people, inflated reach, weaker measurement), and "More associations don't mean more accurate identity". Then the three vendor comparisons, ending on "More accurate connections. More meaningful reach". |
+| s06-incremental | 117 s | 20 s | See what you're missing | Up to 14x (Adstra expands), then it steps away; lights down and Adstra's exclusive IDs glow for 13.9 million incremental IDs; that steps away and 96% exclusive to Adstra fills the screen. The "nearly 4x" comparison was removed. |
+| s07-closing | 136.5 s | 15.5 s | Three pillars and closing | The pillars are three glowing stars on one constellation line, each with its own icon (no numbers, no gold bars), plus the Best Identity Technology award. Then a balanced Conexa™ \| Adstra lockup held about 5 s. |
 
 Scene files live in `compositions/`. `index.html` is the root timeline and references each scene with `data-composition-src`. Each scene's ids are prefixed (`s1-`, `s2-` and so on) so selectors never collide.
 
@@ -67,8 +66,8 @@ The icon and dot counts are not data. They keep the ratios of the claims and are
 6. **s03 outcome labels:** confirmed by the user (six marketing outcomes).
 7. **Music:** the user is researching a track. When a file or link is provided, measure its BPM, snap the scene starts to bars, and add an `<audio>` element to `index.html` on lane 2. This clears `film_silent`.
 8. **Intro copy:** "Better identity changes what's possible / Let us show you" from the user.
-9. **ICS scenes (v6):** the factor descriptions follow the sell sheet graphic; the example scores (1.2 to 5.6), the dot field and the use-case chips are illustrative and labeled so in s02b. Confirm the s02b takeaway wording.
-10. **Clean room scene (v6):** the outcome chips (audience insights, joint activation, measurement) are proposed wording. Confirm them.
+9. **ICS scenes (v6):** the factor descriptions follow the sell sheet graphic; the example scores (1.2 to 5.6), the dot field and the use-case chips are illustrative and labeled so in s02b. Confirm the s02b headline and takeaway wording.
+10. **Clean room:** the standalone scene was removed in v6.1 at review. Clean room collaboration remains a pill inside the s03 cloud environment.
 
 ## Working rules
 

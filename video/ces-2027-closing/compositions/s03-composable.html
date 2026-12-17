@@ -162,11 +162,6 @@
       tl.to(".s3-cf", { opacity: 1, duration: 0.3 }, 11.8);
       tl.fromTo(".s3-out svg", { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.45, stagger: 0.1, ease: "back.out(3)" }, 11.5);
 
-      // Beat D: clean room collaboration steps forward and opens into its own scene
-      tl.to(".s3-out", { opacity: 0.35, duration: 0.5 }, 15.0);
-      tl.to(["#s3-r0", "#s3-r1"], { opacity: 0.4, duration: 0.5 }, 15.0);
-      tl.to("#s3-r2", { backgroundColor: "#461478", borderColor: "#fdb514", color: "#ffffff", boxShadow: "0 0 0 14px rgba(253, 181, 20, 0.3)", scale: 1.08, duration: 0.6, ease: "back.out(2)" }, 15.1);
-
       window.__timelines = window.__timelines || {};
       window.__timelines["s03"] = tl;
     })();
