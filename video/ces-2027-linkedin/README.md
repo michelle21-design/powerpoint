@@ -4,13 +4,13 @@ Short promo cuts of the CES 2027 closing video (`../ces-2027-closing`), made to 
 
 - **Format:** 4:5 vertical, 1080 × 1350, 30 fps, MP4 with music.
 - **Call to action (`compositions/li-cta.html`, 6 s):** "Meet us at CES", "Adstra Suite at the Cosmopolitan, Las Vegas" and "Reach out to book a meeting", with the Conexa™ | Adstra lockup.
-- **Music:** the licensed track from the main video (Adobe Stock 578411260, cleared for social), cut on bar lines with a 0.3 s fade-in and a 1.5 s fade-out.
+- **Music:** clips 1 and 2 use the licensed track from the main video (Adobe Stock 578411260, cleared for social), cut on bar lines with a 0.3 s fade-in and a 1.5 s fade-out. Clip 3 has no music.
 
 | # | Clip | Root file | Length | Hook | Music starts at |
 |---|------|-----------|--------|------|-----------------|
 | 1 | Over-association | `clips/clip-01-overassociation.html` | 33.9 s | More matches ≠ better identity | 19.131 s (section A) |
 | 2 | See what you're missing | `clips/clip-02-see-what-youre-missing.html` | 29.6 s | SEE WHAT YOU'RE MISSING (hazy, comes into focus) | 104.891 s (chorus) |
-| 3 | Teaser | `clips/clip-03-teaser.html` | 25.3 s | Better identity changes what's possible | 14.843 s (2 bars before section A) |
+| 3 | Teaser: 5 conversations we're having at CES | `clips/clip-03-teaser.html` | 30.7 s | 5 conversations we're having at CES | No music |
 
 Clips still to make, all needed before CES: ICS (transparency and control), speed (17 minutes and 6 weeks to launch), coverage (HEM, MAID and IP) and composability.
 
@@ -32,4 +32,5 @@ The check warns that the other clips' compositions are not mounted from `index.h
 - Adstra Brand Guidelines 2025: Adstra logo only, gold for accents and icons only (never gold text on purple), a small ™, and gradients at 135°.
 - No periods at the end of headlines, captions, stats or labels. Footnotes keep theirs.
 - Every stat keeps its footnote: 17 minutes "Based on early testing.", 14x, 13.9 million and 96% "Third-party visitor intelligence evaluation.", and the over-association counts the full evaluation footnote.
-- Scene changes and the CTA cut land on bar lines (one bar = 2.144 s from the music start).
+- In clips with music, scene changes and the CTA cut land on bar lines (one bar = 2.144 s from the music start).
+- The teaser's five topics follow the website's CES talking points: composable identity, identity in your cloud, ID Connection Strength, identity for AI, and better-built audiences.

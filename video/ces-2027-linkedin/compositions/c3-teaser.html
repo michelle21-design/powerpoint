@@ -2,41 +2,134 @@
   <style>
     @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
     #root { position: absolute; inset: 0; overflow: hidden; font-family: "Manrope", sans-serif; color: #ffffff; }
-    #c3-stage { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); }
-    #c3-glow { position: absolute; left: 540px; top: 640px; width: 1300px; height: 1300px; margin: -650px 0 0 -650px; border-radius: 50%; background: radial-gradient(circle, rgba(234, 218, 255, 0.28) 0%, rgba(151, 71, 255, 0) 62%); }
-    #c3-net { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; opacity: 0.6; }
-    .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+    #c3-stage { position: absolute; inset: 0; overflow: hidden; background: #1c1036; }
+    .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
     .w { display: inline-block; }
-    .c3-big { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 104px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; color: #ffffff; }
-    .c3-big em { font-style: normal; color: #eadaff; font-size: 0.8em; }
-    .c3-card { position: absolute; left: 90px; top: 420px; width: 900px; text-align: center; }
-    .c3-card b { display: block; font-size: 200px; font-weight: 800; letter-spacing: -0.055em; line-height: 1; color: #ffffff; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .c3-card b small { font-size: 0.42em; letter-spacing: -0.03em; }
-    .c3-card span { display: block; margin-top: 26px; font-size: 52px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; color: #ffffff; }
-    .c3-kick { display: block; margin-bottom: 26px; font-size: 30px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #eadaff; }
-    #c3-aw .mk { display: flex; align-items: center; justify-content: center; width: 640px; height: 210px; margin: 0 auto; border-radius: 28px; background: #ffffff; }
-    #c3-aw .mk img { display: block; height: 136px; width: auto; }
-    #c3-aw span { font-size: 64px; font-weight: 800; letter-spacing: -0.025em; }
-    #c3-aw small { display: block; margin-top: 10px; font-size: 36px; font-weight: 600; letter-spacing: 0; color: #eadaff; }
-    .c3-foot { position: absolute; left: 80px; bottom: 44px; width: 920px; font-size: 24px; font-weight: 500; color: #eadaff; }
+    em { font-style: normal; }
+
+    .c3-sec { position: absolute; inset: 0; overflow: hidden; }
+    #c3-s0, #c3-s6 { background: radial-gradient(circle at 50% 45%, #3a1a6e 0%, #1c1036 70%); }
+    #c3-s1 { background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); }
+    #c3-s2 { background: linear-gradient(135deg, #461478 0%, #1c1036 100%); }
+    #c3-s3 { background: linear-gradient(135deg, #5b2b99 0%, #2a0f4f 100%); }
+    #c3-s4 { background: linear-gradient(135deg, #3a1a6e 0%, #1c1036 100%); }
+    #c3-s5 { background: linear-gradient(135deg, #9747ff 0%, #461478 100%); }
+
+    /* Hook */
+    #c3-hk { position: absolute; left: 0; top: 230px; width: 1080px; text-align: center; font-size: 34px; font-weight: 800; letter-spacing: 0.22em; color: #c9a6ff; }
+    #c3-five { position: absolute; left: 0; top: 270px; width: 1080px; text-align: center; font-size: 560px; font-weight: 800; letter-spacing: -0.06em; line-height: 1; color: #ffffff; }
+    #c3-hl { position: absolute; left: 60px; top: 860px; width: 960px; text-align: center; font-size: 84px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; }
+    #c3-hl em { color: #c9a6ff; }
+    #c3-rings { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; }
+
+    /* Topic layout */
+    .c3-num { position: absolute; left: 70px; top: 110px; font-size: 250px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: transparent; -webkit-text-stroke: 3px rgba(234, 218, 255, 0.75); }
+    .c3-ic { position: absolute; left: 560px; top: 110px; width: 440px; height: 440px; overflow: visible; }
+    .c3-txt { position: absolute; left: 80px; top: 620px; width: 920px; display: flex; flex-direction: column; gap: 40px; }
+    .c3-h { font-size: 94px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.06; color: #ffffff; }
+    .c3-h em { color: #ffffff; text-decoration: underline; text-decoration-color: #fdb514; text-decoration-thickness: 8px; text-underline-offset: 14px; text-decoration-skip-ink: none; }
+    .c3-p { font-size: 42px; font-weight: 600; line-height: 1.28; color: #eadaff; }
+    .ln { fill: none; stroke: #ffffff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .gd { fill: none; stroke: #fdb514; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Outro */
+    #c3-q { position: absolute; left: 70px; top: 470px; width: 940px; text-align: center; font-size: 124px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.04; }
+    #c3-q em { color: #c9a6ff; }
+
+    /* Shared overlays */
+    #c3-sweep { position: absolute; left: 0; top: -100px; width: 240px; height: 1550px; transform: skewX(-18deg); background: linear-gradient(90deg, rgba(234, 218, 255, 0) 0%, rgba(234, 218, 255, 0.85) 55%, rgba(255, 255, 255, 1) 70%, rgba(234, 218, 255, 0) 100%); }
+    #c3-dust { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; }
+    #c3-prog { position: absolute; left: 80px; top: 54px; width: 920px; display: flex; gap: 14px; }
+    .c3-seg { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+    .c3-seg i { display: block; width: 100%; height: 100%; background: #ffffff; transform-origin: 0% 50%; }
   </style>
   <div id="root" data-composition-id="c3" data-width="1080" data-height="1350">
     <div id="c3-stage">
-      <div id="c3-glow"></div>
-      <svg id="c3-net" viewBox="0 0 1080 1350" data-layout-allow-overflow><defs><radialGradient id="c3-halo"><stop offset="0" stop-color="#ffffff" stop-opacity="0.75" /><stop offset="0.25" stop-color="#e2ccff" stop-opacity="0.35" /><stop offset="1" stop-color="#9747ff" stop-opacity="0" /></radialGradient><radialGradient id="c3-ghalo"><stop offset="0" stop-color="#ffe7a8" stop-opacity="0.85" /><stop offset="0.3" stop-color="#fdb514" stop-opacity="0.35" /><stop offset="1" stop-color="#fdb514" stop-opacity="0" /></radialGradient></defs><g id="c3-lines"></g><g id="c3-nodes"></g></svg>
 
       <!-- Hook: on screen from the first frame -->
-      <div class="c3-big" id="c3-hook" style="top:470px">Better identity<br /><em>changes what's possible</em></div>
+      <div class="c3-sec" id="c3-s0">
+        <svg id="c3-rings" viewBox="0 0 1080 1350" data-layout-allow-overflow></svg>
+        <div id="c3-hk">CES 2027</div>
+        <div id="c3-five" data-layout-allow-overflow>5</div>
+        <div id="c3-hl">conversations we're <em>having</em> <em>at</em> <em>CES</em></div>
+      </div>
 
-      <div class="c3-card" id="c3-k1"><span class="c3-kick">Speed</span><b>17 <small>minutes</small></b><span>identity resolution processing time in early testing</span></div>
-      <div class="c3-card" id="c3-k2"><span class="c3-kick">Scale</span><b style="font-size:170px">Up to 14x</b><span>as many unique IDs identified</span></div>
-      <div class="c3-card" id="c3-k3"><span class="c3-kick">Incremental</span><b>96%</b><span>of the IDs identified<br />were exclusive to Adstra</span></div>
-      <div class="c3-card" id="c3-aw"><div class="mk"><img src="assets/partners/adexchanger-awards-2026.png" alt="AdExchanger Awards 2026" /></div><span style="margin-top:56px">Best Identity Technology<small>2026 AdExchanger Awards</small></span></div>
+      <div class="c3-sec" id="c3-s1">
+        <div class="c3-num">01</div>
+        <svg class="c3-ic" viewBox="0 0 440 440">
+          <rect class="ln k1" x="80" y="80" width="130" height="130" rx="22" />
+          <rect class="ln k2" x="230" y="80" width="130" height="130" rx="22" />
+          <rect class="ln k3" x="80" y="230" width="130" height="130" rx="22" />
+          <rect class="gd k4" x="230" y="230" width="130" height="130" rx="22" style="fill: rgba(253, 181, 20, 0.22)" />
+        </svg>
+        <div class="c3-txt"><div class="c3-h">Take control of your <em>identity</em> <em>future</em></div><div class="c3-p">A composable approach with fewer dependencies and more flexibility</div></div>
+      </div>
 
-      <div class="c3-big" id="c3-end" style="top:560px">Let us show you</div>
+      <div class="c3-sec" id="c3-s2">
+        <div class="c3-num">02</div>
+        <svg class="c3-ic" viewBox="0 0 440 440">
+          <path class="ln draw" pathLength="1" d="M120 320 L320 320 A72 72 0 0 0 330 177 A108 108 0 0 0 124 150 A86 86 0 0 0 120 320 Z" />
+          <g class="c2n">
+            <line class="ln lk" pathLength="1" x1="170" y1="268" x2="222" y2="226" style="stroke-width:4" />
+            <line class="ln lk" pathLength="1" x1="222" y1="226" x2="280" y2="262" style="stroke-width:4" />
+            <line class="ln lk" pathLength="1" x1="170" y1="268" x2="280" y2="262" style="stroke-width:4" />
+            <circle class="nd" cx="170" cy="268" r="13" fill="#ffffff" />
+            <circle class="nd" cx="280" cy="262" r="13" fill="#ffffff" />
+            <circle class="nd" cx="222" cy="226" r="17" fill="#fdb514" />
+          </g>
+        </svg>
+        <div class="c3-txt"><div class="c3-h">Better identity, right in <em>your</em> <em>cloud</em></div><div class="c3-p">Identity resolution and enrichment, without moving your data</div></div>
+      </div>
 
-      <div class="c3-foot" id="c3-f1">Based on early testing.</div>
-      <div class="c3-foot" id="c3-f2">Third-party visitor intelligence evaluation.</div>
+      <div class="c3-sec" id="c3-s3">
+        <div class="c3-num">03</div>
+        <svg class="c3-ic" viewBox="0 0 440 440">
+          <line class="ln draw" pathLength="1" x1="120" y1="330" x2="320" y2="330" />
+          <circle class="ln nd" cx="90" cy="330" r="34" />
+          <circle class="ln nd" cx="350" cy="330" r="34" />
+          <rect class="bar" x="125" y="170" width="28" height="100" rx="8" fill="#ffffff" style="opacity:0.45" />
+          <rect class="bar" x="167" y="140" width="28" height="130" rx="8" fill="#ffffff" style="opacity:0.6" />
+          <rect class="bar" x="209" y="110" width="28" height="160" rx="8" fill="#ffffff" style="opacity:0.75" />
+          <rect class="bar" x="251" y="80" width="28" height="190" rx="8" fill="#ffffff" style="opacity:0.9" />
+          <rect class="bar" x="293" y="50" width="28" height="220" rx="8" fill="#fdb514" />
+        </svg>
+        <div class="c3-txt"><div class="c3-h">Know the strength behind <em>every</em> <em>connection</em></div><div class="c3-p">Tune precision and scale with ID Connection Strength</div></div>
+      </div>
+
+      <div class="c3-sec" id="c3-s4">
+        <div class="c3-num">04</div>
+        <svg class="c3-ic" viewBox="0 0 440 440">
+          <g class="pins">
+            <line class="ln pin" x1="170" y1="120" x2="170" y2="80" /><line class="ln pin" x1="220" y1="120" x2="220" y2="80" /><line class="ln pin" x1="270" y1="120" x2="270" y2="80" />
+            <line class="ln pin" x1="170" y1="320" x2="170" y2="360" /><line class="ln pin" x1="220" y1="320" x2="220" y2="360" /><line class="ln pin" x1="270" y1="320" x2="270" y2="360" />
+            <line class="ln pin" x1="120" y1="170" x2="80" y2="170" /><line class="ln pin" x1="120" y1="220" x2="80" y2="220" /><line class="ln pin" x1="120" y1="270" x2="80" y2="270" />
+            <line class="ln pin" x1="320" y1="170" x2="360" y2="170" /><line class="ln pin" x1="320" y1="220" x2="360" y2="220" /><line class="ln pin" x1="320" y1="270" x2="360" y2="270" />
+          </g>
+          <rect class="ln draw" pathLength="1" x="120" y="120" width="200" height="200" rx="30" />
+          <g transform="translate(220 220)"><path class="spark" d="M0 -64 C8 -14 14 -8 64 0 C14 8 8 14 0 64 C-8 14 -14 8 -64 0 C-14 -8 -8 -14 0 -64 Z" fill="#fdb514" /></g>
+        </svg>
+        <div class="c3-txt"><div class="c3-h">Better identity drives <em>stronger</em> <em>AI</em></div><div class="c3-p">AI is only as powerful as the data behind it</div></div>
+      </div>
+
+      <div class="c3-sec" id="c3-s5">
+        <div class="c3-num">05</div>
+        <svg class="c3-ic" viewBox="0 0 440 440">
+          <circle class="gd ring" pathLength="1" cx="220" cy="230" r="150" style="stroke-width:5; stroke-dasharray:1 1" />
+          <circle class="gd ring2" cx="220" cy="230" r="108" style="stroke-width:4; opacity:0.6" />
+          <g class="ppl" style="opacity:0.7"><circle cx="90" cy="232" r="24" fill="#eadaff" /><path d="M52 310 Q52 268 90 268 Q128 268 128 310 Z" fill="#eadaff" /></g>
+          <g class="ppl" style="opacity:0.7"><circle cx="350" cy="232" r="24" fill="#eadaff" /><path d="M312 310 Q312 268 350 268 Q388 268 388 310 Z" fill="#eadaff" /></g>
+          <g class="ppl me"><circle cx="220" cy="200" r="34" fill="#ffffff" /><path d="M166 306 Q166 248 220 248 Q274 248 274 306 Z" fill="#ffffff" /></g>
+        </svg>
+        <div class="c3-txt"><div class="c3-h">Audiences perform better when they're <em>built</em> <em>better</em></div><div class="c3-p">Person-based audiences that reach the right people</div></div>
+      </div>
+
+      <div class="c3-sec" id="c3-s6">
+        <div id="c3-q">Which conversation is <em>yours?</em></div>
+      </div>
+
+      <svg id="c3-dust" viewBox="0 0 1080 1350" data-layout-allow-overflow></svg>
+      <div id="c3-prog"><div class="c3-seg"><i></i></div><div class="c3-seg"><i></i></div><div class="c3-seg"><i></i></div><div class="c3-seg"><i></i></div><div class="c3-seg"><i></i></div></div>
+      <div id="c3-sweep" data-layout-allow-overflow></div>
     </div>
   </div>
   <script>
@@ -49,67 +142,108 @@
         return e;
       }
       function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+      // Split into word masks; <em> words stay whole
       function words(node) {
-        node.innerHTML = node.innerHTML.split(/<br\s*\/?>/).map((line) => line.trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ")).join("<br />");
+        node.innerHTML = node.innerHTML.trim().split(/\s+(?![^<]*>)/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ");
         return node.querySelectorAll(".w");
       }
+      const q = (s) => document.querySelector(s);
+      const qa = (s) => document.querySelectorAll(s);
 
-      // Identity network, as in the main video's intro: stars linked to their nearest neighbours
-      const r = rng(2027), pts = [];
-      const cols = 7, rows = 9;
-      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-        pts.push([40 + (i + 0.5) * (1000 / cols) + (r() - 0.5) * 100, 40 + (j + 0.5) * (1270 / rows) + (r() - 0.5) * 100]);
+      // Drifting dust over everything
+      const r = rng(3131), dust = q("#c3-dust");
+      for (let i = 0; i < 46; i++) el("circle", { cx: (r() * 1080).toFixed(1), cy: (r() * 1350).toFixed(1), r: (1.2 + r() * 2.6).toFixed(1), fill: i % 7 === 3 ? "#fdb514" : "#ffffff", opacity: (0.25 + r() * 0.45).toFixed(2) }, dust);
+      // Shockwave rings and burst sparks behind the 5
+      const rings = q("#c3-rings");
+      for (let i = 0; i < 3; i++) el("circle", { cx: 540, cy: 560, r: 200, fill: "none", stroke: i === 1 ? "#fdb514" : "#c9a6ff", "stroke-width": 4, class: "c3-rg", opacity: 0 }, rings);
+      for (let i = 0; i < 24; i++) {
+        const th = (i / 24) * Math.PI * 2 + r() * 0.2, d = 330 + r() * 160;
+        el("circle", { cx: 540, cy: 560, r: 4 + r() * 4, fill: i % 4 === 0 ? "#fdb514" : "#eadaff", class: "c3-sp", "data-x": (Math.cos(th) * d).toFixed(1), "data-y": (Math.sin(th) * d).toFixed(1) }, rings);
       }
-      const lines = document.getElementById("c3-lines"), nodes = document.getElementById("c3-nodes");
-      const seen = {};
-      pts.forEach((p, i) => {
-        pts.map((q, k) => [Math.hypot(q[0] - p[0], q[1] - p[1]), k]).filter((d) => d[1] !== i).sort((a, b) => a[0] - b[0]).slice(0, 2).forEach(([d, k]) => {
-          const key = Math.min(i, k) + "-" + Math.max(i, k);
-          if (seen[key]) return;
-          seen[key] = 1;
-          el("line", { x1: p[0], y1: p[1], x2: pts[k][0], y2: pts[k][1], stroke: "#e2ccff", "stroke-opacity": 0.4, "stroke-width": 1.3 }, lines);
-        });
-      });
-      pts.forEach((p, i) => {
-        const gold = i % 9 === 4, core = gold ? 4.5 : 2 + r() * 2.6;
-        const sg = el("g", { class: "c3-nd" + (i % 5 === 2 ? " c3-tw" : "") }, nodes);
-        el("circle", { cx: p[0], cy: p[1], r: core * (gold ? 7 : 6.5), fill: gold ? "url(#c3-ghalo)" : "url(#c3-halo)", class: "c3-hl" }, sg);
-        el("circle", { cx: p[0], cy: p[1], r: core, fill: gold ? "#ffd56b" : "#ffffff" }, sg);
-      });
 
-      gsap.set([".c3-card", "#c3-end", ".c3-foot"], { autoAlpha: 0 });
+      const S = 2.9, D = 4.0, OUT = S + 5 * D;
+      const secs = [1, 2, 3, 4, 5].map((i) => q("#c3-s" + i));
+      gsap.set(secs.concat([q("#c3-s6")]), { clipPath: "inset(0px 100% 0px 0px)" });
+      gsap.set("#c3-sweep", { x: -700, autoAlpha: 0 });
+      gsap.set("#c3-prog", { autoAlpha: 0 });
+      gsap.set(".c3-seg i", { scaleX: 0 });
+      gsap.set(".c3-sp", { opacity: 0 });
+
       const tl = gsap.timeline({ paused: true });
-      const BAR = 2.144, END = 19.796;
+      tl.fromTo("#c3-dust", { y: 0 }, { y: -160, duration: OUT + 4, ease: "none" }, 0);
 
-      // The network drifts and breathes the whole time
-      tl.fromTo("#c3-net", { scale: 1 }, { scale: 1.12, svgOrigin: "540 675", duration: END, ease: "none" }, 0);
-      tl.fromTo("#c3-glow", { scale: 0.9 }, { scale: 1.15, duration: 17.1, ease: "sine.inOut" }, 0);
-      document.querySelectorAll(".c3-tw .c3-hl").forEach((h, k) => {
-        tl.fromTo(h, { opacity: 1 }, { opacity: 0.35, duration: 0.9 + (k % 3) * 0.3, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0.2 + k * 0.37);
+      // ---- Hook: the 5 slams down, a shockwave rolls out, the line lands
+      tl.fromTo("#c3-five", { scale: 1.3, filter: "blur(3px)" }, { scale: 1, filter: "blur(0px)", transformOrigin: "50% 55%", duration: 0.4, ease: "expo.in" }, 0);
+      tl.fromTo("#c3-s0", { x: 0 }, { x: 14, duration: 0.05, ease: "none", yoyo: true, repeat: 5, immediateRender: false }, 0.4);
+      qa(".c3-rg").forEach((c, i) => tl.fromTo(c, { attr: { r: 210 }, opacity: 0.9 }, { attr: { r: 760 }, opacity: 0, duration: 1.3, ease: "expo.out", immediateRender: false }, 0.4 + i * 0.18));
+      tl.fromTo(".c3-sp", { x: 0, y: 0, opacity: 1 }, { x: (i, e) => +e.getAttribute("data-x"), y: (i, e) => +e.getAttribute("data-y"), opacity: 0, duration: 1.2, ease: "expo.out", immediateRender: false }, 0.4);
+      tl.fromTo("#c3-hl", { scale: 1 }, { scale: 1.08, transformOrigin: "50% 50%", duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, 0.4);
+      tl.fromTo("#c3-hk", { y: 14 }, { y: 0, duration: 0.4, ease: "power2.out" }, 0.4);
+      tl.to("#c3-five", { scale: 1.06, duration: 1.8, ease: "none" }, 1.0);
+
+      // ---- Wipe helper: a bright bar sweeps left to right, revealing the next scene behind it
+      const shown = [q("#c3-s0")];
+      function wipe(sec, t) {
+        tl.to(sec, { clipPath: "inset(0px 0% 0px 0px)", duration: 0.5, ease: "power3.inOut" }, t);
+        tl.set(shown.pop(), { autoAlpha: 0 }, t + 0.52);
+        shown.push(sec);
+        tl.fromTo("#c3-sweep", { x: -500, autoAlpha: 1 }, { x: 1350, autoAlpha: 1, duration: 0.5, ease: "power3.inOut", immediateRender: false }, t);
+        tl.set("#c3-sweep", { autoAlpha: 0 }, t + 0.52);
+      }
+
+      // ---- Five topics
+      tl.to("#c3-prog", { autoAlpha: 1, duration: 0.3 }, S + 0.2);
+      secs.forEach((sec, i) => {
+        const t = S + i * D, id = "#c3-s" + (i + 1);
+        wipe(sec, t);
+        tl.fromTo(qa(".c3-seg i")[i], { scaleX: 0 }, { scaleX: 1, duration: D, ease: "none", immediateRender: false }, t);
+        tl.fromTo(id + " .c3-num", { autoAlpha: 0, x: -80 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: "expo.out" }, t + 0.2);
+        tl.from(words(q(id + " .c3-h")), { yPercent: 115, rotation: 5, duration: 0.6, stagger: 0.055, ease: "expo.out" }, t + 0.35);
+        tl.fromTo(id + " .c3-p", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, t + 1.0);
+        tl.fromTo(id + " .c3-txt", { y: 0 }, { y: -14, duration: D - 0.4, ease: "none" }, t + 0.4);
       });
 
-      // Hook holds from frame 0, then lifts away as the music kicks in
-      tl.fromTo("#c3-hook", { scale: 1 }, { scale: 1.04, transformOrigin: "540px 560px", duration: 3.8, ease: "none" }, 0);
-      tl.to("#c3-hook", { autoAlpha: 0, y: -50, duration: 0.4, ease: "power3.in" }, 3.85);
+      // 01 composable blocks snap together
+      let t = S;
+      tl.fromTo("#c3-s1 .k1", { x: -140, y: -60, scale: 0.6, opacity: 0, transformOrigin: "50% 50%" }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.8)" }, t + 0.3);
+      tl.fromTo("#c3-s1 .k2", { x: 140, y: -90, scale: 0.6, opacity: 0, transformOrigin: "50% 50%" }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.8)" }, t + 0.45);
+      tl.fromTo("#c3-s1 .k3", { x: -120, y: 120, scale: 0.6, opacity: 0, transformOrigin: "50% 50%" }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.8)" }, t + 0.6);
+      tl.fromTo("#c3-s1 .k4", { y: -260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "bounce.out" }, t + 0.95);
+      tl.fromTo("#c3-s1 .c3-ic", { rotation: 0 }, { rotation: 4, transformOrigin: "50% 50%", duration: 2.2, ease: "sine.inOut" }, t + 1.7);
 
-      // Four proof points, one every 1.5 bars, each landing on a beat
-      const cards = [["#c3-k1", "#c3-f1"], ["#c3-k2", "#c3-f2"], ["#c3-k3", "#c3-f2"], ["#c3-aw", null]];
-      const S = 2 * BAR, STEP = 1.5 * BAR;
-      cards.forEach(([c, f], i) => {
-        const t = S + i * STEP, next = cards[i + 1];
-        tl.fromTo(c, { autoAlpha: 0, y: 60, scale: 0.94, transformOrigin: "50% 50%" }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, t);
-        if (i < 3) tl.fromTo(c + " b", { scale: 1 }, { scale: 1.03, transformOrigin: "50% 60%", duration: STEP - 0.7, ease: "none" }, t + 0.3);
-        tl.to(c, { autoAlpha: 0, y: -50, duration: 0.35, ease: "power3.in" }, t + STEP - 0.35);
-        if (f && !(i > 0 && cards[i - 1][1] === f)) tl.to(f, { autoAlpha: 1, duration: 0.3 }, t + 0.2);
-        if (f && !(next && next[1] === f)) tl.to(f, { autoAlpha: 0, duration: 0.3 }, t + STEP - 0.35);
-      });
-      tl.fromTo("#c3-aw .mk", { scale: 0.9 }, { scale: 1, duration: 0.7, ease: "back.out(2)", immediateRender: false }, S + 3 * STEP);
+      // 02 a cloud draws itself and identities link up inside it
+      t = S + D;
+      tl.fromTo("#c3-s2 .draw", { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.9, ease: "power2.inOut" }, t + 0.3);
+      tl.fromTo("#c3-s2 .nd", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, stagger: 0.12, ease: "back.out(3)" }, t + 0.9);
+      tl.fromTo("#c3-s2 .lk", { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.35, stagger: 0.12, ease: "power2.out" }, t + 1.2);
+      tl.fromTo("#c3-s2 .nd:last-child", { scale: 1 }, { scale: 1.3, transformOrigin: "50% 50%", duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, t + 1.8);
 
-      // Let us show you, then the meeting card takes over
-      const E = S + 4 * STEP;
-      tl.set("#c3-end", { autoAlpha: 1 }, E);
-      tl.from(words(document.getElementById("c3-end")), { yPercent: 110, duration: 0.7, stagger: 0.1, ease: "expo.out" }, E);
-      tl.to("#c3-glow", { scale: 1.3, duration: 0.8, ease: "power2.out" }, E);
+      // 03 the link draws and the strength bars climb to gold
+      t = S + 2 * D;
+      tl.fromTo("#c3-s3 .nd", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, stagger: 0.12, ease: "back.out(3)" }, t + 0.3);
+      tl.fromTo("#c3-s3 .draw", { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out" }, t + 0.5);
+      tl.fromTo("#c3-s3 .bar", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.45, stagger: 0.11, ease: "back.out(2)" }, t + 0.8);
+      tl.fromTo("#c3-s3 .bar:last-of-type", { y: 0 }, { y: -10, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, t + 1.7);
+
+      // 04 a chip powers up and the spark ignites
+      t = S + 3 * D;
+      tl.fromTo("#c3-s4 .draw", { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.7, ease: "power2.inOut" }, t + 0.3);
+      tl.fromTo("#c3-s4 .pin", { opacity: 0 }, { opacity: 1, duration: 0.15, stagger: { amount: 0.5, from: "random" } }, t + 0.8);
+      tl.fromTo("#c3-s4 .spark", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, transformOrigin: "50% 50%", duration: 0.6, ease: "back.out(2.5)" }, t + 1.0);
+      tl.to("#c3-s4 .spark", { rotation: 90, scale: 1.12, transformOrigin: "50% 50%", duration: 2.3, ease: "sine.inOut" }, t + 1.6);
+
+      // 05 people appear, the right one gets targeted
+      t = S + 4 * D;
+      tl.fromTo("#c3-s5 .ppl", { y: 40, opacity: 0 }, { y: 0, opacity: (i) => (i === 2 ? 1 : 0.7), duration: 0.5, stagger: 0.12, ease: "back.out(2)" }, t + 0.3);
+      tl.fromTo("#c3-s5 .ring", { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.7, ease: "power2.inOut" }, t + 0.8);
+      tl.fromTo("#c3-s5 .ring2", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 0.6, svgOrigin: "220 230", duration: 0.55, ease: "expo.out" }, t + 1.2);
+      tl.fromTo("#c3-s5 .me", { scale: 1 }, { scale: 1.1, svgOrigin: "220 300", duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, t + 1.6);
+
+      // ---- Outro
+      tl.to("#c3-prog", { autoAlpha: 0, duration: 0.3 }, OUT);
+      wipe(q("#c3-s6"), OUT);
+      tl.from(words(q("#c3-q")), { yPercent: 115, rotation: 5, duration: 0.6, stagger: 0.07, ease: "expo.out" }, OUT + 0.3);
+      tl.fromTo("#c3-q", { scale: 1 }, { scale: 1.05, transformOrigin: "540px 600px", duration: 2.2, ease: "none" }, OUT + 0.4);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["c3"] = tl;
