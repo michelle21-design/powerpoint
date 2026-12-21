@@ -6,16 +6,16 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 1080px; height: 1350px; overflow: hidden; background: #1c1036; }
+      html, body { width: 1080px; height: 1350px; overflow: hidden; background: #5b2b99; }
       #root { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
     </style>
   </head>
   <body>
-    <!-- LinkedIn clip 2: see what you are missing (14x, 13.9 million, 96%). 4:5, 1080 x 1350, 27.4 s. Content 0-21.9, CTA card from 21.44 (10 bars). Music starts on the chorus. -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="27.44" data-width="1080" data-height="1350">
-      <div id="c2" class="clip" data-composition-id="c2" data-composition-src="compositions/c2-incremental.html" data-start="0" data-duration="21.94" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1350" style="z-index:1"></div>
-      <div id="cta" class="clip" data-composition-id="cta" data-composition-src="compositions/li-cta.html" data-start="21.44" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1350" style="z-index:2"></div>
-      <audio id="music" src="assets/audio/ces-closing-music.m4a" data-start="0" data-duration="27.44" data-media-start="104.891" data-track-index="2" data-volume="1" data-fade-in="0.3" data-fade-out="1.5"></audio>
+    <!-- LinkedIn clip 3: teaser (17 minutes, 14x, 96%, award). 4:5, 1080 x 1350, 25.3 s. Content 0-19.8, CTA card from 19.296 (9 bars). Music starts 2 bars before section A so it kicks in on the first stat. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.296" data-width="1080" data-height="1350">
+      <div id="c3" class="clip" data-composition-id="c3" data-composition-src="compositions/c3-teaser.html" data-start="0" data-duration="19.796" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1350" style="z-index:1"></div>
+      <div id="cta" class="clip" data-composition-id="cta" data-composition-src="compositions/li-cta.html" data-start="19.296" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1350" style="z-index:2"></div>
+      <audio id="music" src="assets/audio/ces-closing-music.m4a" data-start="0" data-duration="25.296" data-media-start="14.843" data-track-index="2" data-volume="1" data-fade-in="0.3" data-fade-out="1.5"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
