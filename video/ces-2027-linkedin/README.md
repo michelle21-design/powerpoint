@@ -9,7 +9,7 @@ Short promo cuts of the CES 2027 closing video (`../ces-2027-closing`), made to 
 | # | Clip | Root file | Length | Hook | Music starts at |
 |---|------|-----------|--------|------|-----------------|
 | 1 | Over-association | `clips/clip-01-overassociation.html` | 33.9 s | More matches ≠ better identity | 19.131 s (section A) |
-| 2 | See what you're missing | `clips/clip-02-see-what-youre-missing.html` | 27.4 s | 96% of the IDs Adstra identified were exclusive to Adstra | 104.891 s (chorus) |
+| 2 | See what you're missing | `clips/clip-02-see-what-youre-missing.html` | 27.4 s | 96% of the IDs identified were exclusive to Adstra | 104.891 s (chorus) |
 | 3 | Teaser | `clips/clip-03-teaser.html` | 25.3 s | Better identity changes what's possible | 14.843 s (2 bars before section A) |
 
 Clips still to make, all needed before CES: ICS (transparency and control), speed (17 minutes and 6 weeks to launch), coverage (HEM, MAID and IP) and composability.
