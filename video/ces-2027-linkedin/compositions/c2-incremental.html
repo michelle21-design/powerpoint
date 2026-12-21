@@ -5,17 +5,24 @@
     #c2-stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 48%, #3a1a6e 0%, #1c1036 68%); }
     .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
     .w { display: inline-block; }
-    #c2-hook { position: absolute; left: 0; top: 280px; width: 1080px; text-align: center; }
-    #c2-hook .k { display: block; font-size: 56px; font-weight: 800; letter-spacing: -0.02em; color: #c9a6ff; }
-    #c2-hook .n { display: block; margin-top: 10px; font-size: 320px; font-weight: 800; letter-spacing: -0.06em; line-height: 1; color: #ffffff; }
-    #c2-hook .c { display: block; margin-top: 14px; font-size: 60px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: #ffffff; }
-    #c2-hook .c span { color: #c9a6ff; }
-    #c2-h { position: absolute; left: 80px; top: 96px; font-size: 76px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: #ffffff; white-space: nowrap; }
+
+    /* Fog: soft lavender clouds that drift and thin out as the title comes into focus */
+    .c2-fog { position: absolute; border-radius: 50%; filter: blur(60px); }
+
+    #c2-title { position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; font-size: 168px; font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; text-transform: uppercase; color: #ffffff; }
+    #c2-title span { display: block; }
+    #c2-title .l3 { color: #c9a6ff; }
+
+    #c2-say { position: absolute; left: 90px; top: 470px; width: 900px; text-align: center; font-size: 80px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.12; color: #ffffff; }
+    #c2-say em { font-style: normal; color: #c9a6ff; }
+
     #c2-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; }
     .c2-lab { position: absolute; font-size: 30px; font-weight: 800; white-space: nowrap; }
-    .c2-low { position: absolute; left: 80px; top: 1010px; width: 920px; font-size: 40px; font-weight: 600; line-height: 1.25; color: #eadaff; }
-    .c2-low b { display: block; margin-bottom: 6px; font-size: 120px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #ffffff; font-variant-numeric: tabular-nums; }
-    .c2-low span { color: #c9a6ff; }
+    .c2-top { position: absolute; left: 80px; top: 96px; width: 920px; font-size: 40px; font-weight: 600; line-height: 1.25; color: #eadaff; }
+    .c2-top i { display: block; margin-bottom: 10px; font-style: normal; font-size: 38px; font-weight: 700; color: #c9a6ff; }
+    .c2-top b { display: block; margin-bottom: 8px; font-size: 128px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #ffffff; font-variant-numeric: tabular-nums; }
+    .c2-top span { color: #c9a6ff; }
+
     #c2-fin { position: absolute; left: 0; top: 370px; width: 1080px; text-align: center; }
     #c2-pct { display: block; font-size: 340px; font-weight: 800; letter-spacing: -0.06em; line-height: 1; color: #ffffff; font-variant-numeric: tabular-nums; }
     #c2-pcap { display: block; margin-top: 14px; font-size: 62px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: #ffffff; }
@@ -24,21 +31,29 @@
   </style>
   <div id="root" data-composition-id="c2" data-width="1080" data-height="1350">
     <div id="c2-stage">
-      <!-- Hook: on screen from the first frame -->
-      <div id="c2-hook"><span class="k">See what you're missing</span><span class="n">96%</span><span class="c">of the IDs identified<br />were exclusive <span>to Adstra</span></span></div>
-
-      <div id="c2-h">See what you're missing</div>
-      <svg id="c2-svg" data-layout-allow-overflow viewBox="0 0 1080 1350">
+      <div id="c2-fogs">
+        <div class="c2-fog" data-layout-allow-overflow id="c2-f0" style="left:-160px; top:180px; width:760px; height:620px; background:rgba(151, 71, 255, 0.55)"></div>
+        <div class="c2-fog" data-layout-allow-overflow id="c2-f1" style="left:480px; top:420px; width:760px; height:700px; background:rgba(201, 166, 255, 0.35)"></div>
+        <div class="c2-fog" data-layout-allow-overflow id="c2-f2" style="left:120px; top:760px; width:820px; height:560px; background:rgba(91, 43, 153, 0.7)"></div>
+        <div class="c2-fog" data-layout-allow-overflow id="c2-f3" style="left:300px; top:-120px; width:700px; height:520px; background:rgba(234, 218, 255, 0.22)"></div>
+      </div>
+      <svg id="c2-svg" viewBox="0 0 1080 1350" data-layout-allow-overflow>
         <defs><filter id="c2-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
         <g id="c2-dots"></g>
         <g id="c2-halo" filter="url(#c2-glow)"></g>
       </svg>
-      <div class="c2-lab" id="c2-lad" style="left:150px; top:330px; color:#c9a6ff; font-size:38px;">Adstra</div>
-      <div class="c2-lab" id="c2-la" style="left:660px; top:395px; color:#a7a3b8;">Competitor A</div>
-      <div class="c2-lab" id="c2-lb" style="left:660px; top:862px; color:#a7a3b8;">Competitor B</div>
 
-      <div class="c2-low" id="c2-s1"><b>Up to 14x</b>as many unique IDs identified</div>
-      <div class="c2-low" id="c2-s2"><b id="c2-hero">0.0</b>million <span>incremental IDs</span></div>
+      <!-- Hook: on screen from the first frame, hazy, then sharp -->
+      <div id="c2-title"><span>See what</span><span>you're</span><span class="l3">missing</span></div>
+
+      <div id="c2-say">Adstra helps you reach more of the <em>people</em> <em>who</em> <em>matter</em> <em>to</em> <em>you</em></div>
+
+      <div class="c2-lab" id="c2-lad" style="left:150px; top:420px; color:#c9a6ff; font-size:38px;">Adstra</div>
+      <div class="c2-lab" id="c2-la" style="left:660px; top:470px; color:#a7a3b8;">Competitor A</div>
+      <div class="c2-lab" id="c2-lb" style="left:660px; top:940px; color:#a7a3b8;">Competitor B</div>
+
+      <div class="c2-top" id="c2-s1"><i>In a recent test, Adstra identified</i><b>Up to 14x</b>as many unique IDs as a competing provider</div>
+      <div class="c2-top" id="c2-s2"><i>That's</i><b id="c2-hero">0.0</b>million <span>incremental IDs</span></div>
       <div id="c2-fin"><b id="c2-pct">0%</b><span id="c2-pcap">of the IDs identified<br />were exclusive <span>to Adstra</span></span></div>
 
       <div id="c2-foot">Third-party visitor intelligence evaluation. Dot counts are illustrative.</div>
@@ -54,7 +69,7 @@
         return e;
       }
       function words(node) {
-        node.innerHTML = node.innerHTML.trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ");
+        node.innerHTML = node.innerHTML.trim().split(/\s+(?![^<]*>)/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ");
         return node.querySelectorAll(".w");
       }
       function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -73,15 +88,15 @@
         return out;
       }
 
-      // Same layout as the main video's s06, scaled into the 4:5 frame
-      const NA = 360, NA0 = 90, NC = 70;
-      const MERGE = [800, 650], MR = 140;
-      const A0 = [410, 640], A2 = [470, 655];
+      // Same layout as the main video's s06, scaled into the 4:5 frame below the stat copy
+      const NA = 360, NA0 = 90, NC = 70, DY = 80;
+      const MERGE = [800, 650 + DY], MR = 140;
+      const A0 = [410, 640 + DY], A2 = [470, 655 + DY];
       const a1 = disc(NA0, A0[0], A0[1], 140, 11);
       const a2 = disc(NA, A2[0], A2[1], 310, 12);
       const a2first = a1.map(([x, y]) => [A2[0] + (x - A0[0]) * 2.2, A2[1] + (y - A0[1]) * 2.2]);
-      const ca1 = disc(NC, 580, 550, 112, 21), ca2 = disc(NC, 760, 500, 100, 22), ca3 = disc(NC, MERGE[0], MERGE[1], MR, 23, "top");
-      const cb1 = disc(NC, 580, 740, 112, 31), cb2 = disc(NC, 760, 810, 100, 32), cb3 = disc(NC, MERGE[0], MERGE[1], MR, 33, "bottom");
+      const ca1 = disc(NC, 580, 550 + DY, 112, 21), ca2 = disc(NC, 760, 500 + DY, 100, 22), ca3 = disc(NC, MERGE[0], MERGE[1], MR, 23, "top");
+      const cb1 = disc(NC, 580, 740 + DY, 112, 31), cb2 = disc(NC, 760, 810 + DY, 100, 32), cb3 = disc(NC, MERGE[0], MERGE[1], MR, 33, "bottom");
 
       const g = document.getElementById("c2-dots");
       const fill = a2.filter(([x, y]) => !a2first.some(([fx, fy]) => Math.hypot(fx - x, fy - y) < 14)).slice(0, NA - NA0);
@@ -92,41 +107,54 @@
         d.overlap = Math.hypot(d.s2[0] - MERGE[0], d.s2[1] - MERGE[1]) < MR + 6;
         d.el = el("circle", { cx: d.s1[0], cy: d.s1[1], r: 5.6, fill: "#9747ff", class: "c2-ad " + (d.first ? "c2-ad1" : "c2-ad2") + (d.overlap ? " c2-ov" : " c2-exc") }, g);
       });
-      const comp = (p1, p2, p3, color, cls) => p1.map((p, i) => el("circle", { cx: p[0], cy: p[1], r: 5.6, fill: color, "fill-opacity": 0.85, class: "c2-c " + cls, "data-x2": p2[i][0], "data-y2": p2[i][1] }, g));
-      comp(ca1, ca2, ca3, "#8c8c99", "c2-ca");
-      comp(cb1, cb2, cb3, "#c4c4cc", "c2-cb");
+      const comp = (p1, p2, color, cls) => p1.map((p, i) => el("circle", { cx: p[0], cy: p[1], r: 5.6, fill: color, "fill-opacity": 0.85, class: "c2-c " + cls, "data-x2": p2[i][0], "data-y2": p2[i][1] }, g));
+      comp(ca1, ca2, "#8c8c99", "c2-ca");
+      comp(cb1, cb2, "#c4c4cc", "c2-cb");
       adstra.forEach((d) => g.appendChild(d.el));
       const halo = document.getElementById("c2-halo");
       adstra.filter((d) => !d.overlap).forEach((d) => el("circle", { cx: d.s2[0], cy: d.s2[1], r: 6.5, fill: "#b57dff", class: "c2-hl", opacity: 0 }, halo));
 
-      gsap.set([".c2-lab", ".c2-low", "#c2-fin", "#c2-h"], { autoAlpha: 0 });
+      gsap.set([".c2-lab", ".c2-top", "#c2-fin", "#c2-say", "#c2-foot"], { autoAlpha: 0 });
+      gsap.set([".c2-ad1", ".c2-c"], { scale: 0, transformOrigin: "50% 50%" });
       gsap.set(".c2-ad2", { autoAlpha: 0 });
 
       const tl = gsap.timeline({ paused: true });
-      // Hook holds from frame 0
-      tl.fromTo("#c2-hook .n", { scale: 1 }, { scale: 1.05, transformOrigin: "50% 60%", duration: 3.6, ease: "none" }, 0);
-      tl.to("#c2-hook", { autoAlpha: 0, y: -60, duration: 0.45, ease: "power3.in" }, 3.6);
 
-      // Three overlapping groups of IDs
-      const T = 4.0;
-      tl.set("#c2-h", { autoAlpha: 1 }, T);
-      tl.from(words(document.getElementById("c2-h")), { yPercent: 110, duration: 0.7, stagger: 0.06, ease: "expo.out" }, T);
-      tl.fromTo(".c2-ad1", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, stagger: { amount: 0.9, from: "random" }, ease: "back.out(3)" }, T + 0.4);
-      tl.fromTo(".c2-c", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, stagger: { amount: 0.9, from: "random" }, ease: "back.out(3)" }, T + 0.5);
-      tl.fromTo(["#c2-lad", "#c2-la", "#c2-lb"], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.1, ease: "power2.out" }, T + 1.2);
+      // 1. SEE WHAT YOU'RE MISSING: legible but hazy on frame 0, then it pulls into focus as the fog clears
+      tl.fromTo("#c2-title", { filter: "blur(14px)", opacity: 0.55, scale: 1.08, transformOrigin: "540px 560px" }, { filter: "blur(0px)", opacity: 1, scale: 1, duration: 2.0, ease: "power2.out" }, 0);
+      tl.fromTo("#c2-f0", { x: 0, y: 0 }, { x: 160, y: -40, duration: 3.6, ease: "sine.inOut" }, 0);
+      tl.fromTo("#c2-f1", { x: 0, y: 0 }, { x: -180, y: 30, duration: 3.6, ease: "sine.inOut" }, 0);
+      tl.fromTo("#c2-f2", { x: 0, y: 0 }, { x: 120, y: -60, duration: 3.6, ease: "sine.inOut" }, 0);
+      tl.fromTo("#c2-f3", { x: 0, y: 0 }, { x: -100, y: 50, duration: 3.6, ease: "sine.inOut" }, 0);
+      tl.fromTo("#c2-fogs", { opacity: 1 }, { opacity: 0.35, duration: 2.0, ease: "power2.out" }, 0.3);
+      tl.to("#c2-title", { scale: 1.03, duration: 1.4, ease: "none" }, 2.0);
+      tl.to("#c2-title", { autoAlpha: 0, y: -60, duration: 0.45, ease: "power3.in" }, 3.45);
 
-      // Up to 14x: Adstra's group expands well beyond the others
-      const X = T + 2.2;
-      tl.fromTo("#c2-s1", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, X);
-      tl.to(".c2-ad1", { attr: { cx: (i) => a2first[i][0], cy: (i) => a2first[i][1] }, duration: 1.2, ease: "expo.inOut" }, X + 0.1);
-      tl.fromTo(".c2-ad2", { autoAlpha: 0, scale: 0, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.35, stagger: { amount: 1.3, from: "center" }, ease: "back.out(3)" }, X + 0.5);
-      tl.to(".c2-c", { attr: { cx: (i, e) => +e.getAttribute("data-x2"), cy: (i, e) => +e.getAttribute("data-y2") }, duration: 1.2, ease: "expo.inOut" }, X + 0.1);
-      tl.to("#c2-lad", { y: -24, duration: 1.0, ease: "expo.inOut" }, X + 0.1);
-      tl.to("#c2-la", { x: 90, y: -30, duration: 1.2, ease: "expo.inOut" }, X + 0.1);
-      tl.to("#c2-lb", { x: 90, y: 60, duration: 1.2, ease: "expo.inOut" }, X + 0.1);
+      // 2. Why it matters
+      const W = 3.9;
+      tl.set("#c2-say", { autoAlpha: 1 }, W);
+      tl.from(words(document.getElementById("c2-say")), { yPercent: 110, duration: 0.7, stagger: 0.07, ease: "expo.out" }, W);
+      tl.to("#c2-fogs", { opacity: 0.6, duration: 1.2, ease: "power2.inOut" }, W);
+      tl.to("#c2-say", { autoAlpha: 0, y: -50, duration: 0.45, ease: "power3.in" }, W + 4.1);
+      tl.to("#c2-fogs", { opacity: 0.18, duration: 1.0, ease: "power2.inOut" }, W + 4.2);
 
-      // Competitors dim; Adstra's exclusive IDs light up for 13.9 million
-      const M = X + 4.4;
+      // 3. In a recent test: three overlapping groups, then Adstra expands to up to 14x
+      const T = W + 4.6;
+      tl.to(".c2-ad1", { scale: 1, duration: 0.35, stagger: { amount: 0.8, from: "random" }, ease: "back.out(3)" }, T);
+      tl.to(".c2-c", { scale: 1, duration: 0.35, stagger: { amount: 0.8, from: "random" }, ease: "back.out(3)" }, T + 0.1);
+      tl.fromTo(["#c2-lad", "#c2-la", "#c2-lb"], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.1, ease: "power2.out" }, T + 0.6);
+      tl.to("#c2-foot", { autoAlpha: 1, duration: 0.4 }, T + 0.6);
+      tl.fromTo("#c2-s1", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, T + 0.3);
+      const X = T + 1.3;
+      tl.to(".c2-ad1", { attr: { cx: (i) => a2first[i][0], cy: (i) => a2first[i][1] }, duration: 1.2, ease: "expo.inOut" }, X);
+      tl.fromTo(".c2-ad2", { autoAlpha: 0, scale: 0, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.35, stagger: { amount: 1.3, from: "center" }, ease: "back.out(3)" }, X + 0.4);
+      tl.to(".c2-c", { attr: { cx: (i, e) => +e.getAttribute("data-x2"), cy: (i, e) => +e.getAttribute("data-y2") }, duration: 1.2, ease: "expo.inOut" }, X);
+      tl.to("#c2-lad", { y: -24, duration: 1.0, ease: "expo.inOut" }, X);
+      tl.to("#c2-la", { x: 90, y: -30, duration: 1.2, ease: "expo.inOut" }, X);
+      tl.to("#c2-lb", { x: 90, y: 60, duration: 1.2, ease: "expo.inOut" }, X);
+
+      // 4. Competitors dim; Adstra's exclusive IDs light up for 13.9 million
+      const M = T + 5.2;
       tl.to("#c2-s1", { autoAlpha: 0, y: -30, duration: 0.45, ease: "power3.in" }, M);
       tl.to(["#c2-la", "#c2-lb"], { autoAlpha: 0, duration: 0.6 }, M + 0.1);
       tl.to([".c2-c", ".c2-ov"], { opacity: 0.14, duration: 0.9 }, M + 0.1);
@@ -138,13 +166,11 @@
       tl.to("#c2-hero", { scale: 1.06, transformOrigin: "0% 60%", duration: 0.14, ease: "power2.out" }, M + 2.5);
       tl.to("#c2-hero", { scale: 1, duration: 0.5, ease: "back.out(2.5)" }, M + 2.64);
 
-      // 96%: everything else steps back so the final number owns the screen
-      const F = M + 5.0;
+      // 5. 96%: everything else steps back so the final number owns the screen
+      const F = M + 4.6;
       tl.to("#c2-s2", { autoAlpha: 0, y: -40, duration: 0.5, ease: "power3.in" }, F);
-      tl.to(document.querySelectorAll("#c2-h .w"), { yPercent: -110, duration: 0.45, stagger: 0.03, ease: "power3.in" }, F);
       tl.to("#c2-lad", { autoAlpha: 0, duration: 0.4 }, F);
-      tl.set("#c2-h", { autoAlpha: 0 }, F + 0.55);
-      tl.to(["#c2-dots", "#c2-halo"], { scale: 1.6, opacity: 0.28, svgOrigin: A2[0] + " " + A2[1], x: 70, y: 20, duration: 1.4, ease: "power3.inOut" }, F + 0.1);
+      tl.to(["#c2-dots", "#c2-halo"], { scale: 1.6, opacity: 0.28, svgOrigin: A2[0] + " " + A2[1], x: 70, y: -40, duration: 1.4, ease: "power3.inOut" }, F + 0.1);
       const p = { v: 0 }, pct = document.getElementById("c2-pct");
       const wp = () => { pct.textContent = Math.round(p.v) + "%"; };
       tl.fromTo("#c2-fin", { autoAlpha: 0, scale: 0.85, transformOrigin: "540px 200px" }, { autoAlpha: 1, scale: 1, duration: 0.9, ease: "expo.out" }, F + 0.7);
