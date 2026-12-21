@@ -1,0 +1,192 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Manrope", sans-serif; color: #ffffff; }
+    #c1-stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 45%, #5b2b99 0%, #461478 55%, #2e0e52 100%); }
+    .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+    .w { display: inline-block; }
+    #c1-hook { position: absolute; left: 0; top: 400px; width: 1080px; text-align: center; font-size: 124px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; color: #ffffff; }
+    #c1-hook .ne { display: block; font-size: 150px; color: #c9a6ff; line-height: 1.05; }
+    .c1-cap { position: absolute; left: 80px; top: 96px; width: 920px; font-size: 68px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.06; color: #c9a6ff; }
+    .c1-cap em { font-style: normal; color: #ffffff; }
+    #c1-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; }
+    .c1-tx { position: absolute; left: 80px; width: 920px; color: #eadaff; }
+    #c1-def { top: 880px; font-size: 38px; font-weight: 600; line-height: 1.3; }
+    #c1-def b { color: #ffffff; font-weight: 800; }
+    .c1-row { position: absolute; left: 80px; display: flex; align-items: center; gap: 18px; font-size: 38px; font-weight: 700; color: #ffffff; white-space: nowrap; }
+    .c1-row svg { width: 42px; height: 42px; fill: none; stroke: #fdb514; stroke-width: 2.4; stroke-linecap: round; }
+    #c1-st { top: 900px; font-size: 64px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; color: #ffffff; }
+    #c1-st em { font-style: normal; color: #c9a6ff; }
+    #c1-st2 { top: 1080px; font-size: 36px; font-weight: 600; line-height: 1.3; color: #c9a6ff; }
+    .c1-ph { position: absolute; top: 330px; width: 320px; margin-left: -160px; text-align: center; font-size: 38px; font-weight: 800; color: #c9a6ff; }
+    .c1-ph.ad { color: #ffffff; }
+    .c1-ul { position: absolute; top: 386px; width: 64px; height: 6px; margin-left: -32px; border-radius: 3px; background: #fdb514; }
+    .c1-pn { position: absolute; top: 790px; width: 320px; margin-left: -160px; text-align: center; font-size: 120px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #c9a6ff; font-variant-numeric: tabular-nums; }
+    .c1-pn.ad { color: #ffffff; }
+    #c1-cmpcap { position: absolute; left: 80px; top: 980px; width: 920px; font-size: 40px; font-weight: 700; line-height: 1.25; color: #eadaff; }
+    #c1-cmpcap b { color: #ffffff; font-weight: 800; }
+    #c1-foot { position: absolute; left: 80px; bottom: 40px; width: 920px; font-size: 24px; font-weight: 500; line-height: 1.4; color: #c9a6ff; }
+  </style>
+  <div id="root" data-composition-id="c1" data-width="1080" data-height="1350">
+    <div id="c1-stage">
+      <!-- Hook: on screen from the first frame -->
+      <div id="c1-hook">More matches<span class="ne">≠</span>better identity</div>
+
+      <!-- Explainer -->
+      <div class="c1-cap" id="c1-cx">What is <em>over-association?</em></div>
+      <svg id="c1-svg" viewBox="0 0 1080 1350">
+        <g id="c1-ex"><g id="c1-xfalse"></g><g id="c1-xtrue"></g><g id="c1-xctr"></g></g>
+        <g id="c1-cmp"></g>
+      </svg>
+      <div class="c1-tx" id="c1-def"><b>Over-association</b> happens when an identity is linked to IPs, devices or people that aren't really connected to it</div>
+      <div class="c1-row" id="c1-r0" style="top:900px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" /></svg>Messages reach the wrong people</div>
+      <div class="c1-row" id="c1-r1" style="top:976px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" /></svg>Reach looks bigger than it really is</div>
+      <div class="c1-row" id="c1-r2" style="top:1052px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" /></svg>Measurement loses accuracy</div>
+      <div class="c1-tx" id="c1-st"><em>More associations</em> don't mean more accurate identity</div>
+      <div class="c1-tx" id="c1-st2">Connection quality matters more than match rates alone</div>
+
+      <!-- Comparison -->
+      <div class="c1-cap" id="c1-cb">One device.<br /><em>How many individuals?</em></div>
+      <div class="c1-cap" id="c1-cz">More accurate connections.<br /><em>More meaningful reach</em></div>
+      <div class="c1-ph ad" style="left:190px">Adstra</div>
+      <div class="c1-ul c1-ph" style="left:190px"></div>
+      <div class="c1-ph" style="left:540px">Vendor A</div>
+      <div class="c1-ph" style="left:890px">Vendor B</div>
+      <div class="c1-pn ad" id="c1-n0" style="left:190px">0</div>
+      <div class="c1-pn" id="c1-n1" style="left:540px">0</div>
+      <div class="c1-pn" id="c1-n2" style="left:890px">0</div>
+      <div id="c1-cmpcap">Maximum individuals linked to <b>one device</b>, by provider</div>
+      <div id="c1-foot">Observed maximum associations in a third-party digital identity graph evaluation of 1MM consumer records. Visuals are illustrative. Observed results of this evaluation, not universal association limits.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const NS = "http://www.w3.org/2000/svg", BG = "#461478";
+      function el(tag, attrs, parent) {
+        const e = document.createElementNS(NS, tag);
+        for (const k in attrs) e.setAttribute(k, attrs[k]);
+        parent.appendChild(e);
+        return e;
+      }
+      function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+      function words(node) {
+        node.innerHTML = node.innerHTML.split(/<br\s*\/?>/).map((line) => line.trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ")).join("<br />");
+        return node.querySelectorAll(".w");
+      }
+      const sat = {
+        ip(g, x, y, s, c) { el("circle", { cx: x, cy: y, r: 10 * s, fill: c }, g); el("circle", { cx: x, cy: y, r: 4 * s, fill: BG }, g); },
+        person(g, x, y, s, c) { el("circle", { cx: x, cy: y - 7 * s, r: 6.5 * s, fill: c }, g); el("path", { d: "M " + (x - 11 * s) + " " + (y + 12 * s) + " Q " + (x - 11 * s) + " " + (y + s) + " " + x + " " + (y + s) + " Q " + (x + 11 * s) + " " + (y + s) + " " + (x + 11 * s) + " " + (y + 12 * s) + " Z", fill: c }, g); },
+        house(g, x, y, s, c) { el("path", { d: "M " + (x - 11 * s) + " " + (y + 11 * s) + " L " + (x - 11 * s) + " " + (y - s) + " L " + x + " " + (y - 12 * s) + " L " + (x + 11 * s) + " " + (y - s) + " L " + (x + 11 * s) + " " + (y + 11 * s) + " Z", fill: c }, g); },
+        device(g, x, y, s, c) { el("rect", { x: x - 7 * s, y: y - 11 * s, width: 14 * s, height: 22 * s, rx: 3 * s, fill: c }, g); }
+      };
+      function center(g, x, y, kind, sc) {
+        const k = sc || 1;
+        if (kind === "person") {
+          el("circle", { cx: x, cy: y, r: 52 * k, fill: "#ffffff" }, g);
+          el("circle", { cx: x, cy: y - 13 * k, r: 14 * k, fill: BG }, g);
+          el("path", { d: "M " + (x - 24 * k) + " " + (y + 28 * k) + " Q " + (x - 24 * k) + " " + (y + 4 * k) + " " + x + " " + (y + 4 * k) + " Q " + (x + 24 * k) + " " + (y + 4 * k) + " " + (x + 24 * k) + " " + (y + 28 * k) + " Z", fill: BG }, g);
+        } else {
+          el("rect", { x: x - 24 * k, y: y - 40 * k, width: 48 * k, height: 80 * k, rx: 10 * k, fill: "#ffffff" }, g);
+          el("rect", { x: x - 18 * k, y: y - 31 * k, width: 36 * k, height: 55 * k, rx: 3 * k, fill: BG }, g);
+          el("circle", { cx: x, cy: y + 32 * k, r: 3.5 * k, fill: BG }, g);
+        }
+      }
+
+      // Explainer visual: three true links, then a tangle of false ones
+      const XC = 540, XY = 540;
+      const xr = rng(5150), xf = document.getElementById("c1-xfalse"), xt = document.getElementById("c1-xtrue");
+      const kinds = ["ip", "device", "person", "ip", "person", "device"];
+      for (let i = 0; i < 20; i++) {
+        const th = (2 * Math.PI * i) / 20 + (xr() - 0.5) * 0.25, rad = 215 + xr() * 85;
+        const x = XC + rad * Math.cos(th), y = XY + rad * Math.sin(th);
+        el("line", { x1: XC, y1: XY, x2: XC, y2: XY, "data-x": x.toFixed(1), "data-y": y.toFixed(1), stroke: "#c9a6ff", "stroke-opacity": 0.5, "stroke-width": 2, "stroke-dasharray": "6 8", class: "c1-xfl" }, xf);
+        sat[kinds[i % 6]](el("g", { class: "c1-xfs" }, xf), x, y, 1.2, "#8c7aa8");
+      }
+      [[-140, 160, "device"], [-30, 170, "ip"], [95, 160, "house"]].forEach((a) => {
+        const th = (a[0] * Math.PI) / 180, x = XC + a[1] * Math.cos(th), y = XY + a[1] * Math.sin(th);
+        el("line", { x1: XC, y1: XY, x2: x, y2: y, stroke: "#fdb514", "stroke-width": 5, "stroke-linecap": "round", pathLength: 1, "stroke-dasharray": "1 1", "stroke-dashoffset": 1, class: "c1-xtl" }, xt);
+        sat[a[2]](el("g", { class: "c1-xts" }, xt), x, y, 1.7, "#fdb514");
+      });
+      center(el("g", { id: "c1-xc" }, document.getElementById("c1-xctr")), XC, XY, "person", 1.1);
+
+      // Comparison: one device, how many individuals (7 / 217 / 10)
+      const CX = [190, 540, 890], CY = 590, R = 135, COUNTS = [7, 217, 10];
+      const cmp = document.getElementById("c1-cmp");
+      el("circle", { id: "c1-glow", cx: 190, cy: CY, r: 160, fill: "#fdb514", "fill-opacity": 0.08, stroke: "#fdb514", "stroke-width": 3, "stroke-opacity": 0.6 }, cmp);
+      COUNTS.forEach((n, j) => {
+        const cx = CX[j], r = rng(1000 + 17 * j + 3), pg = el("g", { id: "c1-p" + j }, cmp);
+        el("circle", { cx, cy: CY, r: R, fill: "none", stroke: "#ffffff", "stroke-opacity": 0.12, "stroke-width": 2, "stroke-dasharray": "3 9" }, pg);
+        const crowded = n > 24, m = crowded ? 110 : n, color = j === 0 ? "#fdb514" : "#eadaff";
+        const lines = el("g", {}, pg), sats = el("g", {}, pg);
+        for (let i = 0; i < m; i++) {
+          let th, rad;
+          if (crowded) { th = -Math.PI / 2 + (2 * Math.PI * i) / m + (r() - 0.5) * 0.08; rad = R * (0.5 + 0.78 * r()); }
+          else { th = -Math.PI / 2 + (2 * Math.PI * i) / m; rad = R; }
+          const x = cx + rad * Math.cos(th), y = CY + rad * Math.sin(th);
+          el("line", { x1: cx, y1: CY, x2: x, y2: y, stroke: color, "stroke-width": crowded ? 1 : j === 0 ? 3.5 : 2.2, "stroke-opacity": crowded ? 0.45 : 0.9, pathLength: 1, "stroke-dasharray": "1 1", "stroke-dashoffset": 1, class: "c1-ln c1-ln" + j }, lines);
+          sat.person(el("g", { class: "c1-sat c1-sat" + j, "data-dx": cx - x, "data-dy": CY - y }, sats), x, y, crowded ? 0.55 : 1.05, color);
+        }
+        center(el("g", { class: "c1-ctr" }, pg), cx, CY, "device", 0.85);
+      });
+
+      gsap.set(["#c1-cx", "#c1-def", ".c1-row", "#c1-st", "#c1-st2", "#c1-cb", "#c1-cz", ".c1-ph", ".c1-pn", "#c1-cmpcap", "#c1-foot", ".c1-xfs", ".c1-xts", "#c1-xc", "#c1-glow"], { autoAlpha: 0 });
+      gsap.set("#c1-cmp", { autoAlpha: 0 });
+
+      const tl = gsap.timeline({ paused: true });
+      // Hook holds from frame 0, with a slow push-in
+      tl.fromTo("#c1-hook", { scale: 1 }, { scale: 1.05, transformOrigin: "540px 560px", duration: 2.6, ease: "none" }, 0);
+      tl.to("#c1-hook", { autoAlpha: 0, y: -60, duration: 0.45, ease: "power3.in" }, 2.6);
+
+      // Explainer
+      const E = 3.0;
+      tl.from(words(document.getElementById("c1-cx")), { yPercent: 110, duration: 0.6, stagger: 0.06, ease: "expo.out" }, E);
+      tl.set("#c1-cx", { autoAlpha: 1 }, E);
+      tl.fromTo("#c1-xc", { autoAlpha: 0, scale: 0.3, svgOrigin: XC + " " + XY }, { autoAlpha: 1, scale: 1, svgOrigin: XC + " " + XY, duration: 0.5, ease: "back.out(2)" }, E + 0.2);
+      tl.to(".c1-xtl", { attr: { "stroke-dashoffset": 0 }, duration: 0.4, stagger: 0.2, ease: "power2.out" }, E + 0.5);
+      tl.fromTo(".c1-xts", { autoAlpha: 0, scale: 0.3, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.35, stagger: 0.2, ease: "back.out(2.5)" }, E + 0.7);
+      tl.fromTo("#c1-def", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, E + 1.0);
+      tl.to(".c1-xfl", { attr: { x2: (i, e) => +e.getAttribute("data-x"), y2: (i, e) => +e.getAttribute("data-y") }, duration: 0.4, stagger: { amount: 1.8, from: "random" }, ease: "power2.out" }, E + 1.8);
+      tl.fromTo(".c1-xfs", { autoAlpha: 0, scale: 0.3, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.35, stagger: { amount: 1.8, from: "random" }, ease: "back.out(2)" }, E + 2.0);
+      tl.to(".c1-xts", { opacity: 0.55, duration: 0.6 }, E + 4.2);
+      tl.to("#c1-def", { autoAlpha: 0, y: -16, duration: 0.35, ease: "power2.in" }, E + 7.3);
+      tl.fromTo(".c1-row", { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, duration: 0.4, stagger: 0.45, ease: "power3.out" }, E + 7.6);
+      tl.to(".c1-row", { autoAlpha: 0, y: -16, duration: 0.35, stagger: 0.05, ease: "power2.in" }, E + 10.6);
+      tl.fromTo("#c1-st", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out" }, E + 11.0);
+      tl.fromTo("#c1-st2", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, E + 11.5);
+      tl.to(["#c1-cx", "#c1-ex", "#c1-st", "#c1-st2"], { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, E + 14.0);
+
+      // Comparison
+      const C = E + 14.4;
+      tl.set("#c1-cmp", { autoAlpha: 1 }, C);
+      tl.from(words(document.getElementById("c1-cb")), { yPercent: 110, duration: 0.6, stagger: 0.06, ease: "expo.out" }, C);
+      tl.set("#c1-cb", { autoAlpha: 1 }, C);
+      tl.to(".c1-ph", { autoAlpha: 1, duration: 0.35, stagger: 0.08 }, C + 0.2);
+      tl.fromTo("#c1-cmpcap", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" }, C + 0.5);
+      tl.to("#c1-foot", { autoAlpha: 1, duration: 0.4 }, C + 0.5);
+      tl.fromTo(".c1-ctr", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, C + 0.2);
+      COUNTS.forEach((n, j) => {
+        const crowded = n > 24, st = crowded ? { amount: 2.4, from: "random" } : { each: 0.18 };
+        tl.to(".c1-ln" + j, { attr: { "stroke-dashoffset": 0 }, duration: 0.35, stagger: st, ease: "power2.out" }, C + 0.5);
+        tl.fromTo(document.querySelectorAll(".c1-sat" + j), { x: (i, e) => +e.getAttribute("data-dx"), y: (i, e) => +e.getAttribute("data-dy"), autoAlpha: 0 }, { x: 0, y: 0, autoAlpha: 1, duration: 0.35, stagger: st, ease: "power2.out" }, C + 0.5);
+        if (crowded) tl.fromTo("#c1-p" + j, { rotation: 0 }, { rotation: 9, svgOrigin: CX[j] + " " + CY, duration: 4.4, ease: "sine.inOut" }, C);
+        const numEl = document.getElementById("c1-n" + j), o = { v: 0 };
+        const write = () => { numEl.textContent = Math.round(o.v); };
+        tl.fromTo(numEl, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" }, C + 0.5);
+        tl.to(o, { v: n, duration: crowded ? 2.6 : 1.0, ease: crowded ? "power2.in" : "power2.out", onUpdate: write, onComplete: write }, C + 0.55);
+      });
+
+      // Contrast: Adstra stays contained
+      const Z = C + 5.4;
+      tl.to(document.querySelectorAll("#c1-cb .w"), { yPercent: -110, duration: 0.4, stagger: 0.03, ease: "power3.in" }, Z);
+      tl.from(words(document.getElementById("c1-cz")), { yPercent: 110, duration: 0.6, stagger: 0.06, ease: "expo.out" }, Z + 0.4);
+      tl.set("#c1-cz", { autoAlpha: 1 }, Z + 0.4);
+      tl.to(["#c1-p1", "#c1-p2", "#c1-n1", "#c1-n2"], { opacity: 0.22, duration: 0.6, ease: "power2.inOut" }, Z + 0.3);
+      tl.fromTo("#c1-glow", { autoAlpha: 0, scale: 0.8, svgOrigin: "190 " + CY }, { autoAlpha: 1, scale: 1, svgOrigin: "190 " + CY, duration: 0.7, ease: "back.out(1.6)" }, Z + 0.4);
+      tl.to("#c1-p0", { scale: 1.1, svgOrigin: "190 " + CY, duration: 0.7, ease: "back.out(1.6)" }, Z + 0.4);
+      tl.to("#c1-glow", { scale: 1.06, svgOrigin: "190 " + CY, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 1 }, Z + 1.3);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["c1"] = tl;
+    })();
+  </script>
+</template>

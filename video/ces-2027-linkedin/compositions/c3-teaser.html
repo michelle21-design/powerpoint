@@ -1,0 +1,118 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Manrope", sans-serif; color: #ffffff; }
+    #c3-stage { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(135deg, #9747ff 0%, #5b2b99 100%); }
+    #c3-glow { position: absolute; left: 540px; top: 640px; width: 1300px; height: 1300px; margin: -650px 0 0 -650px; border-radius: 50%; background: radial-gradient(circle, rgba(234, 218, 255, 0.28) 0%, rgba(151, 71, 255, 0) 62%); }
+    #c3-net { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; opacity: 0.6; }
+    .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+    .w { display: inline-block; }
+    .c3-big { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 104px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; color: #ffffff; }
+    .c3-big em { font-style: normal; color: #eadaff; font-size: 0.8em; }
+    .c3-card { position: absolute; left: 90px; top: 420px; width: 900px; text-align: center; }
+    .c3-card b { display: block; font-size: 200px; font-weight: 800; letter-spacing: -0.055em; line-height: 1; color: #ffffff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .c3-card b small { font-size: 0.42em; letter-spacing: -0.03em; }
+    .c3-card span { display: block; margin-top: 26px; font-size: 52px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; color: #ffffff; }
+    .c3-kick { display: block; margin-bottom: 26px; font-size: 30px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #eadaff; }
+    #c3-aw .mk { display: flex; align-items: center; justify-content: center; width: 640px; height: 210px; margin: 0 auto; border-radius: 28px; background: #ffffff; }
+    #c3-aw .mk img { display: block; height: 136px; width: auto; }
+    #c3-aw span { font-size: 64px; font-weight: 800; letter-spacing: -0.025em; }
+    #c3-aw small { display: block; margin-top: 10px; font-size: 36px; font-weight: 600; letter-spacing: 0; color: #eadaff; }
+    .c3-foot { position: absolute; left: 80px; bottom: 44px; width: 920px; font-size: 24px; font-weight: 500; color: #eadaff; }
+  </style>
+  <div id="root" data-composition-id="c3" data-width="1080" data-height="1350">
+    <div id="c3-stage">
+      <div id="c3-glow"></div>
+      <svg id="c3-net" viewBox="0 0 1080 1350" data-layout-allow-overflow><defs><radialGradient id="c3-halo"><stop offset="0" stop-color="#ffffff" stop-opacity="0.75" /><stop offset="0.25" stop-color="#e2ccff" stop-opacity="0.35" /><stop offset="1" stop-color="#9747ff" stop-opacity="0" /></radialGradient><radialGradient id="c3-ghalo"><stop offset="0" stop-color="#ffe7a8" stop-opacity="0.85" /><stop offset="0.3" stop-color="#fdb514" stop-opacity="0.35" /><stop offset="1" stop-color="#fdb514" stop-opacity="0" /></radialGradient></defs><g id="c3-lines"></g><g id="c3-nodes"></g></svg>
+
+      <!-- Hook: on screen from the first frame -->
+      <div class="c3-big" id="c3-hook" style="top:470px">Better identity<br /><em>changes what's possible</em></div>
+
+      <div class="c3-card" id="c3-k1"><span class="c3-kick">Speed</span><b>17 <small>minutes</small></b><span>identity resolution processing time in early testing</span></div>
+      <div class="c3-card" id="c3-k2"><span class="c3-kick">Scale</span><b style="font-size:170px">Up to 14x</b><span>as many unique IDs identified</span></div>
+      <div class="c3-card" id="c3-k3"><span class="c3-kick">Incremental</span><b>96%</b><span>exclusive to Adstra</span></div>
+      <div class="c3-card" id="c3-aw"><div class="mk"><img src="assets/partners/adexchanger-awards-2026.png" alt="AdExchanger Awards 2026" /></div><span style="margin-top:56px">Best Identity Technology<small>2026 AdExchanger Awards</small></span></div>
+
+      <div class="c3-big" id="c3-end" style="top:560px">Let us show you</div>
+
+      <div class="c3-foot" id="c3-f1">Based on early testing.</div>
+      <div class="c3-foot" id="c3-f2">Third-party visitor intelligence evaluation.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const NS = "http://www.w3.org/2000/svg";
+      function el(tag, attrs, parent) {
+        const e = document.createElementNS(NS, tag);
+        for (const k in attrs) e.setAttribute(k, attrs[k]);
+        parent.appendChild(e);
+        return e;
+      }
+      function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+      function words(node) {
+        node.innerHTML = node.innerHTML.split(/<br\s*\/?>/).map((line) => line.trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ")).join("<br />");
+        return node.querySelectorAll(".w");
+      }
+
+      // Identity network, as in the main video's intro: stars linked to their nearest neighbours
+      const r = rng(2027), pts = [];
+      const cols = 7, rows = 9;
+      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+        pts.push([40 + (i + 0.5) * (1000 / cols) + (r() - 0.5) * 100, 40 + (j + 0.5) * (1270 / rows) + (r() - 0.5) * 100]);
+      }
+      const lines = document.getElementById("c3-lines"), nodes = document.getElementById("c3-nodes");
+      const seen = {};
+      pts.forEach((p, i) => {
+        pts.map((q, k) => [Math.hypot(q[0] - p[0], q[1] - p[1]), k]).filter((d) => d[1] !== i).sort((a, b) => a[0] - b[0]).slice(0, 2).forEach(([d, k]) => {
+          const key = Math.min(i, k) + "-" + Math.max(i, k);
+          if (seen[key]) return;
+          seen[key] = 1;
+          el("line", { x1: p[0], y1: p[1], x2: pts[k][0], y2: pts[k][1], stroke: "#e2ccff", "stroke-opacity": 0.4, "stroke-width": 1.3 }, lines);
+        });
+      });
+      pts.forEach((p, i) => {
+        const gold = i % 9 === 4, core = gold ? 4.5 : 2 + r() * 2.6;
+        const sg = el("g", { class: "c3-nd" + (i % 5 === 2 ? " c3-tw" : "") }, nodes);
+        el("circle", { cx: p[0], cy: p[1], r: core * (gold ? 7 : 6.5), fill: gold ? "url(#c3-ghalo)" : "url(#c3-halo)", class: "c3-hl" }, sg);
+        el("circle", { cx: p[0], cy: p[1], r: core, fill: gold ? "#ffd56b" : "#ffffff" }, sg);
+      });
+
+      gsap.set([".c3-card", "#c3-end", ".c3-foot"], { autoAlpha: 0 });
+      const tl = gsap.timeline({ paused: true });
+      const BAR = 2.144, END = 19.796;
+
+      // The network drifts and breathes the whole time
+      tl.fromTo("#c3-net", { scale: 1 }, { scale: 1.12, svgOrigin: "540 675", duration: END, ease: "none" }, 0);
+      tl.fromTo("#c3-glow", { scale: 0.9 }, { scale: 1.15, duration: 17.1, ease: "sine.inOut" }, 0);
+      document.querySelectorAll(".c3-tw .c3-hl").forEach((h, k) => {
+        tl.fromTo(h, { opacity: 1 }, { opacity: 0.35, duration: 0.9 + (k % 3) * 0.3, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0.2 + k * 0.37);
+      });
+
+      // Hook holds from frame 0, then lifts away as the music kicks in
+      tl.fromTo("#c3-hook", { scale: 1 }, { scale: 1.04, transformOrigin: "540px 560px", duration: 3.8, ease: "none" }, 0);
+      tl.to("#c3-hook", { autoAlpha: 0, y: -50, duration: 0.4, ease: "power3.in" }, 3.85);
+
+      // Four proof points, one every 1.5 bars, each landing on a beat
+      const cards = [["#c3-k1", "#c3-f1"], ["#c3-k2", "#c3-f2"], ["#c3-k3", "#c3-f2"], ["#c3-aw", null]];
+      const S = 2 * BAR, STEP = 1.5 * BAR;
+      cards.forEach(([c, f], i) => {
+        const t = S + i * STEP, next = cards[i + 1];
+        tl.fromTo(c, { autoAlpha: 0, y: 60, scale: 0.94, transformOrigin: "50% 50%" }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, t);
+        if (i < 3) tl.fromTo(c + " b", { scale: 1 }, { scale: 1.03, transformOrigin: "50% 60%", duration: STEP - 0.7, ease: "none" }, t + 0.3);
+        tl.to(c, { autoAlpha: 0, y: -50, duration: 0.35, ease: "power3.in" }, t + STEP - 0.35);
+        if (f && !(i > 0 && cards[i - 1][1] === f)) tl.to(f, { autoAlpha: 1, duration: 0.3 }, t + 0.2);
+        if (f && !(next && next[1] === f)) tl.to(f, { autoAlpha: 0, duration: 0.3 }, t + STEP - 0.35);
+      });
+      tl.fromTo("#c3-aw .mk", { scale: 0.9 }, { scale: 1, duration: 0.7, ease: "back.out(2)", immediateRender: false }, S + 3 * STEP);
+
+      // Let us show you, then the meeting card takes over
+      const E = S + 4 * STEP;
+      tl.set("#c3-end", { autoAlpha: 1 }, E);
+      tl.from(words(document.getElementById("c3-end")), { yPercent: 110, duration: 0.7, stagger: 0.1, ease: "expo.out" }, E);
+      tl.to("#c3-glow", { scale: 1.3, duration: 0.8, ease: "power2.out" }, E);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["c3"] = tl;
+    })();
+  </script>
+</template>

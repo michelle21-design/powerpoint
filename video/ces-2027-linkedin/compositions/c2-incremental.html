@@ -1,0 +1,162 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Manrope", sans-serif; color: #ffffff; }
+    #c2-stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 48%, #3a1a6e 0%, #1c1036 68%); }
+    .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+    .w { display: inline-block; }
+    #c2-hook { position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; }
+    #c2-hook .k { display: block; font-size: 56px; font-weight: 800; letter-spacing: -0.02em; color: #c9a6ff; }
+    #c2-hook .n { display: block; margin-top: 10px; font-size: 320px; font-weight: 800; letter-spacing: -0.06em; line-height: 1; color: #ffffff; }
+    #c2-hook .c { display: block; margin-top: 6px; font-size: 64px; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; }
+    #c2-hook .c span { color: #c9a6ff; }
+    #c2-h { position: absolute; left: 80px; top: 96px; font-size: 76px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: #ffffff; white-space: nowrap; }
+    #c2-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; }
+    .c2-lab { position: absolute; font-size: 30px; font-weight: 800; white-space: nowrap; }
+    .c2-low { position: absolute; left: 80px; top: 1010px; width: 920px; font-size: 40px; font-weight: 600; line-height: 1.25; color: #eadaff; }
+    .c2-low b { display: block; margin-bottom: 6px; font-size: 120px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #ffffff; font-variant-numeric: tabular-nums; }
+    .c2-low span { color: #c9a6ff; }
+    #c2-fin { position: absolute; left: 0; top: 420px; width: 1080px; text-align: center; }
+    #c2-pct { display: block; font-size: 340px; font-weight: 800; letter-spacing: -0.06em; line-height: 1; color: #ffffff; font-variant-numeric: tabular-nums; }
+    #c2-pcap { display: block; margin-top: 10px; font-size: 72px; font-weight: 800; letter-spacing: -0.025em; color: #ffffff; }
+    #c2-pcap span { color: #c9a6ff; }
+    #c2-foot { position: absolute; left: 80px; bottom: 44px; width: 920px; font-size: 24px; font-weight: 500; color: #c9a6ff; }
+  </style>
+  <div id="root" data-composition-id="c2" data-width="1080" data-height="1350">
+    <div id="c2-stage">
+      <!-- Hook: on screen from the first frame -->
+      <div id="c2-hook"><span class="k">See what you're missing</span><span class="n">96%</span><span class="c">exclusive <span>to Adstra</span></span></div>
+
+      <div id="c2-h">See what you're missing</div>
+      <svg id="c2-svg" data-layout-allow-overflow viewBox="0 0 1080 1350">
+        <defs><filter id="c2-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
+        <g id="c2-dots"></g>
+        <g id="c2-halo" filter="url(#c2-glow)"></g>
+      </svg>
+      <div class="c2-lab" id="c2-lad" style="left:150px; top:330px; color:#c9a6ff; font-size:38px;">Adstra</div>
+      <div class="c2-lab" id="c2-la" style="left:660px; top:395px; color:#a7a3b8;">Competitor A</div>
+      <div class="c2-lab" id="c2-lb" style="left:660px; top:862px; color:#a7a3b8;">Competitor B</div>
+
+      <div class="c2-low" id="c2-s1"><b>Up to 14x</b>as many unique IDs identified</div>
+      <div class="c2-low" id="c2-s2"><b id="c2-hero">0.0</b>million <span>incremental IDs</span></div>
+      <div id="c2-fin"><b id="c2-pct">0%</b><span id="c2-pcap">exclusive <span>to Adstra</span></span></div>
+
+      <div id="c2-foot">Third-party visitor intelligence evaluation. Dot counts are illustrative.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const NS = "http://www.w3.org/2000/svg";
+      function el(tag, attrs, parent) {
+        const e = document.createElementNS(NS, tag);
+        for (const k in attrs) e.setAttribute(k, attrs[k]);
+        parent.appendChild(e);
+        return e;
+      }
+      function words(node) {
+        node.innerHTML = node.innerHTML.trim().split(/\s+/).map((w) => '<span class="wm"><span class="w">' + w + "</span></span>").join(" ");
+        return node.querySelectorAll(".w");
+      }
+      function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+      // Evenly spread points in a disc (sunflower layout), with a little seeded jitter
+      function disc(n, cx, cy, r, seed, half) {
+        const rand = rng(seed), out = [];
+        let k = 0;
+        while (out.length < n && k < n * 4) {
+          const rr = r * Math.sqrt((k + 0.5) / (half ? n * 2 : n)), th = k * 2.39996;
+          k++;
+          const x = cx + rr * Math.cos(th) + (rand() - 0.5) * 8, y = cy + rr * Math.sin(th) + (rand() - 0.5) * 8;
+          if (half === "top" && y > cy) continue;
+          if (half === "bottom" && y <= cy) continue;
+          out.push([x, y]);
+        }
+        return out;
+      }
+
+      // Same layout as the main video's s06, scaled into the 4:5 frame
+      const NA = 360, NA0 = 90, NC = 70;
+      const MERGE = [800, 650], MR = 140;
+      const A0 = [410, 640], A2 = [470, 655];
+      const a1 = disc(NA0, A0[0], A0[1], 140, 11);
+      const a2 = disc(NA, A2[0], A2[1], 310, 12);
+      const a2first = a1.map(([x, y]) => [A2[0] + (x - A0[0]) * 2.2, A2[1] + (y - A0[1]) * 2.2]);
+      const ca1 = disc(NC, 580, 550, 112, 21), ca2 = disc(NC, 760, 500, 100, 22), ca3 = disc(NC, MERGE[0], MERGE[1], MR, 23, "top");
+      const cb1 = disc(NC, 580, 740, 112, 31), cb2 = disc(NC, 760, 810, 100, 32), cb3 = disc(NC, MERGE[0], MERGE[1], MR, 33, "bottom");
+
+      const g = document.getElementById("c2-dots");
+      const fill = a2.filter(([x, y]) => !a2first.some(([fx, fy]) => Math.hypot(fx - x, fy - y) < 14)).slice(0, NA - NA0);
+      const adstra = [];
+      a1.forEach((p, i) => adstra.push({ s1: p, s2: a2first[i], first: true }));
+      fill.forEach((p) => adstra.push({ s1: p, s2: p, first: false }));
+      adstra.forEach((d) => {
+        d.overlap = Math.hypot(d.s2[0] - MERGE[0], d.s2[1] - MERGE[1]) < MR + 6;
+        d.el = el("circle", { cx: d.s1[0], cy: d.s1[1], r: 5.6, fill: "#9747ff", class: "c2-ad " + (d.first ? "c2-ad1" : "c2-ad2") + (d.overlap ? " c2-ov" : " c2-exc") }, g);
+      });
+      const comp = (p1, p2, p3, color, cls) => p1.map((p, i) => el("circle", { cx: p[0], cy: p[1], r: 5.6, fill: color, "fill-opacity": 0.85, class: "c2-c " + cls, "data-x2": p2[i][0], "data-y2": p2[i][1] }, g));
+      comp(ca1, ca2, ca3, "#8c8c99", "c2-ca");
+      comp(cb1, cb2, cb3, "#c4c4cc", "c2-cb");
+      adstra.forEach((d) => g.appendChild(d.el));
+      const halo = document.getElementById("c2-halo");
+      adstra.filter((d) => !d.overlap).forEach((d) => el("circle", { cx: d.s2[0], cy: d.s2[1], r: 6.5, fill: "#b57dff", class: "c2-hl", opacity: 0 }, halo));
+
+      gsap.set([".c2-lab", ".c2-low", "#c2-fin", "#c2-foot", "#c2-h"], { autoAlpha: 0 });
+      gsap.set(".c2-ad2", { autoAlpha: 0 });
+
+      const tl = gsap.timeline({ paused: true });
+      // Hook holds from frame 0
+      tl.fromTo("#c2-hook .n", { scale: 1 }, { scale: 1.05, transformOrigin: "50% 60%", duration: 2.6, ease: "none" }, 0);
+      tl.to("#c2-hook", { autoAlpha: 0, y: -60, duration: 0.45, ease: "power3.in" }, 2.6);
+
+      // Three overlapping groups of IDs
+      const T = 3.0;
+      tl.set("#c2-h", { autoAlpha: 1 }, T);
+      tl.from(words(document.getElementById("c2-h")), { yPercent: 110, duration: 0.7, stagger: 0.06, ease: "expo.out" }, T);
+      tl.fromTo(".c2-ad1", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, stagger: { amount: 0.9, from: "random" }, ease: "back.out(3)" }, T + 0.4);
+      tl.fromTo(".c2-c", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, stagger: { amount: 0.9, from: "random" }, ease: "back.out(3)" }, T + 0.5);
+      tl.fromTo(["#c2-lad", "#c2-la", "#c2-lb"], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.1, ease: "power2.out" }, T + 1.2);
+      tl.to("#c2-foot", { autoAlpha: 1, duration: 0.4 }, T + 1.4);
+
+      // Up to 14x: Adstra's group expands well beyond the others
+      const X = T + 2.2;
+      tl.fromTo("#c2-s1", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, X);
+      tl.to(".c2-ad1", { attr: { cx: (i) => a2first[i][0], cy: (i) => a2first[i][1] }, duration: 1.2, ease: "expo.inOut" }, X + 0.1);
+      tl.fromTo(".c2-ad2", { autoAlpha: 0, scale: 0, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.35, stagger: { amount: 1.3, from: "center" }, ease: "back.out(3)" }, X + 0.5);
+      tl.to(".c2-c", { attr: { cx: (i, e) => +e.getAttribute("data-x2"), cy: (i, e) => +e.getAttribute("data-y2") }, duration: 1.2, ease: "expo.inOut" }, X + 0.1);
+      tl.to("#c2-lad", { y: -24, duration: 1.0, ease: "expo.inOut" }, X + 0.1);
+      tl.to("#c2-la", { x: 90, y: -30, duration: 1.2, ease: "expo.inOut" }, X + 0.1);
+      tl.to("#c2-lb", { x: 90, y: 60, duration: 1.2, ease: "expo.inOut" }, X + 0.1);
+
+      // Competitors dim; Adstra's exclusive IDs light up for 13.9 million
+      const M = X + 4.4;
+      tl.to("#c2-s1", { autoAlpha: 0, y: -30, duration: 0.45, ease: "power3.in" }, M);
+      tl.to(["#c2-la", "#c2-lb"], { autoAlpha: 0, duration: 0.6 }, M + 0.1);
+      tl.to([".c2-c", ".c2-ov"], { opacity: 0.14, duration: 0.9 }, M + 0.1);
+      tl.fromTo(".c2-hl", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: { amount: 1.0, from: "random" }, ease: "power2.out" }, M + 0.2);
+      const o = { v: 0 }, hero = document.getElementById("c2-hero");
+      const write = () => { hero.textContent = o.v.toFixed(1); };
+      tl.fromTo("#c2-s2", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, M + 0.5);
+      tl.to(o, { v: 13.9, duration: 2.0, ease: "power3.out", onUpdate: write, onComplete: write }, M + 0.5);
+      tl.to("#c2-hero", { scale: 1.06, transformOrigin: "0% 60%", duration: 0.14, ease: "power2.out" }, M + 2.5);
+      tl.to("#c2-hero", { scale: 1, duration: 0.5, ease: "back.out(2.5)" }, M + 2.64);
+
+      // 96%: everything else steps back so the final number owns the screen
+      const F = M + 5.0;
+      tl.to("#c2-s2", { autoAlpha: 0, y: -40, duration: 0.5, ease: "power3.in" }, F);
+      tl.to(document.querySelectorAll("#c2-h .w"), { yPercent: -110, duration: 0.45, stagger: 0.03, ease: "power3.in" }, F);
+      tl.to("#c2-lad", { autoAlpha: 0, duration: 0.4 }, F);
+      tl.set("#c2-h", { autoAlpha: 0 }, F + 0.55);
+      tl.to(["#c2-dots", "#c2-halo"], { scale: 1.6, opacity: 0.28, svgOrigin: A2[0] + " " + A2[1], x: 70, y: 20, duration: 1.4, ease: "power3.inOut" }, F + 0.1);
+      const p = { v: 0 }, pct = document.getElementById("c2-pct");
+      const wp = () => { pct.textContent = Math.round(p.v) + "%"; };
+      tl.fromTo("#c2-fin", { autoAlpha: 0, scale: 0.85, transformOrigin: "540px 200px" }, { autoAlpha: 1, scale: 1, duration: 0.9, ease: "expo.out" }, F + 0.7);
+      tl.to(p, { v: 96, duration: 2.2, ease: "power3.out", onUpdate: wp, onComplete: wp }, F + 0.7);
+      tl.fromTo("#c2-pcap", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, F + 1.6);
+      tl.to("#c2-pct", { scale: 1.05, duration: 0.16, ease: "power2.out" }, F + 2.9);
+      tl.to("#c2-pct", { scale: 1, duration: 0.6, ease: "back.out(2.5)" }, F + 3.06);
+      tl.to(["#c2-dots", "#c2-halo"], { scale: 1.66, svgOrigin: A2[0] + " " + A2[1], duration: 5, ease: "sine.inOut" }, F + 1.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["c2"] = tl;
+    })();
+  </script>
+</template>
