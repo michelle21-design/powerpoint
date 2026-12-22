@@ -3,7 +3,7 @@
 Short promo cuts of the CES 2027 closing video (`../ces-2027-closing`), made to get people to book a meeting at CES. Each clip opens on its hook from the first frame, so it works with the sound off, and ends on the same call-to-action card.
 
 - **Format:** 4:5 vertical, 1080 × 1350, 30 fps, MP4 with music.
-- **Call to action (`compositions/li-cta.html`, 6 s):** "Meet us at CES", "Adstra Suite at the Cosmopolitan, Las Vegas" and "Reach out to book a meeting", with the Conexa™ | Adstra lockup.
+- **Call to action (`compositions/li-cta.html`, 6 s):** "Meet us at CES", "Adstra Suite at the Cosmopolitan, Las Vegas" and "Reach out to book a meeting", with the Adstra logo.
 - **Music:** clips 1 and 2 use the licensed track from the main video (Adobe Stock 578411260, cleared for social), cut on bar lines with a 0.3 s fade-in and a 1.5 s fade-out. Clip 3 has no music.
 
 | # | Clip | Root file | Length | Hook | Music starts at |

@@ -28,7 +28,7 @@ Each scene starts 0.5 s before the previous one ends and wipes in over it (circl
 | s04-coverage | 70.59 s | 15.51 s | The difference is in the data | HEM (5.7x), MAID (82%), IP (4.6x), each held longer. |
 | s05-quality | 85.59 s | 32.66 s | Data quality and over-association | "But a match is only part of the story", then a new explainer: what over-association is, why it hurts (wrong people, inflated reach, weaker measurement), and "More associations don't mean more accurate identity". Then the three vendor comparisons, ending on "More accurate connections. More meaningful reach". |
 | s06-incremental | 117.75 s | 19.87 s | See what you're missing | Up to 14x (Adstra expands), then it steps away; lights down and Adstra's exclusive IDs glow for 13.9 million incremental IDs; that steps away and "96% of the IDs identified were exclusive to Adstra" fills the screen. The "nearly 4x" comparison was removed. |
-| s07-closing | 137.12 s | 18.38 s | Three pillars and closing | The pillars are three glowing stars on one constellation line, each with its own icon (no numbers, no gold bars), plus the Best Identity Technology award. Then a balanced Conexa™ \| Adstra lockup held about 5 s. |
+| s07-closing | 137.12 s | 18.38 s | Three pillars and closing | The pillars are three glowing stars on one constellation line, each with its own icon (no numbers, no gold bars), plus the Best Identity Technology award. Then the Adstra logo alone, held about 5 s. |
 
 Scene files live in `compositions/`. `index.html` is the root timeline and references each scene with `data-composition-src`. Each scene's ids are prefixed (`s1-`, `s2-` and so on) so selectors never collide.
 
@@ -57,7 +57,7 @@ The icon and dot counts are not data. They keep the ratios of the claims and are
 
 ## Open decisions
 
-1. **"Conexa™" text** appears in the s00 kicker, the s03 hub and the s07 lockup. The updated storyboard puts "Conexa at the center", so it is kept as a product name. The Conexa logo is not used.
+1. **"Conexa™" text** appears in the s00 kicker and the s03 hub. The s07 ending shows the Adstra logo only. The updated storyboard puts "Conexa at the center", so it is kept as a product name. The Conexa logo is not used.
 2. **Trademark footnote** in s03 now covers all three platforms: "Snowflake is a trademark of Snowflake Inc. Databricks is a trademark of Databricks, Inc. Google BigQuery is a trademark of Google LLC." Legal should confirm the wording. s07 now shows only the AdExchanger Awards mark, without a notice.
 3. **Gold color:** the purple logo file's gold counter is `#f9ac42`; the brand guide specifies `#FDB514`. Decide whether to update the file.
 4. **s05 footnote** includes "Observed results of this evaluation, not universal association limits." This was approved to keep.

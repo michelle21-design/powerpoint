@@ -17,9 +17,7 @@
     #cta-ring { position: absolute; left: 540px; top: 754px; width: 10px; height: 10px; }
     #cta-lock { position: absolute; left: 0; top: 1010px; width: 1080px; display: flex; align-items: center; justify-content: center; }
     #cta-lockin { display: flex; align-items: center; gap: 40px; }
-    #cta-lock .co { width: 300px; height: auto; display: block; }
-    #cta-lock .dv { width: 3px; height: 92px; border-radius: 2px; background: #fdb514; align-self: center; }
-    #cta-logo { width: 320px; height: auto; display: block; position: relative; top: 0px; }
+    #cta-logo { width: 400px; height: auto; display: block; position: relative; top: 0px; }
   </style>
   <div id="root" data-composition-id="cta" data-width="1080" data-height="1350">
     <div id="cta-stage">
@@ -32,8 +30,6 @@
       <div id="cta-btn"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /><path d="M9 15l2 2 4-4" /></svg>Reach out to book a meeting</div>
       <div id="cta-lock">
         <div id="cta-lockin">
-          <img class="co" id="cta-co" src="assets/brand/conexa-logo-white.png" alt="Conexa" />
-          <div class="dv" id="cta-dv"></div>
           <img id="cta-logo" src="assets/brand/adstra-logo-white.svg" alt="Adstra" />
         </div>
       </div>
@@ -57,8 +53,7 @@
         sg.appendChild(c);
       }
 
-      gsap.set(["#cta-kick", "#cta-loc", "#cta-city", "#cta-btn", "#cta-co", "#cta-logo"], { autoAlpha: 0 });
-      gsap.set("#cta-dv", { scaleY: 0 });
+      gsap.set(["#cta-kick", "#cta-loc", "#cta-city", "#cta-btn", "#cta-logo"], { autoAlpha: 0 });
 
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#cta-stage", { clipPath: "circle(0px at 540px 675px)" }, { clipPath: "circle(900px at 540px 675px)", duration: 0.7, ease: "power3.inOut" }, 0);
@@ -71,9 +66,7 @@
       tl.fromTo("#cta-city", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.1);
       tl.fromTo("#cta-btn", { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 0.55, ease: "back.out(2)" }, 1.4);
       tl.to("#cta-btn", { scale: 1.04, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 2.4);
-      tl.to("#cta-dv", { scaleY: 1, duration: 0.45, ease: "expo.out" }, 1.8);
-      tl.fromTo("#cta-co", { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: "expo.out" }, 1.9);
-      tl.fromTo("#cta-logo", { autoAlpha: 0, x: -40 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: "expo.out" }, 1.9);
+      tl.fromTo("#cta-logo", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, 1.9);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["cta"] = tl;
