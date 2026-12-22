@@ -16,11 +16,10 @@
     #cta-btn svg { width: 48px; height: 48px; fill: none; stroke: #9747ff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     #cta-ring { position: absolute; left: 540px; top: 754px; width: 10px; height: 10px; }
     #cta-lock { position: absolute; left: 0; top: 1010px; width: 1080px; display: flex; align-items: center; justify-content: center; }
-    #cta-lockin { display: flex; align-items: baseline; gap: 40px; }
-    #cta-lock .co { font-size: 72px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: #ffffff; }
-    #cta-lock .tm { font-size: 0.26em; vertical-align: top; position: relative; top: 0.25em; margin-left: 0.04em; font-weight: 700; }
+    #cta-lockin { display: flex; align-items: flex-end; gap: 40px; }
+    #cta-lock .co { width: 270px; height: auto; display: block; }
     #cta-lock .dv { width: 3px; height: 92px; border-radius: 2px; background: #fdb514; align-self: center; }
-    #cta-lock img { width: 320px; height: auto; display: block; position: relative; top: 2px; }
+    #cta-logo { width: 320px; height: auto; display: block; position: relative; top: 0px; }
   </style>
   <div id="root" data-composition-id="cta" data-width="1080" data-height="1350">
     <div id="cta-stage">
@@ -33,7 +32,7 @@
       <div id="cta-btn"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /><path d="M9 15l2 2 4-4" /></svg>Reach out to book a meeting</div>
       <div id="cta-lock">
         <div id="cta-lockin">
-          <div class="co" id="cta-co">Conexa<span class="tm">™</span></div>
+          <img class="co" id="cta-co" src="assets/brand/conexa-logo-white.png" alt="Conexa" />
           <div class="dv" id="cta-dv"></div>
           <img id="cta-logo" src="assets/brand/adstra-logo-white.svg" alt="Adstra" />
         </div>

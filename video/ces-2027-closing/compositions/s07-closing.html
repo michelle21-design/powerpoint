@@ -17,11 +17,10 @@
     .s7-aw .mk { width: 360px; height: 120px; border-radius: 18px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .s7-aw .mk img { display: block; width: auto; }
     #s7-brand { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center; gap: 60px; }
-    #s7-lock { display: flex; align-items: baseline; gap: 60px; }
-    #s7-brand .co { font-size: 112px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: #ffffff; }
-    #s7-brand .tm { font-size: 0.26em; vertical-align: top; position: relative; top: 0.25em; margin-left: 0.04em; font-weight: 700; }
+    #s7-lock { display: flex; align-items: flex-end; gap: 60px; }
+    #s7-brand .co { width: 422px; height: auto; display: block; }
     #s7-brand .dv { width: 4px; height: 144px; border-radius: 2px; background: #fdb514; align-self: center; }
-    #s7-brand img { width: 500px; height: auto; display: block; position: relative; top: 3px; }
+    #s7-brand img:not(.co) { width: 500px; height: auto; display: block; position: relative; top: -1px; }
     #s7-ring { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
   </style>
   <div id="root" data-composition-id="s07" data-width="1920" data-height="1080">
@@ -56,7 +55,7 @@
       </svg>
       <div id="s7-brand" data-layout-allow-overflow>
         <div id="s7-lock">
-          <div class="co" id="s7-co">Conexa<span class="tm">™</span></div>
+          <img class="co" id="s7-co" src="assets/brand/conexa-logo-white.png" alt="Conexa" />
           <div class="dv" id="s7-dv"></div>
           <img id="s7-logo" src="assets/brand/adstra-logo-white.svg" alt="Adstra" />
         </div>
