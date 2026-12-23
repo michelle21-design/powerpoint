@@ -11,6 +11,8 @@
     .s6-lab { position: absolute; font-size: 28px; font-weight: 800; white-space: nowrap; }
     .s6-stat { position: absolute; left: 1180px; width: 640px; font-size: 40px; font-weight: 600; line-height: 1.25; color: #4a4458; }
     .s6-stat b { display: block; margin-bottom: 10px; font-size: 120px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #461478; }
+    .s6-stat i { display: block; margin-bottom: 8px; font-style: normal; font-size: 40px; font-weight: 700; color: #461478; }
+    #s6-herokick { position: absolute; left: 1104px; top: 262px; font-size: 58px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #c9a6ff; white-space: nowrap; }
     #s6-hero { position: absolute; left: 1090px; top: 330px; font-size: 250px; font-weight: 800; letter-spacing: -0.055em; line-height: 1; color: #ffffff; white-space: nowrap; font-variant-numeric: tabular-nums; transform-origin: 0% 60%; }
     #s6-herocap { position: absolute; left: 1104px; top: 600px; font-size: 58px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #ffffff; white-space: nowrap; }
     #s6-herocap span { color: #c9a6ff; }
@@ -33,12 +35,13 @@
       <div class="s6-lab" id="s6-la" style="left:720px; top:360px; color:#6b6b78;">Competitor A</div>
       <div class="s6-lab" id="s6-lb" style="left:720px; top:840px; color:#6b6b78;">Competitor B</div>
 
-      <div class="s6-stat" id="s6-s1" style="top:400px"><b>Up to 14x</b>as many unique IDs identified</div>
+      <div class="s6-stat" id="s6-s1" style="top:360px"><i>Adstra identified</i><b>14x</b>as many unique IDs</div>
+      <div id="s6-herokick">Delivering</div>
       <div id="s6-hero">0.0</div>
       <div id="s6-herocap">million <span>incremental IDs</span></div>
-      <div id="s6-fin"><b id="s6-pct">0%</b><span id="s6-pcap">of the IDs identified were exclusive <span>to Adstra</span></span></div>
+      <div id="s6-fin"><b id="s6-pct">62%</b><span id="s6-pcap">of the IDs identified were exclusive <span>to Adstra</span></span></div>
 
-      <div class="s6-foot" id="s6-foot">Third-party visitor intelligence evaluation. Dot counts are illustrative.</div>
+      <div class="s6-foot" id="s6-foot">Third-party visitor intelligence evaluation.</div>
     </div>
   </div>
   <script>
@@ -101,7 +104,7 @@
       adstra.filter((d) => !d.overlap).forEach((d) => el("circle", { cx: d.s2[0], cy: d.s2[1], r: 7, fill: "#b57dff", class: "s6-hl", opacity: 0 }, halo));
 
       const stage = document.getElementById("s6-stage");
-      gsap.set([".s6-lab", ".s6-stat", "#s6-hero", "#s6-herocap", "#s6-fin", "#s6-foot"], { autoAlpha: 0 });
+      gsap.set([".s6-lab", ".s6-stat", "#s6-herokick", "#s6-hero", "#s6-herocap", "#s6-fin", "#s6-foot"], { autoAlpha: 0 });
       gsap.set(".s6-ad2", { autoAlpha: 0 });
       gsap.set("#s6-dark", { autoAlpha: 0 });
 
@@ -137,6 +140,7 @@
       tl.fromTo(".s6-hl", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: { amount: 1.0, from: "random" }, ease: "power2.out" }, M + 0.4);
       const o = { v: 0 }, hero = document.getElementById("s6-hero");
       const write = () => { hero.textContent = o.v.toFixed(1); };
+      tl.fromTo("#s6-herokick", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out" }, M + 0.5);
       tl.fromTo("#s6-hero", { autoAlpha: 0, y: 50, filter: "blur(16px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, M + 0.7);
       tl.to(o, { v: 13.9, duration: 2.0, ease: "power3.out", onUpdate: write, onComplete: write }, M + 0.7);
       tl.fromTo("#s6-herocap", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out" }, M + 1.3);
@@ -145,14 +149,15 @@
 
       // 96%: everything else steps back so the final number owns the screen
       const F = M + 5.6;
-      tl.to(["#s6-hero", "#s6-herocap"], { autoAlpha: 0, y: -50, duration: 0.5, stagger: 0.06, ease: "power3.in" }, F);
+      tl.to(["#s6-herokick", "#s6-hero", "#s6-herocap"], { autoAlpha: 0, y: -50, duration: 0.5, stagger: 0.06, ease: "power3.in" }, F);
       tl.to(document.querySelectorAll("#s6-h .w"), { yPercent: -110, duration: 0.45, stagger: 0.03, ease: "power3.in" }, F);
       tl.to("#s6-lad", { autoAlpha: 0, duration: 0.4 }, F);
       tl.to(["#s6-dots", "#s6-halo"], { scale: 1.9, opacity: 0.3, svgOrigin: "500 625", x: 460, y: -85, duration: 1.4, ease: "power3.inOut" }, F + 0.1);
-      const p = { v: 0 }, pct = document.getElementById("s6-pct");
+      // Count from 62 with sine.out: never more than one number per frame at 30 fps, so no digits are skipped
+      const p = { v: 62 }, pct = document.getElementById("s6-pct");
       const wp = () => { pct.textContent = Math.round(p.v) + "%"; };
       tl.fromTo("#s6-fin", { autoAlpha: 0, scale: 0.85, transformOrigin: "960px 260px" }, { autoAlpha: 1, scale: 1, duration: 0.9, ease: "expo.out" }, F + 0.7);
-      tl.to(p, { v: 96, duration: 2.2, ease: "power3.out", onUpdate: wp, onComplete: wp }, F + 0.7);
+      tl.to(p, { v: 96, duration: 2.2, ease: "sine.out", onUpdate: wp, onComplete: wp }, F + 0.7);
       tl.fromTo("#s6-pcap", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, F + 1.6);
       tl.to("#s6-pct", { scale: 1.05, duration: 0.16, ease: "power2.out" }, F + 2.9);
       tl.to("#s6-pct", { scale: 1, duration: 0.6, ease: "back.out(2.5)" }, F + 3.06);
