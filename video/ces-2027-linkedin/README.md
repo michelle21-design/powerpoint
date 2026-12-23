@@ -8,7 +8,7 @@ Short promo cuts of the CES 2027 closing video (`../ces-2027-closing`), made to 
 
 | # | Clip | Root file | Length | Hook | Music starts at |
 |---|------|-----------|--------|------|-----------------|
-| 1 | Over-association | `clips/clip-01-overassociation.html` | 36.0 s | More matches ≠ better identity (beat-synced burst and slam) | 19.131 s (section A) |
+| 1 | Over-association | `clips/clip-01-overassociation.html` | 42.4 s | More matches ≠ better identity (beat-synced burst and slam) | 19.131 s (section A) |
 | 2 | See what you're missing | `clips/clip-02-see-what-youre-missing.html` | 29.6 s | SEE WHAT YOU'RE MISSING (hazy, comes into focus) | 104.891 s (chorus) |
 | 3 | Teaser: 5 conversations we're having at CES | `clips/clip-03-teaser.html` | 30.7 s | 5 conversations we're having at CES | No music |
 

@@ -30,6 +30,11 @@
     .c1-pn.ad { color: #ffffff; }
     #c1-cmpcap { position: absolute; left: 80px; top: 980px; width: 920px; font-size: 40px; font-weight: 700; line-height: 1.25; color: #eadaff; }
     #c1-cmpcap b { color: #ffffff; font-weight: 800; }
+    #c1-crowd { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; }
+    #c1-bh { position: absolute; left: 0; top: 930px; width: 1080px; text-align: center; font-size: 88px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; color: #ffffff; }
+    #c1-bh em { font-style: normal; color: #c9a6ff; }
+    #c1-bp { position: absolute; left: 0; top: 1160px; width: 1080px; text-align: center; font-size: 36px; font-weight: 700; color: #eadaff; }
+    #c1-bp .tm { font-size: 0.5em; vertical-align: super; line-height: 0; }
     #c1-foot { position: absolute; left: 80px; bottom: 40px; width: 920px; font-size: 24px; font-weight: 500; line-height: 1.4; color: #c9a6ff; }
   </style>
   <div id="root" data-composition-id="c1" data-width="1080" data-height="1350">
@@ -64,6 +69,10 @@
       <div class="c1-pn" id="c1-n1" style="left:540px">0</div>
       <div class="c1-pn" id="c1-n2" style="left:890px">0</div>
       <div id="c1-cmpcap">Maximum individuals linked to <b>one device</b>, by provider</div>
+      <!-- Bridge to the CTA: a faint crowd, a gold scan, and only the strong connections stay -->
+      <svg id="c1-crowd" viewBox="0 0 1080 1350"><g id="c1-cwk"></g><g id="c1-cst"></g><rect id="c1-scan" x="-6" y="250" width="12" height="640" rx="6" fill="#fdb514" /></svg>
+      <div id="c1-bh">Less noise.<br /><em>Stronger audiences.</em></div>
+      <div id="c1-bp">Powered by Conexa<span class="tm">™</span></div>
       <div id="c1-foot">Observed maximum associations in a third-party digital identity graph evaluation of 1MM consumer records. Observed results of this evaluation, not universal association limits.</div>
     </div>
   </div>
@@ -225,6 +234,49 @@
       tl.fromTo("#c1-glow", { autoAlpha: 0, scale: 0.8, svgOrigin: "190 " + CY }, { autoAlpha: 1, scale: 1, svgOrigin: "190 " + CY, duration: 0.7, ease: "back.out(1.6)" }, Z + 0.4);
       tl.to("#c1-p0", { scale: 1.1, svgOrigin: "190 " + CY, duration: 0.7, ease: "back.out(1.6)" }, Z + 0.4);
       tl.to("#c1-glow", { scale: 1.06, svgOrigin: "190 " + CY, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 1 }, Z + 1.3);
+
+      // Bridge (3 bars, starts on bar 14): weak associations drop out as the scan passes, strong ones gather into one audience
+      const X = 14 * 2.144, cwk = document.getElementById("c1-cwk"), cst = document.getElementById("c1-cst"), cr = rng(4242);
+      const SX0 = 70, SX1 = 1010, SCAN = 1.3, ST = X + 1.0;
+      const people = [];
+      for (let row = 0; row < 7; row++) for (let col = 0; col < 10; col++) {
+        const x = 100 + col * 98 + (row % 2) * 40 + (cr() - 0.5) * 30, y = 300 + row * 86 + (cr() - 0.5) * 24;
+        if (x > 1000) continue;
+        people.push({ x, y, strong: cr() < 0.24 });
+      }
+      let k = 0;
+      people.forEach((pp, i) => {
+        const g = el("g", { class: pp.strong ? "c1-cs" : "c1-cw" }, pp.strong ? cst : cwk);
+        if (pp.strong) el("circle", { cx: pp.x, cy: pp.y + 1, r: 24, fill: "none", stroke: "#fdb514", "stroke-width": 3, class: "c1-csr", opacity: 0 }, g);
+        sat.person(g, pp.x, pp.y, 1.35, "#e4d4ff");
+        pp.g = g; pp.t = ST + ((pp.x - SX0) / (SX1 - SX0)) * SCAN;
+        if (pp.strong) { const a = k * 2.39996, rad = 52 * Math.sqrt(k + 0.6); pp.tx = 540 + rad * Math.cos(a); pp.ty = 560 + rad * Math.sin(a) * 0.9; k++; }
+      });
+      gsap.set(["#c1-crowd", "#c1-bh", "#c1-bp"], { autoAlpha: 0 });
+      gsap.set([".c1-cw", ".c1-cs"], { opacity: 0 });
+      gsap.set("#c1-scan", { autoAlpha: 0 });
+      // Comparison clears
+      tl.to(["#c1-cz", "#c1-cmp", ".c1-ph", ".c1-pn", "#c1-cmpcap", "#c1-foot"], { autoAlpha: 0, duration: 0.45, ease: "power2.in" }, X);
+      tl.set("#c1-crowd", { autoAlpha: 1 }, X + 0.3);
+      tl.fromTo([".c1-cw", ".c1-cs"], { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 0.42, scale: 1, duration: 0.35, stagger: { amount: 0.5, from: "center" }, ease: "back.out(2)", immediateRender: false }, X + 0.3);
+      // Gold scan sweeps left to right
+      tl.fromTo("#c1-scan", { autoAlpha: 1, x: SX0 }, { autoAlpha: 1, x: SX1, duration: SCAN, ease: "none", immediateRender: false }, ST);
+      tl.to("#c1-scan", { autoAlpha: 0, duration: 0.2 }, ST + SCAN);
+      people.forEach((pp) => {
+        if (pp.strong) {
+          tl.fromTo(pp.g, { opacity: 0.42, scale: 1 }, { opacity: 1, scale: 1.25, transformOrigin: "50% 50%", duration: 0.2, ease: "power2.out", immediateRender: false }, pp.t);
+          tl.fromTo(pp.g, { scale: 1.25 }, { scale: 1, transformOrigin: "50% 50%", duration: 0.3, ease: "power2.out", immediateRender: false }, pp.t + 0.2);
+          tl.fromTo(pp.g.querySelector(".c1-csr"), { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, pp.t);
+        } else {
+          tl.fromTo(pp.g, { opacity: 0.42, y: 0 }, { opacity: 0, y: 36, duration: 0.4, ease: "power2.in", immediateRender: false }, pp.t);
+        }
+      });
+      // The strong connections pull together into one tight audience
+      const G = ST + SCAN + 0.2;
+      people.filter((pp) => pp.strong).forEach((pp) => tl.to(pp.g, { x: pp.tx - pp.x, y: pp.ty - pp.y, duration: 0.7, ease: "expo.inOut" }, G));
+      tl.fromTo("#c1-bh", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, G + 0.3);
+      tl.fromTo("#c1-bp", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, G + 0.8);
+      tl.fromTo("#c1-cst", { scale: 1 }, { scale: 1.06, svgOrigin: "540 560", duration: 3.0, ease: "sine.out", immediateRender: false }, G + 0.7);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["c1"] = tl;
